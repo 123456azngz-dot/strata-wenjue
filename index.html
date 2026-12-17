@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strata 问掘 — Dig through two thousand years of being wrong</title>
+<meta name="description" content="An archaeology game about how ideas change: dig up historical artifacts, read each era's best argument, and classify what still holds.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--paper:#f4efe6;--paper-2:#ebe4d7;--card:#fbf8f2;--ink:#1f1c18;--ink-2:#4a443b;--mut:#857c6e;
+--rule:#d9cfbd;--rule-2:#c4b8a2;--accent:#9c4a2d;--accent-2:#7d3a22;--ok:#3f6b4f;--no:#9c3b32;
+--s1:#e6d8c3;--s2:#d2bfa2;--s3:#b89f7c;--s4:#8b7355;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Songti SC","Noto Serif SC",Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif}
+html{background:var(--paper)}
+body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:580px;margin:0 auto;padding:22px 20px 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.logo{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.16em;color:var(--ink);line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--mut);margin-top:8px;font-weight:500}
+button{font:inherit;cursor:pointer;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:3px;padding:10px 14px;min-height:44px;transition:background .15s,border-color .15s}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600;letter-spacing:.02em}
+.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn-gold{background:transparent;border-color:var(--accent);color:var(--accent);font-weight:600}
+h1{font-family:var(--serif);font-size:31px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:26px 0 10px}
+.sub{color:var(--ink-2);line-height:1.62;font-size:15px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:18px;margin:14px 0}
+.concept{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:var(--card)}
+.concept:hover{border-color:var(--rule-2);background:#fdfbf7}
+.concept .ic{font-family:var(--serif);font-size:15px;color:var(--accent);min-width:30px;padding-top:3px;letter-spacing:.08em}
+.concept b{font-family:var(--serif);font-size:19px;font-weight:600;display:block}
+.concept p{margin:5px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
+.progress{height:2px;background:var(--rule);margin-top:12px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .6s}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.hidden{display:none!important}
+/* strata profile */
+.strata{border:1px solid var(--rule);margin:14px 0;background:var(--card)}
+.layer{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:12px;letter-spacing:.06em;color:var(--mut);background:var(--paper-2);border-bottom:1px solid var(--rule);transition:background .5s,color .5s}
+.layer:last-child{border-bottom:none}
+.layer.lit{background:var(--s2);color:var(--ink)}
+.layer span:last-child{font-variant-numeric:tabular-nums}
+/* dig grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.tile{aspect-ratio:1;border-radius:3px;border:1px solid var(--rule);position:relative;overflow:hidden;padding:10px 8px;font-family:var(--serif);font-size:26px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:var(--paper-2);color:var(--ink)}
+.tile small{font-family:var(--sans);font-size:10px;color:var(--mut);letter-spacing:.06em;padding:0 2px;text-align:center;line-height:1.3}
+.tile.locked{opacity:.42}
+.tile.dug{background:var(--card);border-color:var(--rule-2)}
+.tile.ok{border-color:var(--ok);box-shadow:inset 0 -2px 0 var(--ok)}
+.tile.no{border-color:var(--no);box-shadow:inset 0 -2px 0 var(--no)}
+.tile .rar{position:absolute;top:6px;right:8px;font-family:var(--sans);font-size:10px;color:var(--mut)}
+@keyframes pulse{0%,100%{border-color:var(--rule-2)}50%{border-color:var(--accent)}}
+.tile.hint{animation:pulse 2s ease-in-out infinite}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(31,28,24,.42);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-bottom:none;border-radius:10px 10px 0 0;max-width:580px;width:100%;max-height:92dvh;overflow:auto;padding:26px 22px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:6px;border-bottom:1px solid var(--rule)}}
+.rarity{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--mut)}
+.r-epic,.r-legendary{color:var(--accent)}
+.artifact-ic{font-size:52px;text-align:center;margin:10px 0}
+.era{color:var(--mut);font-size:12px;letter-spacing:.1em;text-align:center;text-transform:uppercase}
+.claim{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.45;text-align:center;margin:14px 0 16px}
+.argument{color:var(--ink-2);line-height:1.7;background:transparent;border-left:2px solid var(--rule-2);padding:2px 0 2px 14px;font-size:15px}
+.argument b{color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.rulebox{font-size:13px;color:var(--mut);background:transparent;border:1px solid var(--rule);border-radius:3px;padding:9px 12px;line-height:1.55;margin:14px 0 0}
+.verdict{line-height:1.7;padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.verdict.ok{border-top-color:var(--ok)}
+.verdict.no{border-top-color:var(--no)}
+.verdict b{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.verdict.ok b{color:var(--ok)}.verdict.no b{color:var(--no)}
+.lesson{font-family:var(--serif);font-size:16px;line-height:1.6;background:transparent;border:none;border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:16px 0 0;color:var(--ink)}
+.lesson b{color:var(--accent);letter-spacing:.14em;font-size:11px;display:block;margin-bottom:5px;font-family:var(--sans);text-transform:uppercase;font-weight:600}
+.src{font-size:12px;color:var(--mut);line-height:1.6;margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
+.src b{color:var(--mut);letter-spacing:.14em;font-size:10px;text-transform:uppercase}
+.choices{display:grid;gap:8px;margin:14px 0}
+.choice{text-align:left;padding:14px;font-weight:600;background:var(--card)}
+.choice small{display:block;color:var(--mut);font-weight:400;margin-top:4px;line-height:1.45;font-size:13px}
+.choice:hover{border-color:var(--rule-2)}
+.choice.sel-ok{border-color:var(--ok);background:#f2f6f2}
+.choice.sel-no{border-color:var(--no);background:#f9f2f1}
+.choice:disabled{opacity:.9}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.album-item{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:14px 8px;text-align:center;font-size:26px}
+.album-item small{display:block;font-size:11px;color:var(--mut);margin-top:6px;line-height:1.4}
+.album-item.locked{opacity:.4}
+#demoBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:556px;margin:auto;background:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:14px 16px;z-index:60}
+#demoBar b{color:#d9a98a;letter-spacing:.18em;font-size:10px;text-transform:uppercase}
+#demoBar p{margin:6px 0 12px;line-height:1.55;font-size:14px;color:var(--paper)}
+#demoBar button{border-color:rgba(244,239,230,.3);background:transparent;color:var(--paper)}
+#demoBar .btn-primary{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:3px;z-index:70;font-weight:500;font-size:14px}
+.finale-line{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.45;text-align:center;color:var(--ink);margin:22px 0;font-style:italic}
+canvas#cardCanvas{width:100%;border-radius:3px;border:1px solid var(--rule);display:block}
+.kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:600;text-transform:uppercase}
+.mut{color:var(--mut)} .center{text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="logo">STRATA<small>问 掘 · ARCHAEOLOGY OF IDEAS</small></div>
+  <div class="row" style="flex:0 0 auto">
+    <button id="langBtn" aria-label="language">中文</button>
+    <button id="albumBtn">🏺 <span data-i="album">Album</span></button>
+  </div>
+</header>
+
+<main id="home">
+  <h1 data-i="h1">Dig through two thousand years of being wrong.</h1>
+  <p class="sub" data-i="sub">Textbooks present knowledge as if it was always obvious. It wasn't. Excavate the confident wrong answers underneath today's facts — read each era's best argument, then judge: superseded, partially true, or still load-bearing?</p>
+  <div id="concepts"></div>
+  <div class="row">
+    <button class="btn-gold" id="demoBtn"><span data-i="demo">60s Judge Demo</span></button>
+    <button id="howBtn" data-i="how">How it works</button>
+  </div>
+  <p class="sub center" style="font-size:13px;margin-top:18px" data-i="offline">Fully offline · No account · No telemetry · Every claim carries its source</p>
+</main>
+
+<main id="dig" class="hidden">
+  <button id="backBtn">← <span data-i="back">All dig sites</span></button>
+  <h1 id="digTitle" style="font-size:25px"></h1>
+  <p class="sub" id="digSub"></p>
+  <div class="strata" id="strataProfile" aria-label="strata profile"></div>
+  <p class="mut" id="digHint" style="font-size:14px"></p>
+  <div class="grid" id="grid"></div>
+  <button class="btn-primary hidden" id="finaleBtn" style="width:100%"></button>
+</main>
+
+<main id="finale" class="hidden">
+  <div class="kicker center" data-i="bedrock">BEDROCK REACHED</div>
+  <h1 class="center" id="finaleTitle"></h1>
+  <div class="strata" id="finaleStrata"></div>
+  <div class="card" id="finaleStats"></div>
+  <p class="finale-line" data-i="closing">“Today's truth will be someone else's third layer.”</p>
+  <canvas id="cardCanvas" width="1080" height="1350"></canvas>
+  <div class="row" style="margin-top:14px">
+    <button class="btn-primary" id="shareBtn" data-i="share">Share card</button>
+    <button id="downloadBtn" data-i="download">Download</button>
+  </div>
+  <button id="finaleBack" style="width:100%;margin-top:10px" data-i="back2">Back to dig sites</button>
+</main>
+</div>
+
+<div id="modal" class="overlay hidden" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="demoBar" class="hidden"><b>DEMO · <span id="demoStep"></span></b><p id="demoText"></p>
+<div class="row"><button class="btn-primary" id="demoNext">Next →</button><button id="demoExit" data-i="exitDemo">Exit demo</button></div></div>
+
+<script>
+"use strict";
+/* ============ DATA ============ */
+const RARITY={common:{en:"COMMON",zh:"普通",stars:"★"},rare:{en:"RARE",zh:"稀有",stars:"★★"},epic:{en:"EPIC",zh:"史诗",stars:"★★★"},legendary:{en:"LEGENDARY",zh:"传说",stars:"★★★★"}};
+const CLASS={
+ superseded:{en:"Superseded",zh:"已被取代",dEn:"The claim no longer holds.",dZh:"这个说法已经站不住了。"},
+ partial:{en:"Partially true",zh:"部分为真",dEn:"A real insight inside a wrong frame.",dZh:"错误框架里藏着真洞见。"},
+ load:{en:"Still load-bearing",zh:"至今承重",dEn:"Modern science still stands on this.",dZh:"现代科学仍站在它上面。"}
+};
+const CONCEPTS=[
+{id:"disease",icon:"🦠",
+ name:{en:"What Makes Us Sick?",zh:"疾病从何而来？"},
+ tag:{en:"From demons and bad air to germs — and beyond one germ, one disease.",zh:"从恶魔与瘴气到细菌——再超越「一菌一病」。"},
+ layers:[
+  {en:"Surface · Spirits & balance",zh:"表层 · 神灵与平衡",color:"#f9a8d4"},
+  {en:"Seeds & bad air",zh:"种子与瘴气层",color:"#c4b5fd"},
+  {en:"Evidence cracks the surface",zh:"证据裂开地表",color:"#7dd3fc"},
+  {en:"Bedrock · Germs, with limits",zh:"基岩 · 细菌及其边界",color:"#5effc3"}],
+ artifacts:[
+ {id:"d1",layer:0,icon:"🗿",rarity:"rare",era:{en:"Ancient Mesopotamia & Egypt",zh:"古代两河流域与埃及"},
+  name:{en:"Healing Tablet",zh:"疗愈泥板"},
+  claim:{en:"Disease is sent by gods or demons; ritual and prayer drive it out.",zh:"疾病是神灵或恶魔降下的；仪式与祈祷能把它驱走。"},
+  argument:{en:"Plague struck without visible cause and spared neighbours at random. In a world run by gods, an angry deity or a demon was the most coherent explanation available — and healers combined ritual with real herbal remedies.",zh:"瘟疫来得毫无征兆，又随机放过邻居。在神灵主宰的世界里，愤怒的神或恶魔是最自洽的解释——治疗者也把仪式和真实的草药混在一起用。"},
+  answer:"superseded",
+  verdict:{en:"Superseded as an explanation — but note the honesty: it named our ignorance. Naturalistic medicine already coexisted beside it.",zh:"作为解释已被取代——但它诚实地标出了无知。自然主义医学当时已与它并存。"}},
+ {id:"d2",layer:0,icon:"🧪",rarity:"epic",era:{en:"Hippocratic corpus → Galen, 2nd c. CE",zh:"希波克拉底学派 → 盖伦，公元2世纪"},
+  name:{en:"Four Humors Vial",zh:"四体液瓶"},
+  claim:{en:"Health is balance of blood, phlegm, yellow bile and black bile; illness is imbalance.",zh:"健康是血液、黏液、黄胆汁、黑胆汁的平衡；疾病是失衡。"},
+  argument:{en:"Fever felt hot and dry, colds produced phlegm, melancholy seemed cold and dark. The four humors matched the four elements and four temperaments — a complete, elegant system. Bloodletting followed logically: too much blood, remove some.",zh:"发烧是热而干，感冒生痰，忧郁阴冷。 四体液对应四元素、四气质——完整而优雅。放血顺理成章：血太多了，放掉一些。"},
+  answer:"superseded",
+  verdict:{en:"Superseded. It ruled medicine for ~1,500 years because it explained everything — and a theory that explains everything predicts nothing.",zh:"已被取代。它统治医学约1500年，因为它什么都能解释——而什么都能解释的理论，什么都预测不了。"}},
+ {id:"d3",layer:1,icon:"🌱",rarity:"epic",era:{en:"Fracastoro, 1546",zh:"弗拉卡斯托罗，1546年"},
+  name:{en:"Contagion Seeds",zh:"传染之种"},
+  claim:{en:"Invisible 'seeds of contagion' spread disease by contact, objects, and air.",zh:"看不见的「传染之种」通过接触、物品和空气传播疾病。"},
+  argument:{en:"Syphilis and plague clearly travelled person to person and clung to clothing and bedding. Fracastoro proposed tiny unseen particles — seminaria contagionum — three centuries before microscopes could show them.",zh:"梅毒和鼠疫明显人传人，还附着在衣物被褥上。弗拉卡斯托罗提出微小不可见的颗粒——比显微镜能看见它们早了三个世纪。"},
+  answer:"partial",
+  verdict:{en:"Partially true: the transmission routes were right, the 'seeds' were a placeholder. A correct shape with nothing inside it — yet.",zh:"部分为真：传播途径说对了，「种子」只是占位符。形状正确，里面还是空的——暂时。"}},
+ {id:"d4",layer:1,icon:"🌫️",rarity:"common",era:{en:"Miasma theory, dominant 19th c.",zh:"瘴气学说，19世纪占主导"},
+  name:{en:"Miasma Badge",zh:"瘴气徽章"},
+  claim:{en:"Bad air from rotting matter causes cholera and fever.",zh:"腐烂物质散发的坏空气导致霍乱和发热。"},
+  argument:{en:"Disease maps matched smell maps: swamps, sewers, crowded slums. And when cities cleaned up the stench, deaths fell. The correlation was real and repeatable — the strongest evidence of its day.",zh:"疾病地图与臭味地图重合：沼泽、下水道、拥挤贫民窟。城市清除了臭味，死亡就下降。相关性真实可重复——是当时最强的证据。"},
+  answer:"superseded",
+  verdict:{en:"Superseded — the classic trap: sanitation worked, but by separating sewage from drinking water, not by sweetening air. Right intervention, wrong mechanism.",zh:"已被取代——经典陷阱：卫生改革有效，但靠的是把污水与饮水分开，不是让空气变香。干预对了，机制错了。"}},
+ {id:"d5",layer:2,icon:"🧼",rarity:"rare",era:{en:"Semmelweis, Vienna 1847",zh:"塞麦尔维斯，维也纳1847年"},
+  name:{en:"Chlorinated Lime Basin",zh:"漂白粉洗手盆"},
+  claim:{en:"Doctors' hands carry 'cadaverous particles'; washing in chlorinated lime saves mothers.",zh:"医生的手携带「尸体颗粒」；用漂白粉溶液洗手能救产妇。"},
+  argument:{en:"In the doctors' ward, childbed fever killed far more mothers than in the midwives' ward. After mandatory handwashing, deaths collapsed. Semmelweis had numbers, not a mechanism — and the establishment rejected him.",zh:"医生病房的产褥热死亡率远高于助产士病房。强制洗手后，死亡骤降。塞麦尔维斯有数字、没机制——医学界拒绝了他。"},
+  answer:"partial",
+  verdict:{en:"Partially true: the observation and the practice survived; 'cadaverous particles' were a placeholder that germ theory later filled in. Hand hygiene is load-bearing — his explanation of it was not.",zh:"部分为真：观察与做法都活了下来；「尸体颗粒」是后来被细菌理论填上的占位符。手卫生至今承重——他对它的解释没有。"}},
+ {id:"d6",layer:2,icon:"🗺️",rarity:"legendary",era:{en:"John Snow, London 1854",zh:"约翰·斯诺，伦敦1854年"},
+  name:{en:"Broad Street Map",zh:"宽街地图"},
+  claim:{en:"Cholera spreads through contaminated drinking water, not bad air.",zh:"霍乱通过受污染的饮用水传播，不是坏空气。"},
+  argument:{en:"Snow plotted cholera deaths and found them clustered around one water pump — and households with a different water supply were spared, even breathing the same air. The map alone wasn't proof; the comparison was.",zh:"斯诺把霍乱死亡标在地图上，发现它们聚集在一口水泵周围——而用水来源不同的人家即使呼吸同样的空气也幸免。地图本身不是证据，对比才是。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: this is the founding move of epidemiology — compare exposed and unexposed. (The pump handle was removed by the local board, not Snow himself.)",zh:"至今承重：这是流行病学的奠基动作——比较暴露与未暴露人群。（泵柄是当地委员会拆的，不是斯诺本人。）"}},
+ {id:"d7",layer:3,icon:"🔬",rarity:"legendary",era:{en:"Pasteur 1860s → Koch 1882",zh:"巴斯德1860年代 → 科赫1882年"},
+  name:{en:"Tuberculosis Bacillus",zh:"结核杆菌"},
+  claim:{en:"Specific microscopic germs cause specific diseases.",zh:"特定的微观细菌导致特定的疾病。"},
+  argument:{en:"Pasteur showed microbes drive fermentation and decay; Koch isolated the tuberculosis bacillus in 1882 and showed it in every case. The invisible seeds of 1546 finally had faces.",zh:"巴斯德证明微生物驱动发酵与腐败；科赫1882年分离出结核杆菌，并在每个病例中都找到它。1546年的不可见之种终于有了面孔。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: germ theory underpins antibiotics, vaccines and sterilisation. It took 300 years for Fracastoro's placeholder to fill in.",zh:"至今承重：细菌理论支撑着抗生素、疫苗与消毒。弗拉卡斯托罗的占位符等了300年才被填满。"}},
+ {id:"d8",layer:3,icon:"🧩",rarity:"epic",era:{en:"Koch's postulates, 1884/1890 → today",zh:"科赫法则，1884/1890年 → 今天"},
+  name:{en:"One Germ, One Disease?",zh:"一菌一病？"},
+  claim:{en:"Each disease has one germ; find it in every patient and nowhere else.",zh:"每种疾病对应一种细菌；每个病人身上都有、健康人身上没有。"},
+  argument:{en:"Koch's postulates gave medicine a rigorous checklist for proving causation — and it worked brilliantly for tuberculosis and cholera. A clean rule for a messy world.",zh:"科赫法则给了医学一套严格的因果证明清单——对结核和霍乱效果卓越。为混乱世界准备的干净规则。"},
+  answer:"partial",
+  verdict:{en:"Partially true: asymptomatic carriers, polymicrobial infections and unculturable pathogens break the checklist. Germs are necessary, rarely sufficient — host and environment co-author disease.",zh:"部分为真：无症状携带者、多菌感染、难培养病原体都打破清单。细菌是必要的，却很少是充分的——宿主与环境共同书写疾病。"}},
+ {id:"d9",layer:3,icon:"🌐",rarity:"rare",era:{en:"Modern synthesis, 21st c.",zh:"现代综合，21世纪"},
+  name:{en:"Host–Microbe–Environment",zh:"宿主-微生物-环境"},
+  claim:{en:"Disease emerges from microbe, immune system, genetics and environment together.",zh:"疾病由微生物、免疫系统、遗传与环境共同涌现。"},
+  argument:{en:"The same virus hospitalises one person and spares another; gut microbes train immunity; air pollution changes infection risk. The unit of disease is a system, not a single invader.",zh:"同一种病毒让一人住院、放过另一人；肠道微生物训练免疫；空气污染改变感染风险。疾病的单位是一个系统，不是一个入侵者。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing — for now. This is our bedrock. Someone will dig under it.",zh:"至今承重——暂时。这是我们的基岩。将来会有人挖到它下面。"}}
+ ]},
+{id:"atom",icon:"⚛️",
+ name:{en:"What Is Matter Made Of?",zh:"物质由什么构成？"},
+ tag:{en:"From uncuttable atoms to mostly-empty space and quantum clouds.",zh:"从不可分割的原子到近乎空无的空间与量子云。"},
+ layers:[
+  {en:"Surface · Elements & atoms",zh:"表层 · 元素与原子",color:"#f9a8d4"},
+  {en:"Alchemy & ratios",zh:"炼金与比例层",color:"#c4b5fd"},
+  {en:"The atom cracks open",zh:"原子被撬开",color:"#7dd3fc"},
+  {en:"Bedrock · Quantum & quarks",zh:"基岩 · 量子与夸克",color:"#5effc3"}],
+ artifacts:[
+ {id:"a1",layer:0,icon:"🪨",rarity:"rare",era:{en:"Democritus, 5th c. BCE",zh:"德谟克利特，公元前5世纪"},
+  name:{en:"Atomos Pebble",zh:"原子之石"},
+  claim:{en:"Matter is made of tiny uncuttable pieces — atomos — moving in void.",zh:"物质由微小不可分割的碎片——原子——在虚空中运动构成。"},
+  argument:{en:"Cut a stone in half, then again: either division ends somewhere, or matter dissolves into nothing. Democritus chose a floor: indivisible atoms, differing only in shape and arrangement, explaining all variety.",zh:"把石头切半、再切：要么分割有终点，要么物质消散为无。德谟克利特选了底线：不可分割的原子，仅形状与排列不同，解释万物多样性。"},
+  answer:"partial",
+  verdict:{en:"Partially true: discrete atoms and void were a staggering guess; 'uncuttable' was wrong. The name survived its meaning.",zh:"部分为真：离散原子与虚空是惊人的猜测；「不可分割」错了。名字活得比含义久。"}},
+ {id:"a2",layer:0,icon:"🔥",rarity:"common",era:{en:"Aristotle, 4th c. BCE",zh:"亚里士多德，公元前4世纪"},
+  name:{en:"Four Elements Tablet",zh:"四元素板"},
+  claim:{en:"Everything is earth, water, air and fire, continuously blended; no void, no atoms.",zh:"万物是土、水、气、火的连续混合；没有虚空，没有原子。"},
+  argument:{en:"Wood burns into flame, smoke, ash and moisture — fire, air, earth, water visibly leaving. Aristotle's elements matched everyday transformation and needed no invisible particles. His authority buried atomism for two millennia.",zh:"木头燃烧成火焰、烟、灰与水汽——火、气、土、水肉眼可见地离开。四元素吻合日常变化，无需不可见粒子。他的权威埋葬原子论两千年。"},
+  answer:"superseded",
+  verdict:{en:"Superseded. A warning label for all science: the most respected voice in the room can hold back the right idea for 2,000 years.",zh:"已被取代。给所有科学的警示牌：房间里最受尊敬的声音，能把正确的想法压住2000年。"}},
+ {id:"a3",layer:1,icon:"⚗️",rarity:"epic",era:{en:"Alchemy, medieval → 17th c.",zh:"炼金术，中世纪 → 17世纪"},
+  name:{en:"Philosopher's Stone",zh:"哲人石"},
+  claim:{en:"Base metals like lead can be transmuted into gold by the right chemical process.",zh:"铅等贱金属能通过正确的化学过程嬗变为金。"},
+  argument:{en:"Metals rust, alloys mimic gold, mercury looks like liquid silver — matter clearly transforms. Alchemists built furnaces, acids and distillation chasing the Stone, and accidentally founded chemistry's toolbox.",zh:"金属会锈、合金仿金、水银如液态银——物质显然在变化。炼金术士为哲人石造出熔炉、酸与蒸馏，意外创立了化学的工具箱。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: chemistry rearranges atoms, it cannot change lead (82 protons) into gold (79). Nuclear physics can — at absurd cost. Wrong goal, priceless methods.",zh:"已被取代：化学重排原子，无法把铅（82质子）变金（79质子）。核物理可以——代价荒谬。目标错了，方法无价。"}},
+ {id:"a4",layer:1,icon:"⚖️",rarity:"rare",era:{en:"Dalton, 1808",zh:"道尔顿，1808年"},
+  name:{en:"Combining Ratios",zh:"化合比例"},
+  claim:{en:"Each element is indivisible identical atoms; compounds form in whole-number ratios.",zh:"每种元素是不可分割的相同原子；化合物按整数比形成。"},
+  argument:{en:"Elements always combine in fixed mass ratios — water is always 1:8 hydrogen to oxygen by mass. Dalton's atoms explained the arithmetic of chemistry in one stroke.",zh:"元素总是按固定质量比化合——水永远是氢氧1:8。道尔顿的原子一举解释了化学的算术。"},
+  answer:"partial",
+  verdict:{en:"Partially true: ratios and element-atoms are load-bearing; 'indivisible' and 'identical' fell to electrons and isotopes.",zh:"部分为真：比例与元素原子至今承重；「不可分割」与「完全相同」倒在电子与同位素面前。"}},
+ {id:"a5",layer:2,icon:"🍮",rarity:"rare",era:{en:"Thomson, electron 1897 · model 1904",zh:"汤姆孙，电子1897年 · 模型1904年"},
+  name:{en:"Plum Pudding",zh:"葡萄干布丁"},
+  claim:{en:"Atoms contain tiny negative electrons embedded in a positive sphere, like plums in pudding.",zh:"原子含微小负电子，嵌在正电球体中，如布丁里的葡萄干。"},
+  argument:{en:"Cathode rays bent in electric and magnetic fields, revealing particles far lighter than atoms. The atom had parts — and was electrically neutral overall, so positive charge had to be spread somewhere.",zh:"阴极射线在电场磁场中偏转，揭示出远轻于原子的粒子。原子有组成部分——且整体电中性，正电荷必须分布在某处。"},
+  answer:"partial",
+  verdict:{en:"Partially true: the electron (1897) is forever; the pudding (1904) lasted seven years. Discoveries outlive the models built to house them.",zh:"部分为真：电子（1897）永存；布丁模型（1904）活了七年。发现比安放它的模型活得久。"}},
+ {id:"a6",layer:2,icon:"🎯",rarity:"legendary",era:{en:"Geiger–Marsden 1909 · Rutherford 1911",zh:"盖革-马斯登1909年 · 卢瑟福1911年"},
+  name:{en:"Gold Foil",zh:"金箔"},
+  claim:{en:"The atom is mostly empty space with a tiny, dense, positive nucleus.",zh:"原子大多是空的，中心有微小致密的正电原子核。"},
+  argument:{en:"Alpha particles fired at gold foil mostly passed through — but a few bounced straight back, 'like firing a shell at tissue paper and it rebounding'. Only a concentrated nucleus explains both.",zh:"α粒子射向金箔大多穿过——但极少数径直弹回，「像炮弹打在纸巾上反弹」。只有集中的原子核能同时解释两者。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: the nuclear atom is the foundation under all of chemistry and nuclear physics.",zh:"至今承重：核式原子是全部化学与核物理的地基。"}},
+ {id:"a7",layer:2,icon:"🪐",rarity:"epic",era:{en:"Bohr, 1913",zh:"玻尔，1913年"},
+  name:{en:"Quantized Orbits",zh:"量子化轨道"},
+  claim:{en:"Electrons circle the nucleus only in fixed allowed orbits, jumping between them.",zh:"电子只能在固定允许轨道上绕核运动，在轨道间跃迁。"},
+  argument:{en:"Hydrogen glows at exact spectral lines, not a smear. Bohr's allowed orbits predicted those lines precisely — quantisation was real, whatever electrons were actually doing.",zh:"氢发光是精确谱线，不是模糊一片。玻尔的允许轨道精确预测了谱线——无论电子实际在做什么，量子化是真的。"},
+  answer:"partial",
+  verdict:{en:"Partially true: quantised energy levels survive in every textbook; literal planetary orbits do not. A ladder drawn over a cloud.",zh:"部分为真：量子化能级活在每本教科书里；字面行星轨道没有。在云上画的梯子。"}},
+ {id:"a8",layer:3,icon:"☁️",rarity:"legendary",era:{en:"Schrödinger, 1926",zh:"薛定谔，1926年"},
+  name:{en:"Electron Cloud",zh:"电子云"},
+  claim:{en:"Electrons are probability clouds — orbitals — not tiny planets on tracks.",zh:"电子是概率云——轨道——不是轨道上的小行星。"},
+  argument:{en:"Wave mechanics predicted spectra, bonding and chemistry with unmatched precision, while forbidding exact electron paths. The cloud is not ignorance; it is the shape of the thing itself.",zh:"波动力学以无与伦比的精度预测光谱、成键与化学，同时禁止精确电子路径。云不是无知；它就是事物本身的形状。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: quantum mechanics is the most precisely tested theory in science — and the strangest bedrock we have.",zh:"至今承重：量子力学是科学史上被最精确检验的理论——也是我们最奇怪的基岩。"}},
+ {id:"a9",layer:3,icon:"🧱",rarity:"epic",era:{en:"Gell-Mann & Zweig, 1964",zh:"盖尔曼与茨威格，1964年"},
+  name:{en:"Quarks",zh:"夸克"},
+  claim:{en:"Protons and neutrons are themselves built from smaller particles: quarks.",zh:"质子和中子本身由更小的粒子构成：夸克。"},
+  argument:{en:"Particle colliders kept finding new 'elementary' particles — too many. Quarks explained the zoo with a few building blocks, later confirmed by scattering experiments probing inside protons.",zh:"对撞机不断发现新的「基本」粒子——太多了。夸克用少数积木解释了整个动物园，后被深入质子内部的散射实验确认。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing — for now. 'Uncuttable' has been cut three times. Democritus would be delighted, and wrong again.",zh:"至今承重——暂时。「不可分割」已被切开三次。德谟克利特会很高兴，然后再次错下去。"}}
+ ]},
+{id:"mind",icon:"🧠",
+ name:{en:"Where Is the Mind?",zh:"心智在哪里？"},
+ tag:{en:"From a heart that thinks to a brain that computes — and the hard question we still cannot close.",zh:"从会思考的心脏到会计算的脑——以及那道我们仍未合上的难题。"},
+ layers:[
+  {en:"Surface · The thinking heart",zh:"表层 · 会思考的心",color:"#f9a8d4"},
+  {en:"Spirits & ventricles",zh:"精气与脑室层",color:"#c4b5fd"},
+  {en:"The brain gets specific",zh:"大脑变得具体",color:"#7dd3fc"},
+  {en:"Bedrock · Computation, with a gap",zh:"基岩 · 计算，及一道裂缝",color:"#5effc3"}],
+ artifacts:[
+ {id:"m1",layer:0,icon:"🫀",rarity:"rare",era:{en:"Egyptian & Aristotelian antiquity",zh:"古埃及与亚里士多德时代"},
+  name:{en:"Thinking Heart",zh:"会思考的心"},
+  claim:{en:"The heart is the seat of thought, feeling and will; the brain merely cools the blood.",zh:"心脏是思想、情感与意志的所在；大脑只是给血液降温。"},
+  argument:{en:"The heart is the organ you can feel reacting — it races with fear, pounds with effort, stops at death. Nothing in the head is ever felt to move. Aristotle's answer was the natural reading of the body's only visible signal.",zh:"心脏是你能感觉到在反应的器官——害怕时狂跳、用力时猛撞、死亡时停摆。头颅里没有任何东西被感觉到在动。亚里士多德给出的，是对身体唯一可见信号最自然的解读。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: the brain does the thinking. But note how the error was made — it mistook visibility for function.",zh:"已被取代：思考的是脑。但注意错误怎么来的——把「可见」当成了「功能」。"},
+  lesson:"importance is not function"},
+ {id:"m2",layer:1,icon:"💨",rarity:"epic",era:{en:"Galen → medieval ventricles, 2nd c. CE onward",zh:"盖伦 → 中世纪脑室说，公元2世纪起"},
+  name:{en:"Animal Spirits",zh:"动物精气"},
+  claim:{en:"Mental functions live in the brain's fluid-filled ventricles; 'animal spirits' carry them through nerves.",zh:"心智功能存在于脑室液体中；「动物精气」通过神经传输它们。"},
+  argument:{en:"Dissection showed hollow chambers and fluid, and nerves as tubes. Fluid in tubes moving things was the best available model of how a body transmits anything — the same logic as hydraulics, which worked.",zh:"解剖看到中空腔室与液体，神经像管子。管中液体推动东西，是当时能有的最好模型——和水力学同一套逻辑，而水力学是管用的。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: the ventricles are plumbing, not mind. But the intuition that the mind is a physical process in the brain was right.",zh:"已被取代：脑室是管道，不是心智。但「心智是脑内的物理过程」这个直觉是对的。"},
+  lesson:"seeing structure is not seeing function"},
+ {id:"m3",layer:2,icon:"🔗",rarity:"rare",era:{en:"Descartes, 1649",zh:"笛卡尔，1649年"},
+  name:{en:"Pineal Gateway",zh:"松果体之门"},
+  claim:{en:"Mind and body meet at the pineal gland, where the soul moves the animal spirits.",zh:"心与身在松果体处相遇，灵魂在此驱动动物精气。"},
+  argument:{en:"The body is a machine, the mind is not — so somewhere a translation must happen. Descartes picked the one brain structure he knew to be single and midline, since the soul must be one thing, not two.",zh:"身体是机器，心智不是——所以某处必须发生转换。笛卡尔挑了唯一一个他知道是单一且居中的脑结构，因为灵魂必须是一个，不是两个。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: the pineal gland makes melatonin, not decisions. The placement was wrong; the question it answered was real.",zh:"已被取代：松果体分泌褪黑素，不做决定。位置错了；它要回答的问题是真实的。"},
+  lesson:"an undescribable interface is a named gap"},
+ {id:"m4",layer:2,icon:"🧩",rarity:"legendary",era:{en:"Broca, 1861 · Wernicke, 1874",zh:"布洛卡1861年 · 韦尼克1874年"},
+  name:{en:"Speech Area",zh:"语言区"},
+  claim:{en:"Specific mental functions have specific physical locations in the cortex.",zh:"特定的心智功能在皮层上有特定的物理位置。"},
+  argument:{en:"Broca's patient could understand everything but say almost nothing; the autopsy showed a lesion in one spot on the left frontal lobe. Wernicke found the mirror case: fluent speech, no comprehension, a different spot. Two deficits, two addresses.",zh:"布洛卡的患者什么都听得懂，却几乎说不出话；尸检显示左额叶一处损伤。韦尼克找到镜像病例：说话流畅、完全听不懂，位置不同。两个缺陷，两个地址。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: functional localisation founded modern neuroscience. It has grown subtler — networks, not pigeonholes — but the founding move holds.",zh:"至今承重：功能定位奠基了现代神经科学。它后来变得更细——是网络而非鸽笼——但奠基动作成立。"},
+  lesson:"one patient and one autopsy can overturn a millennium"},
+ {id:"m5",layer:2,icon:"🗺️",rarity:"epic",era:{en:"Penfield's homunculus, 1937–1950s",zh:"彭菲尔德的「小人」，1937–1950年代"},
+  name:{en:"Cortical Homunculus",zh:"皮层小人"},
+  claim:{en:"The body is mapped onto the cortex in proportion to sensitivity, not to actual body size.",zh:"身体按敏感度而非实际大小映射到皮层上。"},
+  argument:{en:"Stimulating points on the exposed cortex during surgery made patients report sensations in specific body parts, and the map was grotesque: huge hands and lips, tiny back. The distortion was the evidence — it matched how finely we feel, not how big we are.",zh:"手术中刺激暴露的皮层，病人报告特定身体部位有感觉，而地图 grotesque：巨大的手和嘴唇、极小的背。这种扭曲正是证据——它吻合我们感受的精细度，而不是体型。"},
+  answer:"partial",
+  verdict:{en:"Partially true: the map is real and still used clinically. Its sharp borders are not — the cortex is messier and more overlapping than a drawing admits.",zh:"部分为真：映射真实存在，至今临床在用。但锐利的边界不是——皮层比图承认的更乱、更重叠。"},
+  lesson:"a useful diagram outlives the precision it claims"},
+ {id:"m6",layer:3,icon:"💻",rarity:"legendary",era:{en:"Computational theory of mind, 1943 → today",zh:"心智计算理论，1943年 → 今天"},
+  name:{en:"The Mind as Computation",zh:"心智即计算"},
+  claim:{en:"Mental states are computations over representations; the brain is an information-processing system.",zh:"心理状态是对表征的计算；大脑是信息处理系统。"},
+  argument:{en:"McCulloch and Pitts showed networks of simple units could compute logical functions; the brain is made of such units. If thought is computation, then mind can be studied without solving consciousness first — and the strategy worked for sixty years.",zh:"麦卡洛克与皮茨证明，简单单元组成的网络可以计算逻辑函数；大脑就是由这样的单元组成。如果思维是计算，那么不必先解决意识问题也能研究心智——这个策略奏效了六十年。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: it is the working framework of cognitive science and AI. What it leaves open is why any of it is experienced from the inside — the hard problem, still unnamed by any better theory.",zh:"至今承重：它是认知科学与 AI 的工作框架。它没合上的是——这一切为何被从内部体验到——那道难题，至今没有更好的理论命名它。"},
+  lesson:"a theory can be true at one level and silent at another"}
+ ]},
+{id:"earth",icon:"🌍",
+ name:{en:"How Old Is the Earth?",zh:"地球有多老？"},
+ tag:{en:"From six thousand years to four and a half billion — the number that had to be forced.",zh:"从六千年到四十五亿年——一个被逼出来的数字。"},
+ layers:[
+  {en:"Surface · Sacred chronology",zh:"表层 · 神圣年表",color:"#f9a8d4"},
+  {en:"Rates & cooling",zh:"速率与冷却层",color:"#c4b5fd"},
+  {en:"The rocks answer back",zh:"岩石开始回话",color:"#7dd3fc"},
+  {en:"Bedrock · 4.54 billion years",zh:"基岩 · 45.4亿年",color:"#5effc3"}],
+ artifacts:[
+ {id:"e1",layer:0,icon:"📜",rarity:"common",era:{en:"Ussher, 1650",zh:"厄谢尔，1650年"},
+  name:{en:"Ussher's Chronology",zh:"厄谢尔年表"},
+  claim:{en:"Creation occurred in 4004 BCE, on the evening before 23 October.",zh:"创世发生于公元前4004年，10月23日前夜。"},
+  argument:{en:"Ussher added up the genealogies and reigns in the Hebrew Bible, a legitimate reading of the only written chronology he trusted. He was a superb scholar using the best source he had — and the arithmetic was correct.",zh:"厄谢尔把希伯来圣经里的族谱和在位年数逐条相加，这是对他唯一信任的成文年表的一次合法解读。他是极优秀的学者，用了最好的材料——算术本身没错。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: the Earth is ~4.54 billion years old. The method was sound; the input was one book.",zh:"已被取代：地球约45.4亿年。方法本身可靠；输入只有一本书。"},
+  lesson:"precise is not correct"},
+ {id:"e2",layer:1,icon:"🌡️",rarity:"epic",era:{en:"Buffon → Kelvin, 1778–1862",zh:"布丰 → 开尔文，1778–1862年"},
+  name:{en:"Cooling Sphere",zh:"冷却球体"},
+  claim:{en:"The Earth is a cooling sphere; its age can be computed from how long it takes to cool.",zh:"地球是一个正在冷却的球体；其年龄可由冷却所需时间算出。"},
+  argument:{en:"This was real physics: heat the model, measure the cooling rate, extrapolate. Buffon got ~75,000 years, Kelvin got 20–100 million — and both were rigorous. Kelvin's number was too small only because nobody knew the Earth has a radioactive heat source.",zh:"这是真正的物理学：加热模型、测冷却速率、外推。布丰算出约7.5万年，开尔文算出2000万到1亿年——两人都很严谨。开尔文的数字偏小，只因为当时没人知道地球内部有放射性热源。"},
+  answer:"partial",
+  verdict:{en:"Partially true: the Earth really is cooling and really does have a computable thermal history. The method survived; the missing input — radioactivity — was found in 1903.",zh:"部分为真：地球确实在冷却，也确实有可计算的热历史。方法活下来了；缺失的输入——放射性——在1903年被发现。"},
+  lesson:"a calculation can fail on an unknown input"},
+ {id:"e3",layer:1,icon:"🌊",rarity:"common",era:{en:"Neptunism & catastrophism, 18th–19th c.",zh:"水成说与灾变说，18–19世纪"},
+  name:{en:"Universal Flood",zh:"全球大洪水"},
+  claim:{en:"All rock layers were laid down by one global flood, in a single short episode.",zh:"所有岩层都由一次全球大洪水在短期内沉积形成。"},
+  argument:{en:"Fossils of sea creatures sit on mountaintops, and layers look like sediment settling out of water. A global flood explained both at once, and explained them fast — which matched the short chronologies people already held.",zh:"海生生物化石出现在山顶，岩层看起来像水中沉积物沉降。一次全球洪水同时解释了这两点，而且解释得很快——正好吻合人们已经接受的短年表。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: layers accumulated over hundreds of millions of years, most of them under shallow seas, at wildly different times. One event cannot produce a stack of different worlds.",zh:"已被取代：岩层是在数亿年间累积的，多数形成于浅海，时间跨度极大。一次事件造不出一叠不同的世界。"},
+  lesson:"one event that explains everything explains nothing"},
+ {id:"e4",layer:2,icon:"🪨",rarity:"legendary",era:{en:"Hutton 1788 · Lyell 1830s",zh:"赫顿1788年 · 莱伊尔1830年代"},
+  name:{en:"Unconformity at Siccar Point",zh:"西卡角不整合"},
+  claim:{en:"The Earth's history is immensely long, and the same slow processes we see now built it.",zh:"地球历史极其漫长，是今天我们看到的这些缓慢过程建起了它。"},
+  argument:{en:"At Siccar Point, Hutton saw vertical layers truncated and then overlaid by horizontal ones — two separate cycles of deposition, tilting, and erosion, one on top of the other. That stack requires vast time; no flood makes a folded sandwich.",zh:"在西卡角，赫顿看到竖直岩层被截断、其上又覆以水平岩层——两个各自独立的沉积、倾斜、侵蚀循环叠在一起。这一叠岩层需要极长的时间；洪水做不出一个褶皱三明治。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: deep time and uniformitarianism are the frame all geology sits in. Lyell then over-corrected — the record does contain sudden catastrophes too.",zh:"至今承重：深时与均变论是所有地质学的框架。莱伊尔后来矫正过度——记录里确实也有突变灾变。"},
+  lesson:"some truths are forced, not proved"},
+ {id:"e5",layer:2,icon:"☢️",rarity:"legendary",era:{en:"Rutherford, 1905",zh:"卢瑟福，1905年"},
+  name:{en:"Helium Clock",zh:"氦钟"},
+  claim:{en:"Radioactive decay is a reliable clock; measure helium in a rock to date it.",zh:"放射性衰变是可靠的时钟；测岩石中的氦即可定年。"},
+  argument:{en:"Decay rates are constant and independent of temperature, pressure and chemistry — unlike every earlier method. Rutherford dated a mineral and announced an age of 500 million years, then heard the room laugh: Kelvin was sitting there, and Kelvin's own physics said 20 million.",zh:"衰变速率恒定，不受温度、压力与化学状态影响——与之前所有方法都不同。卢瑟福给一块矿物定年，宣布5亿年，然后听见满堂笑声：开尔文就坐在台下，而开尔文自己的物理学说只有2000万年。"},
+  answer:"partial",
+  verdict:{en:"Partially true: radioactive dating is the foundation of all modern geochronology. Helium specifically leaks out of minerals, so the first clock was wrong — uranium-lead replaced it.",zh:"部分为真：放射性定年是全部现代地质年代学的基础。但氦会从矿物中逸出，所以第一只钟是错的——铀铅法取代了它。"},
+  lesson:"yesterday's missing input becomes tomorrow's instrument"},
+ {id:"e6",layer:3,icon:"⏳",rarity:"legendary",era:{en:"Patterson, 1953–1956",zh:"帕特森，1953–1956年"},
+  name:{en:"4.54 Billion",zh:"45.4亿"},
+  claim:{en:"The Earth is 4.54 ± 0.05 billion years old.",zh:"地球年龄为45.4±0.5亿年。"},
+  argument:{en:"Patterson measured lead isotopes in meteorites and in ocean sediment, assuming Earth and meteorites formed from the same reservoir at the same time. Three independent samples — meteorite, ocean, deep crust — converged on one number. He was also measuring his own contamination, which is why the answer took three years.",zh:"帕特森测量陨石与海洋沉积物中的铅同位素，假设地球与陨石在同一时间由同一储库形成。三个独立样本——陨石、海水、深部地壳——收敛到同一个数字。他同时还在测自己的污染，所以答案花了三年。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: 4.54 billion years, confirmed by every later method. The number has not moved in seventy years.",zh:"至今承重：45.4亿年，被此后每一种方法确认。这个数字七十年没动过。"},
+  lesson:"converging independent evidence is the difference between knowing and believing"}
+ ]},
+{id:"life",icon:"🐒",
+ name:{en:"Where Did Species Come From?",zh:"物种从哪来？"},
+ tag:{en:"From fixed kinds to descent with modification — a theory that had to wait for its mechanism.",zh:"从固定种类到带有修饰的传衍——一个必须等来机制的理论。"},
+ layers:[
+  {en:"Surface · Fixed kinds",zh:"表层 · 固定种类",color:"#f9a8d4"},
+  {en:"Transformations & inheritance",zh:"转变与遗传层",color:"#c4b5fd"},
+  {en:"The evidence assembles",zh:"证据开始汇合",color:"#7dd3fc"},
+  {en:"Bedrock · Evolution + genetics",zh:"基岩 · 演化加遗传学",color:"#5effc3"}],
+ artifacts:[
+ {id:"l1",layer:0,icon:"📖",rarity:"common",era:{en:"Natural theology, 17th–19th c.",zh:"自然神学，17–19世纪"},
+  name:{en:"Fixity of Species",zh:"物种固定"},
+  claim:{en:"Species are fixed kinds, created once and unchanged since.",zh:"物种是固定的种类，被创造一次后从未改变。"},
+  argument:{en:"Every species you have ever seen is a stable kind — dogs have always been dogs. Change between kinds has never been observed, and a world of stable kinds is exactly what a created order should look like.",zh:"你见过的每个物种都是稳定的种类——狗一直是狗。种类之间的转变从未被观察到，而一个由稳定种类组成的世界，正是「被创造的秩序」应有的样子。"},
+  answer:"superseded",
+  verdict:{en:"Superseded: species change, and they share ancestry. The error was inferring 'never' from 'not in my lifetime'.",zh:"已被取代：物种在变，而且共享祖先。错误在于把「我一生没见过」推成「从来没有」。"},
+  lesson:"'I have never seen it' is the weakest and most persuasive evidence"},
+ {id:"l2",layer:1,icon:"🦒",rarity:"epic",era:{en:"Lamarck, 1809",zh:"拉马克，1809年"},
+  name:{en:"Inheritance of Acquired Traits",zh:"用进废退与获得性遗传"},
+  claim:{en:"Organisms change through use and disuse, and pass those changes to offspring.",zh:"生物因使用与不使用而改变，并把改变传给后代。"},
+  argument:{en:"Giraffes stretch for high leaves, so their necks lengthen; blacksmiths' sons are born with stronger arms — or so it seemed. Lamarck was the first to insist that species change by a natural process and that the environment drives it. He got the driver right and the channel wrong.",zh:"长颈鹿为够高处的叶子而伸长脖子，脖子就变长；铁匠的儿子生来手臂更强——至少看起来如此。拉马克第一个坚持物种变化是自然过程、环境是驱动力。他驱动说对了，通道说错了。"},
+  answer:"partial",
+  verdict:{en:"Partially true: environment drives change, and development does respond to use. But acquired traits are not inherited through the germline — heredity runs through genes, not through experience.",zh:"部分为真：环境驱动变化，发育确实响应使用。但获得性性状不经生殖系遗传——遗传走的是基因，不是经历。"},
+  lesson:"asking the right question beats answering the wrong one well"},
+ {id:"l3",layer:2,icon:"🐢",rarity:"legendary",era:{en:"Darwin & Wallace, 1858–1859",zh:"达尔文与华莱士，1858–1859年"},
+  name:{en:"Natural Selection",zh:"自然选择"},
+  claim:{en:"Species arise by descent with modification, driven by selection on heritable variation.",zh:"物种通过带有修饰的传衍产生，由对可遗传变异的筛选驱动。"},
+  argument:{en:"Darwin had three facts and one inference: organisms vary, variation is partly heritable, and more young are produced than can survive. Therefore variants better suited to conditions leave more offspring — and over deep time that accumulates. He had no mechanism for heredity at all; he had the shape of the answer.",zh:"达尔文有三个事实和一个推论：生物存在变异、变异部分可遗传、产生的后代多于能存活的。因此更适应条件的变异留下更多后代——在深时中累积。他完全不知道遗传的机制；他手里是答案的形状。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: selection is the core of all biology. Its missing mechanism — heredity — was filled by Mendel and then by DNA, sixty to ninety years later.",zh:"至今承重：选择是全部生物学的核心。它缺失的机制——遗传——由孟德尔、再后来由 DNA 在六十到九十年后填上。"},
+  lesson:"a mechanism only has to be slow enough to look like design"},
+ {id:"l4",layer:2,icon:"🌱",rarity:"rare",era:{en:"Mendel, 1866 (ignored until 1900)",zh:"孟德尔，1866年（直到1900年才被重发现）"},
+  name:{en:"Discrete Inheritance",zh:"离散遗传"},
+  claim:{en:"Traits are inherited as discrete units, in predictable ratios, not by blending.",zh:"性状以离散单元遗传，比例可预测，不是混合。"},
+  argument:{en:"Mendel counted pea plants and found clean 3:1 ratios — the signature of particles, not of paint being mixed. Blending inheritance would wash variation out within a few generations, which would make Darwin's selection impossible.",zh:"孟德尔数豌豆，找到干净的3:1比例——那是粒子的特征，不是颜料混合的特征。混合遗传会在几代内把变异洗平，那样达尔文的选择就不可能工作。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: discrete genes are the unit of heredity. His paper sat unread for 34 years — a correct answer to a question nobody was asking yet.",zh:"至今承重：离散基因是遗传的单位。他的论文被搁置了34年——一个正确却没人问的问题的答案。"},
+  lesson:"a correct answer can be buried for decades"},
+ {id:"l5",layer:2,icon:"🧬",rarity:"epic",era:{en:"Modern synthesis, 1930s–1940s",zh:"现代综合，1930–1940年代"},
+  name:{en:"Genetics Meets Selection",zh:"遗传学遇上选择"},
+  claim:{en:"Gradual selection on genes explains large-scale evolution; Darwin and Mendel describe one process.",zh:"基因上的渐进选择能解释大尺度演化；达尔文与孟德尔描述的是同一个过程。"},
+  argument:{en:"For decades the two looked incompatible: Darwin needed continuous variation, Mendel had discrete units. Fisher, Haldane and Wright showed mathematically that many small discrete effects sum to a smooth curve. The bridge was not a new fact — it was a calculation nobody had done.",zh:"几十年来两者看起来不相容：达尔文需要连续变异，孟德尔只有离散单元。费希尔、霍尔丹、赖特用数学证明，许多微小离散效应相加就是一条平滑曲线。这座桥不是新事实——是一道没人做过的计算。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: the synthesis is the frame of modern evolutionary biology, later extended by molecular genetics and genomics.",zh:"至今承重：现代综合是现代演化生物学的框架，后来被分子遗传学与基因组学扩展。"},
+  lesson:"two correct theories usually lack a bridge, not a fact"},
+ {id:"l6",layer:3,icon:"🕸️",rarity:"epic",era:{en:"Extended synthesis, 21st c.",zh:"扩展综合，21世纪"},
+  name:{en:"Beyond the Gene's-Eye View",zh:"超越基因视角"},
+  claim:{en:"Evolution also runs through development, environment, culture and inheritance systems beyond DNA sequence.",zh:"演化还通过发育、环境、文化与 DNA 序列之外的遗传系统进行。"},
+  argument:{en:"Same genome, different phenotypes depending on environment; microbes inherit gut ecosystems; humans inherit language. The gene's-eye view was a powerful simplification, and simplifications eventually meet their exceptions.",zh:"同一基因组，随环境产生不同表型；微生物继承肠道生态；人类继承语言。基因视角是强力的简化，而简化终会遇到它的例外。"},
+  answer:"partial",
+  verdict:{en:"Partially true: selection on genes remains the core, and nothing here replaces it. What is being revised is how much of evolution it alone explains.",zh:"部分为真：基因上的选择仍是核心，这里没有任何东西取代它。被修订的是「单靠它能解释多少」。"},
+  lesson:"a theory can be true at one level and incomplete at another"}
+ ]},
+{id:"infinity",icon:"∞",
+ name:{en:"Can the Infinite Be Trusted?",zh:"无穷可信吗？"},
+ tag:{en:"From 'horror of the infinite' to a mathematics that proved its own limits.",zh:"从「对无穷的恐惧」到一门证明了自己极限的数学。"},
+ layers:[
+  {en:"Surface · The infinite as taboo",zh:"表层 · 无穷即禁忌",color:"#f9a8d4"},
+  {en:"Paradoxes at the edge",zh:"边缘的悖论层",color:"#c4b5fd"},
+  {en:"Making infinity rigorous",zh:"让无穷严格化",color:"#7dd3fc"},
+  {en:"Bedrock · Proven limits",zh:"基岩 · 被证明的极限",color:"#5effc3"}],
+ artifacts:[
+ {id:"i1",layer:0,icon:"🏛️",rarity:"rare",era:{en:"Aristotle, 4th c. BCE",zh:"亚里士多德，公元前4世纪"},
+  name:{en:"Potential Infinity",zh:"潜无穷"},
+  claim:{en:"The infinite exists only potentially — as something you can always extend — never as a completed thing.",zh:"无穷只以潜在形式存在——总能再往下延伸——从不作为完成的东西存在。"},
+  argument:{en:"A completed infinity would be a whole that is bigger than any part of it, which seemed to violate the most basic principle there is: the whole is greater than its parts. Aristotle's distinction kept mathematics safe from paradox for two thousand years.",zh:"一个完成的无穷会是一个「比它自己的任何部分都大」的整体，这似乎违反最基本的原则：整体大于部分。亚里士多德这个区分让数学安全地避开了悖论两千年。"},
+  answer:"partial",
+  verdict:{en:"Partially true: potential infinity is a legitimate and still-used notion — limits are built on it. What was wrong was the ban: completed infinities turned out to be consistent and indispensable.",zh:"部分为真：潜无穷是合法且至今在用的概念——极限就建在它上面。错的是那道禁令：完成的无穷后来被证明既一致又不可或缺。"},
+  lesson:"'I cannot conceive of it' is not 'it does not exist'"},
+ {id:"i2",layer:1,icon:"🏃",rarity:"epic",era:{en:"Zeno of Elea, 5th c. BCE",zh:"埃利亚的芝诺，公元前5世纪"},
+  name:{en:"Zeno's Paradoxes",zh:"芝诺悖论"},
+  claim:{en:"Motion is impossible: to cross a distance you must first cross half, then half of that, forever.",zh:"运动不可能：要走过一段距离，必须先走过一半，再一半的一半，永无止境。"},
+  argument:{en:"If a distance divides without limit, reaching the end requires completing infinitely many steps — which cannot be done. The argument is airtight on its own terms; it took the invention of limits and convergent series, over two thousand years later, to see which premise to drop.",zh:"如果距离可以无限细分，走到终点就要完成无限多个步骤——这做不到。这个论证在它自己的前提下无懈可击；要等到两千多年后极限与收敛级数被发明，才看清该放弃哪个前提。"},
+  answer:"superseded",
+  verdict:{en:"Superseded as an argument — infinitely many steps can sum to a finite total. But it was not foolish: it is the paradox that forced mathematics to invent rigour.",zh:"作为论证已被取代——无限多步可以相加成有限总量。但它并不愚蠢：正是它逼数学发明了严格性。"},
+  lesson:"a paradox is valuable for the tools it forces you to invent"},
+ {id:"i3",layer:2,icon:"🔢",rarity:"legendary",era:{en:"Cantor, 1874–1891",zh:"康托尔，1874–1891年"},
+  name:{en:"Different Infinities",zh:"不同的无穷"},
+  claim:{en:"Some infinities are larger than others; the real numbers cannot be listed in a sequence.",zh:"有些无穷比另一些更大；实数无法排成一个序列。"},
+  argument:{en:"Cantor's diagonal argument: assume every real number is on a list, then construct a number differing from the nth entry at the nth digit — it is on no line of the list. So the list cannot exist. The naturals are countable; the reals are not. Two infinities, two sizes.",zh:"康托尔的对角线论证：假设所有实数都已列出，构造一个数，它第 n 位与列表第 n 个数不同——它不在任何一行上。所以这个列表不可能存在。自然数可数，实数不可数。两个无穷，两种大小。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: the diagonal method is used everywhere, from computability to Gödel. It also cost Cantor his sanity and his reputation — contemporaries called it a disease.",zh:"至今承重：对角线法到处在用，从可计算性到哥德尔。它也耗掉了康托尔的精神与名声——同代人称之为一种病。"},
+  lesson:"the strongest way to prove something cannot be listed is to assume the list is complete"},
+ {id:"i4",layer:2,icon:"1️⃣",rarity:"epic",era:{en:"Hilbert's Hotel, 1924",zh:"希尔伯特旅馆，1924年"},
+  name:{en:"Hilbert's Hotel",zh:"希尔伯特旅馆"},
+  claim:{en:"An infinite set can be put in one-to-one correspondence with a proper part of itself.",zh:"无限集合可以与其真子集一一对应。"},
+  argument:{en:"A hotel with infinitely many rooms, all occupied, can still take a new guest: move each guest from room n to n+1, and room 1 frees up. Infinitely many new guests? Move n to 2n, and all the odd rooms free up. The whole is not greater than the part — for infinite wholes.",zh:"一间有无穷多房间、且全住满的旅馆，仍能接待新客人：让每位客人从 n 号房搬到 n+1 号房，1 号房就空出来了。无穷多位新客人？让 n 搬到 2n，所有奇数房空出来。整体不大于部分——对无限的整体而言。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: this is not a trick, it is the definition of an infinite set, and the basis of cardinal arithmetic.",zh:"至今承重：这不是把戏，而是无限集合的定义，也是基数算术的基础。"},
+  lesson:"counter-intuitive is not the same as wrong"},
+ {id:"i5",layer:3,icon:"📐",rarity:"epic",era:{en:"Zermelo–Fraenkel + Choice, 1908–1922",zh:"策梅洛-弗兰克尔加选择公理，1908–1922年"},
+  name:{en:"Axioms Under Construction",zh:"公理施工中"},
+  claim:{en:"Set theory can be axiomatised so that no contradictions follow — and the Axiom of Choice is safe to assume.",zh:"集合论可以公理化到不推出矛盾——而且选择公理可以安全地假设。"},
+  argument:{en:"Russell's paradox broke naive set theory: the set of all sets that do not contain themselves. ZF rebuilt the foundations with rules about what counts as a set. But the Axiom of Choice implies the Banach–Tarski paradox — one ball becomes two identical balls — which is why some mathematicians still refuse it.",zh:"罗素悖论击穿了朴素集合论：所有「不包含自身的集合」组成的集合。ZF 用「什么算集合」的规则重建地基。但选择公理推出巴拿赫-塔斯基悖论——一个球变成两个同样的球——所以至今有数学家拒绝它。"},
+  answer:"partial",
+  verdict:{en:"Partially true: ZF is the standard foundation and works. What it cannot do is settle every question — CH is independent of ZF, so both it and its negation are consistent.",zh:"部分为真：ZF 是标准地基且管用。它做不到的是裁定每一个问题——连续统假设独立于 ZF，它和它的否定都一致。"},
+  lesson:"a well-formed question can still have no single answer"},
+ {id:"i6",layer:3,icon:"🧠",rarity:"legendary",era:{en:"Gödel 1931 · Turing 1936",zh:"哥德尔1931年 · 图灵1936年"},
+  name:{en:"Proven Limits",zh:"被证明的极限"},
+  claim:{en:"Any consistent formal system strong enough for arithmetic contains true statements it cannot prove.",zh:"任何足够强到容纳算术的一致形式系统，都含有它无法证明的真命题。"},
+  argument:{en:"Gödel built a sentence that says of itself 'I am not provable here'. If provable, it is false — inconsistency. If unprovable, it is true and the system is incomplete. Turing then showed the same shape for computation: the halting problem cannot be solved by any machine.",zh:"哥德尔构造了一个句子，说的是「我在此不可证明」。若可证，则它为假——系统不一致。若不可证，则它为真且系统不完备。图灵随后给出计算上的同形结论：停机问题没有任何机器能解。"},
+  answer:"load",
+  verdict:{en:"Still load-bearing: incompleteness is a theorem, not a limitation of effort. It does not make mathematics useless — it makes it honest about what it can promise.",zh:"至今承重：不完备性是一条定理，不是努力不够。它没有让数学失效——它让数学对自己能承诺什么保持诚实。"},
+  lesson:"a system broken by its own rules is the event that forces it to mature"}
+ ]}
+];
+/* ============ SOURCES ============ */
+const SRC={
+ d1:{en:"Sigerist, A History of Medicine I (1951); Nunn, Ancient Egyptian Medicine (1996).",zh:"Sigerist《医学史》第一卷（1951）；Nunn《古埃及医学》（1996）。"},
+ d2:{en:"Galen, On the Natural Faculties; Nutton, Ancient Medicine (2nd ed. 2012).",zh:"盖伦《论自然机能》；Nutton《古代医学》（2012第二版）。"},
+ d3:{en:"Fracastoro, De Contagione (1546); Nutton, 'The Seeds of Disease', Med. Hist. 27 (1983).",zh:"弗拉卡斯托罗《论传染》（1546）；Nutton〈疾病之种〉，《医学史》27卷（1983）。"},
+ d4:{en:"Halliday, 'Death and Miasma in Victorian London', Bull. Hist. Med. 75 (2001).",zh:"Halliday〈维多利亚伦敦的死亡与瘴气〉，《医学史公报》75卷（2001）。"},
+ d5:{en:"Semmelweis, Die Aetiologie… (1861); Loudon, 'Semmelweis and Childbed Fever', Lancet 340 (1992).",zh:"塞麦尔维斯《产褥热的病因》（1861）；Loudon〈塞麦尔维斯与产褥热〉，《柳叶刀》340卷（1992）。"},
+ d6:{en:"Snow, On the Mode of Communication of Cholera (2nd ed. 1855); Vinten-Johansen et al., Cholera, Chloroform and the Science of Medicine (2003).",zh:"斯诺《论霍乱的传播方式》（1855第二版）；Vinten-Johansen 等《霍乱、氯仿与医学科学》（2003）。"},
+ d7:{en:"Koch, 'Die Aetiologie der Tuberculose' (1882); Pasteur, 'Mémoire sur les corpuscules organisés' (1861).",zh:"科赫〈结核病的病因〉（1882）；巴斯德〈论空气中的有机微粒〉（1861）。"},
+ d8:{en:"Koch's postulates as revised in Rivers, 'Viruses and Koch's Postulates', J. Bacteriol. 33 (1937); Evans, Causation and Disease (1993).",zh:"科赫法则的修订见 Rivers〈病毒与科赫法则〉，《细菌学杂志》33卷（1937）；Evans《因果与疾病》（1993）。"},
+ d9:{en:"Casadevall & Pirofski, 'Host–pathogen interactions', Nat. Rev. Microbiol. 2 (2004); The Human Microbiome Project Consortium, Nature 486 (2012).",zh:"Casadevall & Pirofski〈宿主-病原体相互作用〉，《自然综述·微生物学》2卷（2004）；人类微生物组计划，《自然》486卷（2012）。"},
+ a1:{en:"DK fragments 68 B 1–10 (Leucippus/Democritus); Taylor, The Atomists (1999).",zh:"第欧根尼·拉尔修所记残篇 68 B 1–10；Taylor《原子论者》（1999）。"},
+ a2:{en:"Aristotle, Physics I & De Caelo III; De Generatione et Corruptione II.",zh:"亚里士多德《物理学》卷一、《论天》卷三、《论生灭》卷二。"},
+ a3:{en:"Principe, The Secrets of Alchemy (2013); Newman, Atoms and Alchemy (2006).",zh:"Principe《炼金术的秘密》（2013）；Newman《原子与炼金术》（2006）。"},
+ a4:{en:"Dalton, A New System of Chemical Philosophy (1808); Rocke, Chemical Atomism in the Nineteenth Century (1984).",zh:"道尔顿《化学哲学新体系》（1808）；Rocke《十九世纪的化学原子论》（1984）。"},
+ a5:{en:"Thomson, 'On the Structure of the Atom', Phil. Mag. 7 (1904); 'Cathode Rays', Phil. Mag. 44 (1897).",zh:"汤姆孙〈论原子结构〉，《哲学杂志》7卷（1904）；〈阴极射线〉，同刊44卷（1897）。"},
+ a6:{en:"Rutherford, 'The Scattering of α and β Particles by Matter', Phil. Mag. 21 (1911); Geiger & Marsden, Proc. R. Soc. A 82 (1909).",zh:"卢瑟福〈物质对α与β粒子的散射〉，《哲学杂志》21卷（1911）；盖革与马斯登，《皇家学会会刊A》82卷（1909）。"},
+ a7:{en:"Bohr, 'On the Constitution of Atoms and Molecules', Phil. Mag. 26 (1913).",zh:"玻尔〈论原子与分子的构造〉，《哲学杂志》26卷（1913）。"},
+ a8:{en:"Schrödinger, 'Quantisierung als Eigenwertproblem', Ann. Phys. 79 (1926); Born, Z. Phys. 37 (1926).",zh:"薛定谔〈作为本征值问题的量子化〉，《物理学年鉴》79卷（1926）；玻恩，《物理学杂志》37卷（1926）。"},
+ a9:{en:"Gell-Mann, 'A Schematic Model of Baryons and Mesons', Phys. Lett. 8 (1964); Zweig, CERN preprints 8182/8419 (1964).",zh:"盖尔曼〈重子与介子的示意模型〉，《物理快报》8卷（1964）；茨威格，CERN 预印本 8182/8419（1964）。"},
+ m1:{en:"Aristotle, De Partibus Animalium III.4; De Anima II.2; Gross, 'Aristotle on the Brain', Neuroscientist 1 (1995).",zh:"亚里士多德《论动物部分》III.4、《论灵魂》II.2；Gross〈亚里士多德论脑〉，《神经科学家》1卷（1995）。"},
+ m2:{en:"Galen, De Usu Partium; Rocca, Galen on the Brain (2003).",zh:"盖伦《论身体各部的功用》；Rocca《盖伦论脑》（2003）。"},
+ m3:{en:"Descartes, Passions of the Soul (1649), arts. 31–34; Lokhorst, 'Descartes and the Pineal Gland', SEP.",zh:"笛卡尔《论灵魂的激情》（1649）第31–34条；Lokhorst〈笛卡尔与松果体〉，《斯坦福哲学百科》。"},
+ m4:{en:"Broca, 'Remarques sur le siège de la faculté du langage articulé', Bull. Soc. Anat. 6 (1861); Wernicke, Der aphasische Symptomencomplex (1874).",zh:"布洛卡〈关于语言机能定位的札记〉，《解剖学会通报》6卷（1861）；韦尼克《失语症候群》（1874）。"},
+ m5:{en:"Penfield & Boldrey, 'Somatic motor and sensory representation in the cerebral cortex', Brain 60 (1937); Penfield & Rasmussen, The Cerebral Cortex of Man (1950).",zh:"彭菲尔德与博尔德雷〈大脑皮层中的躯体运动与感觉表征〉，《脑》60卷（1937）；彭菲尔德与拉斯穆森《人的大脑皮层》（1950）。"},
+ m6:{en:"McCulloch & Pitts, 'A Logical Calculus of the Ideas Immanent in Nervous Activity', Bull. Math. Biophys. 5 (1943); Putnam, Representation and Reality (1988).",zh:"麦卡洛克与皮茨〈神经活动中内在观念的逻辑演算〉，《数学生物物理学通报》5卷（1943）；普特南《表征与实在》（1988）。"},
+ e1:{en:"Ussher, Annales Veteris Testamenti (1650); Barr, 'Why the World Was Created in 4004 B.C.', Bull. John Rylands Lib. 67 (1985).",zh:"厄谢尔《旧约编年史》（1650）；Barr〈世界为何创于公元前4004年〉，《约翰·赖兰兹图书馆通报》67卷（1985）。"},
+ e2:{en:"Buffon, Les Époques de la Nature (1778); Kelvin, 'On the Secular Cooling of the Earth', Trans. R. Soc. Edin. 23 (1864).",zh:"布丰《自然的纪元》（1778）；开尔文〈论地球的长期冷却〉，《爱丁堡皇家学会汇刊》23卷（1864）。"},
+ e3:{en:"Lyell, Principles of Geology (1830–33), vol. 1 ch. 1–4; Rudwick, Worlds Before Adam (2008).",zh:"莱伊尔《地质学原理》（1830–33）第一卷1–4章；Rudwick《亚当之前的世界》（2008）。"},
+ e4:{en:"Hutton, Theory of the Earth (1795); Playfair, Illustrations of the Huttonian Theory (1802).",zh:"赫顿《地球理论》（1795）；普莱费尔《赫顿学说例证》（1802）。"},
+ e5:{en:"Rutherford, 'Some Cosmical Aspects of Radioactivity', J. R. Astron. Soc. Can. 1 (1907); Lewis, The Dating Game (2000).",zh:"卢瑟福〈放射性的若干宇宙学面向〉，《加拿大皇家天文学会杂志》1卷（1907）；Lewis《定年游戏》（2000）。"},
+ e6:{en:"Patterson, 'Age of Meteorites and the Earth', Geochim. Cosmochim. Acta 10 (1956); Patterson, 'Contaminated and Natural Lead Environments', Arch. Environ. Health 11 (1965).",zh:"帕特森〈陨石与地球的年龄〉，《地球化学与宇宙化学学报》10卷（1956）；〈受污染与自然的铅环境〉，《环境卫生档案》11卷（1965）。"},
+ l1:{en:"Paley, Natural Theology (1802); Mayr, The Growth of Biological Thought (1982), ch. 5.",zh:"佩利《自然神学》（1802）；迈尔《生物学思想的发展》（1982）第5章。"},
+ l2:{en:"Lamarck, Philosophie Zoologique (1809); Burkhardt, The Spirit of System (1977).",zh:"拉马克《动物学哲学》（1809）；Burkhardt《体系的精神》（1977）。"},
+ l3:{en:"Darwin & Wallace, 'On the Tendency of Species to form Varieties', J. Proc. Linn. Soc. 3 (1858); Darwin, On the Origin of Species (1859).",zh:"达尔文与华莱士〈论物种形成变种的倾向〉，《林奈学会会刊》3卷（1858）；达尔文《物种起源》（1859）。"},
+ l4:{en:"Mendel, 'Versuche über Pflanzen-Hybriden', Verh. naturf. Ver. Brünn 4 (1866); Olby, Origins of Mendelism (1985).",zh:"孟德尔〈植物杂交实验〉，《布吕恩自然研究学会会报》4卷（1866）；Olby《孟德尔主义的起源》（1985）。"},
+ l5:{en:"Fisher, The Genetical Theory of Natural Selection (1930); Huxley, Evolution: The Modern Synthesis (1942).",zh:"费希尔《自然选择的遗传理论》（1930）；赫胥黎《演化：现代综合》（1942）。"},
+ l6:{en:"West-Eberhard, Developmental Plasticity and Evolution (2003); Laland et al., 'The extended evolutionary synthesis', Proc. R. Soc. B 282 (2015).",zh:"West-Eberhard《发育可塑性与演化》（2003）；Laland 等〈扩展的演化综合〉，《皇家学会会刊B》282卷（2015）。"},
+ i1:{en:"Aristotle, Physics III.6–8; Metaphysics IX.6; Moore, The Infinite (1990), ch. 1–2.",zh:"亚里士多德《物理学》III.6–8、《形而上学》IX.6；Moore《无穷》（1990）1–2章。"},
+ i2:{en:"Aristotle, Physics VI.9 (Zeno's four arguments); Grünbaum, Modern Science and Zeno's Paradoxes (1967).",zh:"亚里士多德《物理学》VI.9（芝诺四论证）；Grünbaum《现代科学与芝诺悖论》（1967）。"},
+ i3:{en:"Cantor, 'Über eine elementare Frage der Mannigfaltigkeitslehre', Jahresber. DMV 1 (1891); Dauben, Georg Cantor (1979).",zh:"康托尔〈论流形论的一个基本问题〉，《德国数学家联合会年报》1卷（1891）；Dauben《康托尔传》（1979）。"},
+ i4:{en:"Hilbert, 'Über das Unendliche', Math. Ann. 95 (1926); Kragh, 'The Hilbert Hotel', Math. Intelligencer 36 (2014).",zh:"希尔伯特〈论无穷〉，《数学年刊》95卷（1926）；Kragh〈希尔伯特旅馆〉，《数学智者》36卷（2014）。"},
+ i5:{en:"Zermelo, 'Untersuchungen über die Grundlagen der Mengenlehre I', Math. Ann. 65 (1908); Jech, The Axiom of Choice (1973).",zh:"策梅洛〈集合论基础研究I〉，《数学年刊》65卷（1908）；Jech《选择公理》（1973）。"},
+ i6:{en:"Gödel, 'Über formal unentscheidbare Sätze', Monatsh. Math. Phys. 38 (1931); Turing, 'On Computable Numbers', Proc. LMS 42 (1936).",zh:"哥德尔〈论形式不可判定命题〉，《数学与物理学月刊》38卷（1931）；图灵〈论可计算数〉，《伦敦数学会会刊》42卷（1936）。"}
+};
+/* ============ LESSONS ============ */
+const LESSON={
+ d1:{en:"Naming our ignorance honestly is still honesty. But 'the gods did it' is not an explanation — it is a pause button.",zh:"诚实标出无知，也是诚实。但「神干的」不是解释，是暂停键。"},
+ d2:{en:"A theory that explains everything predicts nothing. Being falsifiable is worth more than being elegant.",zh:"什么都能解释的理论，什么都预测不了。可证伪比优雅值钱。"},
+ d3:{en:"Right shape, empty inside, is still progress — a placeholder is an interface left open for whoever comes next.",zh:"形状对了、里面空着，也是进步——占位符是给后来者留的接口。"},
+ d4:{en:"An intervention can work while its stated mechanism is wrong. Correlation is real; causation may be somewhere else entirely.",zh:"干预有效，不等于机制正确。相关性是真的，因果可能完全在别处。"},
+ d5:{en:"Data without a mechanism can still save lives — but a claim without a mechanism cannot persuade peers, or scale.",zh:"有数据没机制也能救人；但没机制的主张说服不了同行，也推广不开。"},
+ d6:{en:"A map shows you the cluster. Only comparison proves the cause. Describing and inferring are two different acts.",zh:"地图让你看见聚集，只有对比能证明原因。描述与推断是两件事。"},
+ d7:{en:"One placeholder waited 300 years to be filled. Patience is part of the method, not a delay of it.",zh:"一个占位符等了300年才被填满。耐心是方法的一部分，不是方法的延迟。"},
+ d8:{en:"A clean rule always meets exceptions in a messy world. The exception is not the rule failing — it is the next layer down.",zh:"干净的规则在混乱世界里总会遇到例外。例外不是规则失败，是下一层。"},
+ d9:{en:"Today's bedrock will be dug through too. That is not science's weakness — it is the only honest posture it has.",zh:"今天的基岩也会被挖穿。这不是科学的弱点，是它唯一诚实的姿态。"},
+ a1:{en:"The word outlived its meaning. 'Atom' went from uncuttable to cut, and nobody renamed it.",zh:"名字活得比含义久。「原子」从不可分变成可分，没人给它改名。"},
+ a2:{en:"The most respected voice in the room held back a correct idea for two thousand years. Authority is not evidence.",zh:"房间里最受尊敬的声音，把正确的想法压了两千年。权威不是证据。"},
+ a3:{en:"The goal can be wrong while the methods are priceless. Alchemists never made gold; they made chemistry.",zh:"目标可以错，方法可以无价。炼金术士没造出金子，造出了化学。"},
+ a4:{en:"Quantitative relations are the most durable discoveries. Whole-number ratios survived every rebuild of the atom.",zh:"定量关系是最耐用的发现。整数比活过了原子的每一次重构。"},
+ a5:{en:"Discoveries outlive the models built to house them. The electron is forever; the pudding lasted seven years.",zh:"发现比安放它的模型活得久。电子永存，布丁只活了七年。"},
+ a6:{en:"One result that should have been boring — and wasn't — outweighs a thousand that confirmed what you expected.",zh:"一次「本该平淡却反常」的结果，胜过一千次符合预期的数据。"},
+ a7:{en:"A model can predict precisely while picturing the world wrongly, and still be worth using — until something better arrives.",zh:"一个模型可以预测精确、图景错误，仍然值得用——直到有更好的。"},
+ a8:{en:"The most precise theory in science is also the most counter-intuitive. 'I cannot picture it' is not a refutation.",zh:"最精确的理论也最反直觉。「我想象不出来」不是反驳。"},
+ a9:{en:"'Uncuttable' has been cut three times. Attach a silent 'for now' to every claim about what is fundamental.",zh:"「不可分割」已被切开三次。给每个「最基本」的说法，默默加一句「暂时」。"},
+ m1:{en:"Importance is not function. Intuition mistook the organ that visibly reacts for the organ that actually thinks.",zh:"重要不等于功能。直觉把「看得见会反应的」器官，当成了「真正在想的」器官。"},
+ m2:{en:"Seeing a structure is not seeing a function. An empty cavity looks like a device precisely because it is empty.",zh:"看见结构不等于看见功能。空腔看着像装置，恰恰因为它空。"},
+ m3:{en:"When a theory needs an interface it cannot describe, that interface is usually the name of a gap.",zh:"当一个理论需要一个说不清如何工作的接口，那个接口通常是缺口的名字。"},
+ m4:{en:"One patient and one autopsy can overturn a thousand years of speculation. Specific evidence beats general reasoning.",zh:"一个病人加一次解剖，能推翻一千年的思辨。具体证据胜过一般推理。"},
+ m5:{en:"A useful diagram outlives the precision it claims. Maps are always simpler than terrain — and that is why we use them.",zh:"好用的图会活得比它声称的精度更久。地图总比地形简单——所以我们才用它。"},
+ m6:{en:"Moving from 'where' to 'how' is how every science matures. Location was the easy half of the question.",zh:"从「在哪里」走到「如何运作」，是每门科学成熟的路。定位只是问题容易的那一半。"},
+ e1:{en:"Precise is not correct. Compute from a wrong premise carefully enough and you get a precise error.",zh:"精确不等于正确。把错误前提算得足够仔细，只会得到精确的错误。"},
+ e2:{en:"A calculation can fail not because the maths is wrong, but because an input exists that you did not know was an input.",zh:"计算失败常常不是因为数学错，而是因为有一项你根本不知道存在的输入。"},
+ e3:{en:"A single event that explains everything explains nothing. Explanatory power is bought with specificity.",zh:"能一次解释一切的单一事件，其实什么都解释不了。解释力是用特异性换来的。"},
+ e4:{en:"Some truths are not proved, they are forced — by finding one place where the numbers refuse to fit.",zh:"有些真理不是被证明的，是被逼出来的——靠找到一处数字怎么都对不上的地方。"},
+ e5:{en:"Yesterday's missing input becomes tomorrow's measuring instrument. Ignorance gets repurposed, not deleted.",zh:"上一代缺失的输入，会变成下一代的测量工具。无知是被改用途，不是被删除。"},
+ e6:{en:"Independent lines of evidence converging on one number — that is the difference between knowing and believing.",zh:"多条独立证据收敛到同一个数字——这就是「知道」和「相信」的区别。"},
+ l1:{en:"'I have never seen it' is the weakest evidence there is, and the most persuasive. That gap is where most errors live.",zh:"「我没见过」是最弱的证据，也是最有说服力的证据。多数错误就活在这道缝里。"},
+ l2:{en:"Asking the right question gets you closer to a breakthrough than answering a question nobody asked.",zh:"提出正确的问题，比回答没人问的问题更接近突破。"},
+ l3:{en:"A mechanism only has to be slow and patient enough to produce what looks like design.",zh:"一个机制只要足够慢、足够久，就能做出看起来像设计的东西。"},
+ l4:{en:"A correct answer can be buried for decades for answering a question nobody was asking yet.",zh:"正确的答案可能被埋几十年——因为它回答的不是当下最热的问题。"},
+ l5:{en:"Two correct theories that look incompatible are usually missing a mathematical bridge, not a fact.",zh:"两个看似冲突的正确理论，通常缺的是一座数学桥，不是一个事实。"},
+ l6:{en:"A theory can be true at one level of description and false at another. Always ask: true of what, exactly?",zh:"一个理论在某个描述层级为真，在另一个层级可以为假。永远问：对什么为真？"},
+ i1:{en:"'I cannot conceive of it' is not 'it does not exist'. That sentence is the eve of almost every mathematical breakthrough.",zh:"「我想不出它」不等于「它不存在」。这句话几乎是所有数学突破的前夜。"},
+ i2:{en:"A paradox is valuable not for its answer but for the tools it forces you to invent.",zh:"悖论的价值不在答案，在于它逼你发明的新工具。"},
+ i3:{en:"The strongest way to prove something cannot be listed is to assume the list is complete.",zh:"证明「不可能穷举」的最强方法，是先假设它已经被穷举。"},
+ i4:{en:"Counter-intuitive is not the same as wrong. Usually it just means the definition has not been accepted yet.",zh:"反直觉不等于错误。通常只意味着那个定义还没被接受。"},
+ i5:{en:"Some questions are not unsolved — they are under-specified. A well-formed question can still have no single answer.",zh:"有些问题不是没解出来，而是问法本身不完备。问得再清楚，也可能没有唯一答案。"},
+ i6:{en:"A system broken by its own rules is not a disaster. It is the event that forces it to mature.",zh:"一个体系被自己的规则击穿，不是灾难。那是逼它成熟的事件。"}
+};
+/* ============ I18N ============ */
+const I18N={
+ album:{en:"Album",zh:"图鉴"},demo:{en:"60s Judge Demo",zh:"60秒评委演示"},how:{en:"How it works",zh:"玩法说明"},
+ h1:{en:"Dig through two thousand years of being wrong.",zh:"挖掘两千年来的「答错史」。"},
+ sub:{en:"Textbooks present knowledge as if it was always obvious. It wasn't. Excavate the confident wrong answers underneath today's facts — read each era's best argument, then judge: superseded, partially true, or still load-bearing?",zh:"课本把知识写得像从来如此。其实不是。挖出今日事实之下那些自信的错误答案——读每个时代最好的论证，然后判断：已被取代、部分为真，还是至今承重？"},
+ offline:{en:"Fully offline · No account · No AI claims — every artifact is hand-written history",zh:"全离线 · 无账号 · 不冒充AI——每件文物都是手写历史"},
+ back:{en:"All dig sites",zh:"全部挖掘点"},back2:{en:"Back to dig sites",zh:"回到挖掘点"},
+ bedrock:{en:"BEDROCK REACHED",zh:"已达基岩"},closing:{en:"“Today's truth will be someone else's third layer.”",zh:"「今天的真相，也会是后人的第三层。」"},
+ share:{en:"Share card",zh:"分享卡片"},download:{en:"Download",zh:"下载"},exitDemo:{en:"Exit demo",zh:"退出演示"},
+ digHint:{en:"Tap a glowing tile to dig. Finish a layer to dig deeper.",zh:"点发光地块挖掘。挖完一层才能更深。"},
+ darkHint:{en:"All artifacts here are unearthed — but some strata are still dark. Reopen a tile marked ↻ to re-judge it.",zh:"这里的文物都出土了——但还有地层是暗的。点标着 ↻ 的地块重新裁决。"},
+ perfectHint:{en:"Bedrock reached. Every stratum is lit.",zh:"已到基岩，所有地层都亮了。"},
+ artifacts:{en:"artifacts",zh:"件文物"},correct:{en:"classified correctly",zh:"分类正确"},
+ seeFinale:{en:"⛏️ See your strata profile →",zh:"⛏️ 查看你的地层剖面 →"},
+ judgeQ:{en:"Your verdict, archaeologist:",zh:"考古学家，你的裁决："},
+ whyBelieved:{en:"Why smart people believed it",zh:"为什么聪明人会相信"},
+ continue:{en:"Keep digging →",zh:"继续挖掘 →"},
+ right:{en:"✅ Correct verdict",zh:"✅ 裁决正确"},wrong:{en:"❌ Not quite — here's the deeper layer",zh:"❌ 不完全对——更深一层是"},
+ srcLabel:{en:"Source",zh:"出处"},
+ lessonLabel:{en:"What this teaches",zh:"这条教给你什么"},
+ retryNote:{en:"The stratum stays dark until a verdict holds. Reopen this tile to re-judge — the reading stays, the evidence stays.",zh:"判对之前这一层不会亮。重新打开这块地可以再裁一次——论证和证据都还在。"},
+ digAgain:{en:"Re-judge this artifact",zh:"重新裁决"},
+ albumTitle:{en:"🏺 Collection Album",zh:"🏺 文物图鉴"},close:{en:"Close",zh:"关闭"},
+ undiscovered:{en:"Undiscovered",zh:"未出土"},
+ howTitle:{en:"How Strata works",zh:"问掘玩法"},
+ ruleTitle:{en:"The one judging rule",zh:"唯一判定规则"},
+ ruleBody:{en:"Judge the claim, not the person. If the structure of the claim survives, it is partially true — even when its mechanism was a placeholder (Fracastoro's 'seeds', Semmelweis's 'cadaverous particles'). If the structure itself is wrong, it is superseded — even when the era's best evidence supported it (miasma: bad air, not bad water).",zh:"判主张，不判人。主张的结构活下来了 → 部分为真，哪怕它的机制只是占位符（弗拉卡斯托罗的「种子」、塞麦尔维斯的「尸体颗粒」）。结构本身错了 → 已被取代，哪怕那个时代最强的证据支持它（瘴气说：错在空气，不在水）。"},
+ ruleShort:{en:"Rule: judge the claim's structure, not the era's evidence.",zh:"规则：判主张的结构，不判那个时代的证据。"},
+ evalTitle:{en:"Why this works (and how we'd test it)",zh:"为什么有效（以及我们怎么测）"},
+ evalBody:{en:"Strata is a refutation-text design: present the misconception, explain why it was reasonable, then refute it. That form has a measured effect on conceptual change in science learning (Guzzetti et al., 1993; Tippett, 2010). The learning target is nature-of-science understanding — that knowledge is revised, and being wrong is the normal state of inquiry — which has a standard instrument, the VNOS questionnaire (Lederman et al., 2002).\n\nPlanned evaluation, no telemetry needed: 8–12 learners, 20 minutes, VNOS-C subset plus two items on whether 'getting it wrong means I'm stupid'. Pre/post. Sessions are observed in person — Strata deliberately has no analytics and no account, so measurement is observational rather than instrumented.",zh:"问掘是反驳式文本设计：先给误解，解释它当年为何合理，再反驳它。这种形式对科学学习中的概念转变有实测效应（Guzzetti 等，1993；Tippett，2010）。学习目标是科学本质理解——知识会被修订，答错是探究的常态——它有标准量表：VNOS 问卷（Lederman 等，2002）。\n\n评估计划（不需要埋点）：8–12 名学习者，20 分钟，VNOS-C 子集，加两道关于「答错说明我笨」的同意度题。前后测。现场有人主持观察——问掘刻意不做统计、不要账号，所以测量靠观察而非埋点。"},
+ contentTitle:{en:"Content cost model",zh:"内容成本模型"},
+ contentBody:{en:"Each artifact costs ~45 min: 15 drafting the era's best argument, 20 verifying dates, names and priority against primary literature, 10 writing the verdict and the transferable lesson. 42 artifacts ≈ 31 hours. Scaling to 10 dig sites (70 artifacts) ≈ 53 hours — which is why depth per artifact matters more than the number of sites.",zh:"每件文物约 45 分钟：15 分钟写那个时代最好的论证，20 分钟对照原始文献核年代、人名与优先权，10 分钟写裁决与那条可迁移的规律。42 件 ≈ 31 小时。扩到 10 个现场（70 件）≈ 53 小时——所以单件深度比现场数量重要。"},
+ howBody:{en:"1. Pick a concept and dig layer by layer, oldest ideas first.\n2. Each artifact carries its era's best argument — these were smart people, not fools.\n3. Classify the claim: Superseded / Partially true / Still load-bearing.\n4. Every verdict returns two things: why it lands where it does, and the transferable lesson — the reasoning move you can reuse on a claim nobody has tested yet.\n5. A stratum lights only when its verdicts hold. Reach bedrock for your profile card.\n\nThe point is not the right answer. It is seeing that today's facts were hard-won — and will be dug under.",zh:"1. 选一个概念，从最古老的想法开始逐层挖掘。\n2. 每件文物附带那个时代最好的论证——他们是聪明人，不是傻瓜。\n3. 分类裁决：已被取代 / 部分为真 / 至今承重。\n4. 每次裁决给你两样东西：它为什么落在这里，以及那条可迁移的规律——你能拿去判断一个还没人验证过的新主张。\n5. 判对之后那一层才亮。到达基岩生成剖面卡。\n\n重点不是正确答案，而是看见今日事实来之不易——并终将被挖到下面。"},
+ onboardTitle:{en:"Welcome, archaeologist",zh:"欢迎，考古学家"},
+ onboardBody:{en:"Under every 'obvious' fact lie layers of confident wrong answers. Dig them up, read why smart people believed them, and judge what still holds.\n\nStart with the 60s demo, or pick a dig site.",zh:"每个「显然」的事实之下，都埋着层层自信的错误答案。把它们挖出来，读聪明人为何相信，再判断什么至今成立。\n\n从60秒演示开始，或直接选挖掘点。"},
+ start:{en:"Start digging",zh:"开始挖掘"},
+ finaleStats:(c,t,l)=>({en:`You unearthed <b>${t}</b> artifacts and classified <b>${c}/${t}</b> correctly.<br>Every layer you lit was once someone's confident truth.`,zh:`你出土了 <b>${t}</b> 件文物，分类正确 <b>${c}/${t}</b>。<br>你点亮的每一层，都曾是某人自信的真相。`}[l]),
+ demoStats:(l)=>({en:"<b>DEMO</b> — this is the end state of one dig site. Two of these verdicts are yours; the rest are pre-filled so you can see the full strata profile.<br>A real run takes about 8 minutes and every verdict is yours.",zh:"<b>演示</b>——这是单个挖掘点的终局状态。其中两个裁决是你下的，其余已预填，让你看见完整地层剖面。<br>真实游玩约 8 分钟，每个裁决都是你自己下的。"}[l])
+};
+/* ============ STATE ============ */
+let lang=localStorage.getItem("strata-lang")||"en";
+let progress={};try{progress=JSON.parse(localStorage.getItem("strata-progress")||"{}")}catch(e){progress={}}
+let current=null, demo=null;
+const $=id=>document.getElementById(id);
+const t=k=>I18N[k][lang];
+function save(){localStorage.setItem("strata-progress",JSON.stringify(progress));localStorage.setItem("strata-lang",lang)}
+function prog(cid){const store=(demo&&demo.prog)?demo.prog:progress;if(!store[cid])store[cid]={dug:{}};return store[cid]}
+function correctOf(c,p){return c.artifacts.filter(a=>p.dug[a.id]===a.answer).length}
+function allDug(c,p){return c.artifacts.every(a=>p.dug[a.id])}
+function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function show(id){["home","dig","finale"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0})}
+/* ============ RENDER ============ */
+function applyLang(){
+ document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ $("langBtn").textContent=lang==="en"?"中文":"EN";
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(I18N[k])el.textContent=t(k)});
+ renderHome(); if(current)renderDig();
+ if(current&&!$("finale").classList.contains("hidden"))openFinale();
+}
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+const plateNo=a=>a.id.replace(/\D/g,"").padStart(2,"0");
+function renderHome(){
+ $("concepts").innerHTML=CONCEPTS.map((c,ci)=>{
+  const p=prog(c.id),done=Object.keys(p.dug).length,total=c.artifacts.length;
+  return `<button class="card concept" data-concept="${c.id}">
+   <div class="ic">${ROMAN[ci]}</div><div style="flex:1">
+   <b>${c.name[lang]}</b><p>${c.tag[lang]}</p>
+   <p>${done}/${total} ${t("artifacts")} · ${correctOf(c,p)} ${t("correct")}</p>
+   <div class="progress"><i style="width:${correctOf(c,p)/total*100}%"></i></div></div><div class="mut">›</div></button>`}).join("");
+ document.querySelectorAll("[data-concept]").forEach(b=>b.onclick=()=>openConcept(b.dataset.concept));
+}
+function strataHTML(c,p){
+ return c.layers.map((L,i)=>{
+  const arts=c.artifacts.filter(a=>a.layer===i);
+  const dugN=arts.filter(a=>p.dug[a.id]).length;
+  const lit=arts.every(a=>p.dug[a.id]===a.answer);
+  return `<div class="layer ${lit?"lit":""}"><span>${L[lang]}</span><span>${dugN}/${arts.length}${lit?" ✓":""}</span></div>`}).join("");
+}
+function openConcept(cid){current=CONCEPTS.find(c=>c.id===cid);renderDig();show("dig")}
+function renderDig(){
+ const c=current,p=prog(c.id);
+ $("digTitle").textContent=c.name[lang];
+ $("digSub").textContent=c.tag[lang];
+ $("strataProfile").innerHTML=strataHTML(c,p);
+ $("digHint").textContent=t("digHint");
+ const maxLayer=Math.max(...c.artifacts.map(a=>a.layer));
+ let unlockedLayer=0;
+ for(let i=0;i<=maxLayer;i++){if(c.artifacts.filter(a=>a.layer===i).every(a=>p.dug[a.id]))unlockedLayer=i+1;else break}
+ $("grid").innerHTML=c.artifacts.map(a=>{
+  const dug=p.dug[a.id],locked=a.layer>unlockedLayer;
+  const state=dug?(dug===a.answer?"ok":"no"):"";
+  return `<button class="tile ${locked?"locked":""} ${dug?"dug":""} ${state} ${!dug&&!locked?"hint":""}" data-art="${a.id}" ${locked?"disabled":""} aria-label="${dug?a.name[lang]:(lang==="zh"?"未挖掘地块":"undug tile")}">
+   ${dug?`<span class="rar">${RARITY[a.rarity].stars}</span><span>${plateNo(a)}</span><small>${a.name[lang]}${state==="ok"?" ✓":" ↻"}</small>`:`<span class="mut">${locked?"—":plateNo(a)}</span><small>${c.layers[a.layer][lang].split("·")[0].trim()}</small>`}
+  </button>`}).join("");
+ document.querySelectorAll("[data-art]").forEach(b=>b.onclick=()=>openArtifact(b.dataset.art));
+ const all=allDug(c,p),perfect=correctOf(c,p)===c.artifacts.length;
+ $("finaleBtn").classList.toggle("hidden",!perfect);
+ $("finaleBtn").textContent=t("seeFinale");
+ $("digHint").textContent=perfect?t("perfectHint"):(all?t("darkHint"):t("digHint"));
+}
+function openArtifact(aid){
+ const c=current,a=c.artifacts.find(x=>x.id===aid),p=prog(c.id),already=p.dug[aid];
+ const solved=already===a.answer;
+ const r=RARITY[a.rarity];
+ $("sheet").innerHTML=`
+  <div class="center"><span class="rarity r-${a.rarity}">${r.stars} ${r[lang]} · ${plateNo(a)}</span></div>
+  <div class="era">${a.era[lang]}</div>
+  <h2 class="center" style="margin:6px 0">${a.name[lang]}</h2>
+  <p class="claim">“${a.claim[lang]}”</p>
+  <div class="argument"><b>${t("whyBelieved")}:</b><br>${a.argument[lang]}</div>
+  <div class="rulebox"><b>${t("ruleShort")}</b></div>
+  <p style="font-weight:800;margin:14px 0 0">${t("judgeQ")}</p>
+  <div class="choices">${Object.keys(CLASS).map(k=>`<button class="choice" data-class="${k}">${CLASS[k][lang]}<small>${CLASS[k][lang==="zh"?"dZh":"dEn"]}</small></button>`).join("")}</div>
+  <div id="verdictBox"></div>
+  <div class="src"><b>${t("srcLabel")}</b><br>${SRC[a.id][lang]}</div>`;
+ $("modal").classList.remove("hidden");$("sheet").scrollTop=0;
+ document.querySelectorAll("[data-class]").forEach(b=>b.onclick=()=>classify(a,b.dataset.class,solved));
+ if(already){
+   document.querySelectorAll("[data-class]").forEach(b=>{if(b.dataset.class===a.answer)b.classList.add("sel-ok")});
+   showVerdict(a,already,true,solved);
+ }
+}
+function classify(a,choice,solved){
+ const p=prog(current.id),ok=choice===a.answer;
+ document.querySelectorAll("[data-class]").forEach(b=>{
+   b.disabled=true;
+   if(b.dataset.class===a.answer)b.classList.add("sel-ok");
+   else if(b.dataset.class===choice)b.classList.add("sel-no");
+ });
+ if(!solved){
+   const first=!p.dug[a.id];
+   p.dug[a.id]=choice;
+   if(!demo)save();
+   renderDig();renderHome();
+   if(ok&&!first)toast(lang==="zh"?"重新裁决正确 ✓":"Re-judged correctly ✓");
+ }
+ showVerdict(a,ok,false,solved||ok);
+}
+function showVerdict(a,ok,revisit,locked){
+ const retry=!locked&&!ok;
+ const les=LESSON[a.id];
+ $("verdictBox").innerHTML=`<div class="verdict ${ok?"ok":"no"}"><b>${revisit?"":(ok?t("right"):t("wrong"))+"<br>"}</b>${a.verdict[lang]}</div>
+ ${les?`<div class="lesson"><b>${t("lessonLabel").toUpperCase()}</b>${les[lang]}</div>`:""}
+ ${retry?`<p class="mut" style="font-size:13px;line-height:1.5">${t("retryNote")}</p>`:""}
+ <button class="${retry?"":"btn-primary"}" style="width:100%" onclick="closeModal()">${retry?t("digAgain"):t("continue")}</button>`;
+}
+function closeModal(){
+ $("modal").classList.add("hidden");
+ const onDig=current&&!$("dig").classList.contains("hidden");
+ if(onDig)renderDig();
+ const c=current;
+ if(c&&!demo&&onDig&&allDug(c,prog(c.id))&&correctOf(c,prog(c.id))===c.artifacts.length)openFinale();
+}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+/* album */
+function openAlbum(){
+ const items=CONCEPTS.flatMap(c=>c.artifacts.map(a=>({c,a,dug:!!prog(c.id).dug[a.id]})));
+ $("sheet").innerHTML=`<h2>${t("albumTitle")}</h2><p class="mut">${items.filter(i=>i.dug).length}/${items.length} ${t("artifacts")}</p>
+ <div class="album-grid">${items.map(({a,dug})=>`<div class="album-item ${dug?"":"locked"}">${dug?plateNo(a):"—"}<small>${dug?a.name[lang]:t("undiscovered")}<br><span class="r-${a.rarity}">${RARITY[a.rarity].stars}</span></small></div>`).join("")}</div>
+ <button class="btn-primary" style="width:100%;margin-top:16px" onclick="closeModal()">${t("close")}</button>`;
+ $("modal").classList.remove("hidden");
+}
+/* finale + card */
+function openFinale(){
+ const c=current,p=prog(c.id);
+ $("finaleTitle").textContent=c.name[lang];
+ $("finaleStrata").innerHTML=strataHTML(c,p);
+ $("finaleStats").innerHTML=demo?I18N.demoStats(lang):I18N.finaleStats(correctOf(c,p),c.artifacts.length,lang);
+ show("finale");drawCard(c,p,!!demo);
+}
+function drawCard(c,p,isDemo){
+ const cv=$("cardCanvas"),x=cv.getContext("2d");
+ const SERIF='"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif';
+ const SANS='-apple-system,"Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif';
+ x.fillStyle="#f4efe6";x.fillRect(0,0,1080,1350);
+ x.strokeStyle="#c4b8a2";x.lineWidth=2;x.strokeRect(44,44,992,1262);
+ x.textAlign="center";
+ x.fillStyle="#857c6e";x.font=`500 30px ${SANS}`;
+ x.fillText("S T R A T A   ·   问 掘",540,132);
+ x.fillStyle="#d9cfbd";x.fillRect(440,162,200,2);
+ x.fillStyle="#1f1c18";x.font=`600 76px ${SERIF}`;
+ wrapText(x,c.name[lang],540,290,900,90);
+ const tones=["#e6d8c3","#d2bfa2","#b89f7c","#8b7355"];let y=470;
+ c.layers.forEach((L,i)=>{
+  x.fillStyle=tones[i];x.fillRect(140,y,800,104);
+  x.fillStyle=i>2?"#f4efe6":"#1f1c18";x.font=`500 38px ${SERIF}`;
+  x.fillText(L[lang],540,y+66);y+=128});
+ x.fillStyle="#9c4a2d";x.font=`600 30px ${SANS}`;
+ x.fillText(isDemo?(lang==="zh"?"演示 · 其中两个裁决是你的":"DEMO · two verdicts are yours"):`${correctOf(c,p)} / ${c.artifacts.length}`,540,y+72);
+ x.fillStyle="#1f1c18";x.font=`italic 500 48px ${SERIF}`;
+ wrapText(x,lang==="zh"?"今天的真相，也会是后人的第三层。":"Today's truth will be someone else's third layer.",540,y+180,860,66);
+ x.fillStyle="#857c6e";x.font=`500 26px ${SANS}`;
+ x.fillText(lang==="zh"?"思想的考古":"ARCHAEOLOGY OF IDEAS",540,1258);
+ if(isDemo){x.save();x.translate(940,120);x.rotate(-.12);x.strokeStyle="#9c4a2d";x.lineWidth=3;x.strokeRect(-110,-44,220,88);
+  x.fillStyle="#9c4a2d";x.font=`600 40px ${SANS}`;x.fillText("DEMO",0,14);x.restore()}
+}
+function wrapText(x,text,cx,y,maxW,lh){
+ const words=lang==="zh"?text.split(""):text.split(" ");let line="",yy=y;
+ for(const w of words){const test=line+(lang==="zh"?"":" ")+w;
+  if(x.measureText(test).width>maxW&&line){x.fillText(line.trim(),cx,yy);line=w;yy+=lh}else line=test}
+ x.fillText(line.trim(),cx,yy);
+}
+/* demo mode: deterministic scripted tour, labeled DEMO, runs on its own progress object */
+const DEMO_STEPS=[
+ {en:"Textbooks hide the wrong answers. Strata makes you dig them up — oldest layer first, and a layer only opens once the one above it is settled.",
+  zh:"课本藏起了错误答案，问掘让你挖出来——从最古老的层开始，上面那层settle了才开下一层。",
+  act:()=>{openConcept("disease")}},
+ {en:"Miasma theory. Disease maps matched smell maps, and clearing the stench really did cut deaths. This was smart people holding the best evidence of their day.",
+  zh:"瘴气说。疾病地图与臭味地图重合，清除臭味真的降低了死亡。这是聪明人拿着他们时代最好的证据。",
+  act:()=>openArtifact("d4")},
+ {en:"Your verdict: superseded.",zh:"你的裁决：已被取代。",
+  act:()=>{const b=document.querySelector('[data-class="superseded"]');if(b&&!b.disabled)b.click()}},
+ {en:"Now look at the profile. That layer lit up — but only because the verdict holds. Sanitation worked by separating sewage from drinking water, not by sweetening air. Right intervention, wrong mechanism.",
+  zh:"看剖面。那一层亮了——因为裁决站得住。卫生改革靠把污水与饮水分开，不是让空气变香。干预对，机制错。",
+  act:()=>{closeModalSilent()}},
+ {en:"Layer two opens. John Snow, 1854: he plotted deaths and found them around one pump, while households on a different water supply were spared. The map wasn't the proof — the comparison was.",
+  zh:"第二层开了。斯诺1854年：他把死亡标在地图上，发现聚集在一口水泵周围，而用水来源不同的人家幸免。地图不是证据，对比才是。",
+  act:()=>{openArtifact("d6")}},
+ {en:"Still load-bearing. That is epidemiology's founding move.",
+  zh:"至今承重。这就是流行病学的奠基动作。",
+  act:()=>{const b=document.querySelector('[data-class="load"]');if(b&&!b.disabled)b.click()}},
+ {en:"Bedrock — and the twist at the bottom: even Koch's clean rule, one germ one disease, is only partially true. Germs are necessary, rarely sufficient. That is the whole point of Strata.",
+  zh:"基岩——以及最底下的反转：连科赫那条干净的规则，一菌一病，也只是部分为真。细菌是必要的，却很少是充分的。这就是问掘的全部意思。",
+  act:()=>{closeModalSilent();demoFinale()}}
+];
+function closeModalSilent(){
+ $("modal").classList.add("hidden");
+ if(current&&!$("dig").classList.contains("hidden"))renderDig();
+}
+function demoFinale(){
+ const c=CONCEPTS[0],p=prog(c.id);
+ c.artifacts.forEach(a=>{if(!p.dug[a.id])p.dug[a.id]=a.answer});
+ $("finaleTitle").textContent=c.name[lang];
+ $("finaleStrata").innerHTML=strataHTML(c,p);
+ $("finaleStats").innerHTML=I18N.demoStats(lang);
+ show("finale");drawCard(c,p,true);
+}
+function startDemo(){
+ demo={step:0,prog:{disease:{dug:{d1:"superseded",d2:"superseded",d3:"partial",d5:"partial",d8:"partial"}}}};
+ $("demoBar").classList.remove("hidden");runDemoStep();
+}
+function runDemoStep(){
+ const s=DEMO_STEPS[demo.step];
+ $("demoStep").textContent=(demo.step+1)+" / "+DEMO_STEPS.length;
+ $("demoText").textContent=s[lang];
+ $("demoNext").textContent=demo.step===DEMO_STEPS.length-1?(lang==="zh"?"完成 ✓":"Finish ✓"):"Next →";
+ s.act();
+}
+function endDemo(){demo=null;$("demoBar").classList.add("hidden");closeModalSilent();current=null;renderHome();show("home")}
+$("demoBtn").onclick=startDemo;
+$("demoNext").onclick=()=>{if(!demo)return;demo.step++;if(demo.step>=DEMO_STEPS.length)endDemo();else runDemoStep()};
+$("demoExit").onclick=endDemo;
+/* misc wiring */
+$("langBtn").onclick=()=>{lang=lang==="en"?"zh":"en";save();applyLang();if(demo)runDemoStep()};
+$("albumBtn").onclick=openAlbum;
+$("backBtn").onclick=()=>{current=null;renderHome();show("home")};
+$("finaleBack").onclick=()=>{current=null;renderHome();show("home")};
+$("finaleBtn").onclick=openFinale;
+$("howBtn").onclick=()=>{$("sheet").innerHTML=`<h2>${t("howTitle")}</h2><p style="white-space:pre-line;line-height:1.7">${t("howBody")}</p><button class="btn-primary" style="width:100%" onclick="closeModal()">${t("close")}</button>`;$("modal").classList.remove("hidden")};
+$("downloadBtn").onclick=()=>{const a=document.createElement("a");a.download="strata-card.png";a.href=$("cardCanvas").toDataURL("image/png");a.click()};
+$("shareBtn").onclick=async()=>{
+ try{const blob=await new Promise(r=>$("cardCanvas").toBlob(r,"image/png"));
+  const file=new File([blob],"strata-card.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"Strata 问掘"});
+  else{$("downloadBtn").click();toast(lang==="zh"?"已下载卡片":"Card downloaded")}}
+ catch(e){$("downloadBtn").click()}
+};
+/* modal a11y: Esc closes, focus moves into the sheet */
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").classList.contains("hidden"))closeModal()});
+const modalObs=new MutationObserver(()=>{
+ if(!$("modal").classList.contains("hidden")){const f=$("sheet").querySelector("button");if(f)f.focus({preventScroll:true})}
+});
+modalObs.observe($("modal"),{attributes:true,attributeFilter:["class"]});
+
+applyLang();show("home");
+if(!localStorage.getItem("strata-onboarded")){
+ $("sheet").innerHTML=`<h2 class="center">${t("onboardTitle")}</h2><p style="white-space:pre-line;line-height:1.7">${t("onboardBody")}</p>
+ <div class="row"><button class="btn-gold" id="obDemo">${t("demo")}</button><button class="btn-primary" id="obStart">${t("start")}</button></div>`;
+ $("modal").classList.remove("hidden");
+ const done=()=>{localStorage.setItem("strata-onboarded","1");closeModalSilent()};
+ $("obStart").onclick=done;$("obDemo").onclick=()=>{done();startDemo()};
+}
+</script></body></html>

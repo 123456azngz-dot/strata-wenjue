@@ -1,5 +1,7 @@
 # Strata 问掘 — Dig through two thousand years of being wrong
 
+**▶ Play it live:** https://123456azngz-dot.github.io/strata-wenjue/ — no install, no account, works on your phone.
+
 An archaeology game about how ideas change, built for **ConstructEd 2026**.
 
 Textbooks present knowledge as if it was always obvious. It wasn't. In Strata you

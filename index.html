@@ -6,143 +6,288 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
---paper:#f4efe6;--paper-2:#ebe4d7;--card:#fbf8f2;--ink:#1f1c18;--ink-2:#4a443b;--mut:#857c6e;
---rule:#d9cfbd;--rule-2:#c4b8a2;--accent:#9c4a2d;--accent-2:#7d3a22;--ok:#3f6b4f;--no:#9c3b32;
---s1:#e6d8c3;--s2:#d2bfa2;--s3:#b89f7c;--s4:#8b7355;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Songti SC","Noto Serif SC",Georgia,serif;
---sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif}
+--paper:#f3ede2;--paper-2:#e9e1d2;--paper-3:#e0d6c4;--card:#fbf8f2;--ink:#1f1b16;--ink-2:#4a433a;--mut:#7e7466;
+--rule:#ddd3c1;--rule-2:#c7baa3;--accent:#9c4a2d;--accent-2:#7d3a22;--ok:#3f6b4f;--no:#a03d33;
+/* earth scale — surface to bedrock */
+--e0:#ddcbab;--e1:#c9b08a;--e2:#ad8f68;--e3:#7f654a;
+--r-common:#7e7466;--r-rare:#3d6878;--r-epic:#9c4a2d;--r-legendary:#a5761a;
+--radius:14px;--radius-s:10px;
+--sh-1:0 1px 0 rgba(255,255,255,.75) inset,0 1px 2px rgba(64,44,24,.06),0 4px 12px -6px rgba(64,44,24,.14);
+--sh-2:0 1px 0 rgba(255,255,255,.75) inset,0 2px 4px rgba(64,44,24,.06),0 18px 34px -16px rgba(64,44,24,.34);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .14 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+--soil:radial-gradient(circle at 30% 40%,rgba(40,28,16,.10) 0 1.3px,transparent 1.8px) 0 0/19px 17px,radial-gradient(circle at 70% 70%,rgba(255,250,240,.16) 0 1.1px,transparent 1.6px) 6px 4px/27px 23px,radial-gradient(ellipse at 50% 50%,rgba(40,28,16,.07) 0 2.4px,transparent 3px) 11px 9px/53px 41px;
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12' viewBox='0 0 160 12'%3E%3Cpath d='M0 7C27 1 53 1 80 6s53 6 80 1V12H0z'/%3E%3C/svg%3E");
+--serif:"Iowan Old Style","Charter","Bitstream Charter","Palatino Linotype",Palatino,"Source Serif Pro","Noto Serif","Songti SC","Noto Serif SC",Georgia,serif;
+--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif}
 html{background:var(--paper)}
-body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.wrap{max-width:580px;margin:0 auto;padding:22px 20px 96px}
-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
-.logo{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:.16em;color:var(--ink);line-height:1}
-.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--mut);margin-top:8px;font-weight:500}
-button{font:inherit;cursor:pointer;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:3px;padding:10px 14px;min-height:44px;transition:background .15s,border-color .15s}
-button:active{transform:translateY(1px)}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600;letter-spacing:.02em}
-.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
-.btn-gold{background:transparent;border-color:var(--accent);color:var(--accent);font-weight:600}
-h1{font-family:var(--serif);font-size:31px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:26px 0 10px}
-.sub{color:var(--ink-2);line-height:1.62;font-size:15px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:18px;margin:14px 0}
-.concept{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;background:var(--card)}
-.concept:hover{border-color:var(--rule-2);background:#fdfbf7}
-.concept .ic{font-family:var(--serif);font-size:15px;color:var(--accent);min-width:30px;padding-top:3px;letter-spacing:.08em}
-.concept b{font-family:var(--serif);font-size:19px;font-weight:600;display:block}
-.concept p{margin:5px 0 0;color:var(--mut);font-size:14px;line-height:1.5}
-.progress{height:2px;background:var(--rule);margin-top:12px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--accent);transition:width .6s}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+body{margin:0;font-family:var(--sans);background:var(--paper) var(--grain);color:var(--ink);min-height:100dvh;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 110px}
+#dig,#finale{max-width:620px;margin:0 auto}
 .hidden{display:none!important}
-/* strata profile */
-.strata{border:1px solid var(--rule);margin:14px 0;background:var(--card)}
-.layer{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:12px;letter-spacing:.06em;color:var(--mut);background:var(--paper-2);border-bottom:1px solid var(--rule);transition:background .5s,color .5s}
-.layer:last-child{border-bottom:none}
-.layer.lit{background:var(--s2);color:var(--ink)}
-.layer span:last-child{font-variant-numeric:tabular-nums}
-/* dig grid */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.tile{aspect-ratio:1;border-radius:3px;border:1px solid var(--rule);position:relative;overflow:hidden;padding:10px 8px;font-family:var(--serif);font-size:26px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:var(--paper-2);color:var(--ink)}
-.tile small{font-family:var(--sans);font-size:10px;color:var(--mut);letter-spacing:.06em;padding:0 2px;text-align:center;line-height:1.3}
-.tile.locked{opacity:.42}
-.tile.dug{background:var(--card);border-color:var(--rule-2)}
-.tile.ok{border-color:var(--ok);box-shadow:inset 0 -2px 0 var(--ok)}
-.tile.no{border-color:var(--no);box-shadow:inset 0 -2px 0 var(--no)}
-.tile .rar{position:absolute;top:6px;right:8px;font-family:var(--sans);font-size:10px;color:var(--mut)}
-@keyframes pulse{0%,100%{border-color:var(--rule-2)}50%{border-color:var(--accent)}}
-.tile.hint{animation:pulse 2s ease-in-out infinite}
-/* modal */
-.overlay{position:fixed;inset:0;background:rgba(31,28,24,.42);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-.sheet{background:var(--paper);border:1px solid var(--rule);border-bottom:none;border-radius:10px 10px 0 0;max-width:580px;width:100%;max-height:92dvh;overflow:auto;padding:26px 22px calc(22px + env(safe-area-inset-bottom))}
-@media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:6px;border-bottom:1px solid var(--rule)}}
-.rarity{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--mut)}
-.r-epic,.r-legendary{color:var(--accent)}
-.artifact-ic{font-size:52px;text-align:center;margin:10px 0}
-.era{color:var(--mut);font-size:12px;letter-spacing:.1em;text-align:center;text-transform:uppercase}
-.claim{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.45;text-align:center;margin:14px 0 16px}
-.argument{color:var(--ink-2);line-height:1.7;background:transparent;border-left:2px solid var(--rule-2);padding:2px 0 2px 14px;font-size:15px}
-.argument b{color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.rulebox{font-size:13px;color:var(--mut);background:transparent;border:1px solid var(--rule);border-radius:3px;padding:9px 12px;line-height:1.55;margin:14px 0 0}
-.verdict{line-height:1.7;padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--rule);font-size:15px}
-.verdict.ok{border-top-color:var(--ok)}
-.verdict.no{border-top-color:var(--no)}
-.verdict b{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.verdict.ok b{color:var(--ok)}.verdict.no b{color:var(--no)}
-.lesson{font-family:var(--serif);font-size:16px;line-height:1.6;background:transparent;border:none;border-left:2px solid var(--accent);padding:2px 0 2px 14px;margin:16px 0 0;color:var(--ink)}
-.lesson b{color:var(--accent);letter-spacing:.14em;font-size:11px;display:block;margin-bottom:5px;font-family:var(--sans);text-transform:uppercase;font-weight:600}
-.src{font-size:12px;color:var(--mut);line-height:1.6;margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
-.src b{color:var(--mut);letter-spacing:.14em;font-size:10px;text-transform:uppercase}
-.choices{display:grid;gap:8px;margin:14px 0}
-.choice{text-align:left;padding:14px;font-weight:600;background:var(--card)}
-.choice small{display:block;color:var(--mut);font-weight:400;margin-top:4px;line-height:1.45;font-size:13px}
-.choice:hover{border-color:var(--rule-2)}
-.choice.sel-ok{border-color:var(--ok);background:#f2f6f2}
-.choice.sel-no{border-color:var(--no);background:#f9f2f1}
-.choice:disabled{opacity:.9}
-.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.album-item{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:14px 8px;text-align:center;font-size:26px}
-.album-item small{display:block;font-size:11px;color:var(--mut);margin-top:6px;line-height:1.4}
-.album-item.locked{opacity:.4}
-#demoBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:556px;margin:auto;background:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:14px 16px;z-index:60}
-#demoBar b{color:#d9a98a;letter-spacing:.18em;font-size:10px;text-transform:uppercase}
-#demoBar p{margin:6px 0 12px;line-height:1.55;font-size:14px;color:var(--paper)}
-#demoBar button{border-color:rgba(244,239,230,.3);background:transparent;color:var(--paper)}
+.mut{color:var(--mut)} .center{text-align:center} .wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.label{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-bottom:6px}
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 12px;background:rgba(243,237,226,.88);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo>div{min-width:0}
+.logo-mark{width:32px;height:32px;flex:0 0 auto;border-radius:9px;box-shadow:0 0 0 1px rgba(31,27,22,.10),0 3px 8px -3px rgba(64,44,24,.45)}
+.logo-word{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.17em;line-height:1;white-space:nowrap}
+.logo-word em{font-style:normal;font-size:13.5px;letter-spacing:.08em;color:var(--ink-2);margin-left:3px;font-weight:500}
+.logo small{display:block;font-size:9px;letter-spacing:.23em;color:var(--mut);margin-top:6px;font-weight:600;white-space:nowrap}
+.top-actions{display:flex;gap:8px;flex:0 0 auto}
+
+/* ---------- buttons ---------- */
+button{font:inherit;cursor:pointer;border:1px solid var(--rule-2);background:var(--card);color:var(--ink);border-radius:var(--radius-s);padding:10px 16px;min-height:46px;box-shadow:var(--sh-1);transition:background .18s,border-color .18s,box-shadow .2s,transform .2s,color .18s}
+@media(hover:hover){:where(button):not(:disabled):hover{border-color:var(--ink-2)}}
+button:not(:disabled):active{transform:translateY(1px) scale(.99)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{cursor:default}
+.row button{white-space:nowrap}
+.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600;letter-spacing:.01em;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 20px -12px rgba(31,27,22,.8)}
+@media(hover:hover){.btn-primary:not(:disabled):hover{background:var(--accent-2);border-color:var(--accent-2)}}
+.btn-gold{background:transparent;border-color:var(--accent);color:var(--accent);font-weight:600;box-shadow:none}
+@media(hover:hover){.btn-gold:not(:disabled):hover{background:rgba(156,74,45,.08);border-color:var(--accent)}}
+.btn-link{background:none;border:none;box-shadow:none;padding:8px 0;min-height:40px;color:var(--ink-2);font-size:14px;font-weight:500}
+@media(hover:hover){.btn-link:hover{color:var(--accent)}}
+.chip{min-height:40px;padding:7px 13px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip .count{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:440px){header{gap:8px}.logo{gap:9px}.logo-mark{width:28px;height:28px;border-radius:8px}.logo-word{font-size:18px;letter-spacing:.13em}.logo-word em{font-size:12.5px}.logo small{font-size:7.5px;letter-spacing:.15em;margin-top:5px}.top-actions{gap:6px}.chip{min-height:38px;padding:6px 11px;font-size:13px}.chip .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.row button{padding:10px 10px;font-size:14px}}
+
+/* ---------- home ---------- */
+h1{font-family:var(--serif);font-size:clamp(30px,4.6vw + 13px,52px);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:14px 0 14px;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.sub{color:var(--ink-2);line-height:1.65;font-size:16px;max-width:60ch;margin:0;text-wrap:pretty}
+.hero{padding:34px 0 6px}
+.hero .cta{max-width:460px;margin-top:24px}
+.hero-art{position:relative;height:clamp(96px,15vw,164px);margin:30px 0 10px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--sh-2),0 0 0 1px rgba(64,44,24,.10)}
+.hero-art svg{display:block;width:100%;height:100%}
+.sites{display:grid;gap:12px;margin:22px 0 10px}
+@media(min-width:860px){.sites{grid-template-columns:1fr 1fr;gap:16px}}
+.site{display:flex;gap:16px;align-items:stretch;width:100%;text-align:left;border:1px solid var(--rule);border-radius:var(--radius);padding:16px 16px 16px 14px}
+@media(hover:hover){.site:not(:disabled):hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--rule-2)}}
+.core{flex:0 0 12px;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(64,44,24,.16)}
+.core i{flex:1;background:#ddd5c8;transition:background .4s}
+.core i:nth-child(1){--c:var(--e0)}.core i:nth-child(2){--c:var(--e1)}.core i:nth-child(3){--c:var(--e2)}.core i:nth-child(4){--c:var(--e3)}
+.core i.part{background:repeating-linear-gradient(135deg,var(--c) 0 2px,#e6dfd3 2px 5px)}
+.core i.lit{background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.site-body{flex:1;min-width:0;display:block}
+.site-k{display:block;font-size:10.5px;letter-spacing:.2em;font-weight:700;color:var(--mut);text-transform:uppercase}
+.site-k b{color:var(--accent)}
+.site-name{display:block;font-family:var(--serif);font-size:20px;font-weight:600;margin:5px 0 4px;line-height:1.25}
+.site-tag{display:block;color:var(--ink-2);font-size:14px;line-height:1.5}
+.site-meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.site.done .site-meta span:last-child{color:var(--ok);font-weight:600}
+.progress{display:block;height:3px;background:var(--paper-3);margin-top:7px;border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .6s}
+.chev{align-self:center;color:var(--mut);font-size:17px;transition:transform .2s,color .2s}
+@media(hover:hover){.site:hover .chev{transform:translateX(3px);color:var(--accent)}}
+.fine{font-size:12.5px;color:var(--mut);text-align:center;margin:26px auto 0;max-width:46ch;line-height:1.6}
+
+/* ---------- dig site: the trench is the strata profile ---------- */
+#backBtn{margin-top:14px}
+#digTitle{font-size:clamp(28px,3vw + 18px,38px);margin:8px 0 10px}
+.dig-stats{display:flex;gap:18px;margin:16px 0 0;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.dig-stats b{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600;margin-right:2px}
+.dig-hint{font-size:14px;color:var(--ink-2);margin:14px 0 0;line-height:1.5}
+.trench{border-radius:18px;overflow:hidden;margin:16px 0 18px;box-shadow:var(--sh-2),0 0 0 1px rgba(64,44,24,.14)}
+.band{--lc:var(--e0);position:relative;padding:12px 14px 20px;background:color-mix(in srgb,var(--lc) 70%,#3b342c);background-image:linear-gradient(rgba(31,27,22,.10),transparent 40%),var(--soil)}
+.band.b1{--lc:var(--e1)}.band.b2{--lc:var(--e2)}.band.b3{--lc:var(--e3)}
+.band.lit{background-color:var(--lc);background-image:linear-gradient(rgba(255,248,232,.28),transparent 55%),var(--soil)}
+.band+.band::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:inherit;-webkit-mask:var(--wave) repeat-x 0 0/160px 12px;mask:var(--wave) repeat-x 0 0/160px 12px}
+.band.b2::before{-webkit-mask-position:-57px 0;mask-position:-57px 0}
+.band.b3::before{-webkit-mask-position:-103px 0;mask-position:-103px 0}
+.band.just{animation:litUp 1.1s ease-out}
+@keyframes litUp{0%{filter:brightness(.82) saturate(.6)}40%{filter:brightness(1.12) saturate(1.1)}100%{filter:none}}
+.band-h{position:relative;display:flex;align-items:baseline;gap:10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:var(--ink);margin-bottom:10px}
+.band.deep .band-h{color:var(--paper)}
+.band-h .n{font-family:var(--serif);font-size:13px;letter-spacing:.04em;opacity:.7;min-width:22px}
+.band-h .name{flex:1}
+.band-h .cnt{font-variant-numeric:tabular-nums;letter-spacing:.06em;opacity:.8}
+.band.lit .band-h .cnt{opacity:1}
+.band-tiles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{aspect-ratio:1;min-height:0;border-radius:11px;position:relative;overflow:hidden;padding:10px 8px;font-family:var(--serif);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:var(--ink);background:var(--card);border:1px solid rgba(64,44,24,.18)}
+.tile .plate{font-size:clamp(22px,4vw,28px);line-height:1;font-variant-numeric:lining-nums}
+.tile small{font-family:var(--sans);font-size:10.5px;color:var(--ink-2);line-height:1.3;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile.open{background:var(--paper);background-image:radial-gradient(ellipse at 50% 135%,rgba(127,101,74,.32),transparent 62%),var(--soil)}
+.tile.open .dig{font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.tile.hint{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:var(--sh-1),0 0 0 0 rgba(156,74,45,0)}50%{box-shadow:var(--sh-1),0 0 0 4px rgba(156,74,45,.25)}}
+.tile.locked{background:rgba(31,27,22,.10);border:1px dashed rgba(251,248,242,.42);box-shadow:inset 0 2px 8px rgba(31,27,22,.22);color:rgba(251,248,242,.7)}
+.tile.locked svg{width:18px;height:18px;opacity:.8}
+.tile .rar{position:absolute;top:7px;left:9px;font-family:var(--sans);font-size:9px;letter-spacing:1px;color:var(--rc)}
+.tile .badge{position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-size:11px;font-weight:700;color:#fff}
+.tile.ok .badge{background:var(--ok)}
+.tile.no{background:#fbf3ef}.tile.no .badge{background:var(--no)}
+@media(hover:hover){.tile:not(:disabled):hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:rgba(64,44,24,.3)}}
+.tile.fresh{animation:pop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(.7) rotate(-3deg);opacity:0}60%{transform:scale(1.05)}100%{transform:none;opacity:1}}
+
+/* ---------- rarity ---------- */
+.r-common{--rc:var(--r-common)}.r-rare{--rc:var(--r-rare)}.r-epic{--rc:var(--r-epic)}.r-legendary{--rc:var(--r-legendary)}
+.rc{color:var(--rc)}
+
+/* ---------- modal sheet ---------- */
+.overlay{position:fixed;inset:0;background:rgba(31,27,22,.46);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;z-index:50;animation:fade .22s ease}
+.sheet-frame{position:relative;width:100%;max-width:620px;animation:rise .36s cubic-bezier(.2,.8,.2,1)}
+.sheet-frame::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--rule-2);z-index:2}
+.sheet{background:var(--paper) var(--grain);border-radius:20px 20px 0 0;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:34px 22px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px -12px rgba(31,27,22,.4)}
+.sheet-x{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;color:var(--ink-2);background:rgba(251,248,242,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media(min-width:640px){.overlay{align-items:center;padding:24px}.sheet{border-radius:20px;max-height:88dvh;padding:36px 34px 30px}.sheet-frame::before{display:none}}
+body.demo .sheet{padding-bottom:200px}
+@keyframes rise{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}}
+.sheet-title{font-size:26px;margin:0 0 8px;padding-right:40px}
+.prose{white-space:pre-line;line-height:1.75;color:var(--ink-2);font-size:15.5px}
+/* artifact as museum label */
+.art-top{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:14px}
+.stamp{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--rc);border:1px solid currentColor;border-radius:5px;padding:4px 8px 4px 9px;background:color-mix(in srgb,var(--rc) 9%,transparent);text-transform:uppercase;transform:rotate(-1.5deg)}
+.stamp.r-legendary{background:linear-gradient(110deg,rgba(165,118,26,.08) 30%,rgba(165,118,26,.30) 50%,rgba(165,118,26,.08) 70%) 0 0/260% 100%;animation:sheen 3.2s linear infinite}
+@keyframes sheen{to{background-position:-260% 0}}
+.plate-no{font-family:var(--serif);font-size:14px;color:var(--mut);letter-spacing:.08em}
+.era{color:var(--mut);font-size:11.5px;letter-spacing:.16em;text-align:center;text-transform:uppercase;font-weight:600}
+.art-name{text-align:center;font-size:clamp(24px,2vw + 18px,30px);margin:6px 0 26px;text-wrap:balance}
+.claim{position:relative;font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.5;margin:0 0 22px;padding:22px 20px 18px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--sh-1);text-wrap:pretty}
+.claim::before{content:"“";position:absolute;top:-24px;left:14px;font-size:66px;line-height:1;color:var(--accent);font-family:var(--serif)}
+.argument{color:var(--ink-2);line-height:1.72;font-size:15.5px;padding:0 2px}
+.rulebox{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2);background:var(--paper-2);border-radius:var(--radius-s);padding:11px 13px;line-height:1.5;margin:20px 0 0}
+.rulebox svg{flex:0 0 16px;width:16px;height:16px;margin-top:1px;color:var(--accent)}
+.rulebox b{font-weight:600}
+.judge-q{font-family:var(--serif);font-weight:600;font-size:19px;margin:26px 0 12px}
+.choices{display:grid;gap:8px;margin:0 0 4px}
+.choice{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:13px;text-align:left;padding:12px 14px;font-weight:600;border-radius:var(--radius);color:var(--ink)}
+.choice .ci{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink-2);transition:background .2s,color .2s}
+.choice .ci svg{width:18px;height:18px}
+.choice small{display:block;color:var(--mut);font-weight:400;margin-top:2px;line-height:1.4;font-size:13px}
+@media(hover:hover){.choice:not(:disabled):hover{border-color:var(--ink);transform:translateY(-1px)}.choice:not(:disabled):hover .ci{background:var(--ink);color:var(--paper)}}
+.choice:disabled{opacity:.5}
+.choice.sel-ok{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--card))}
+.choice.sel-ok .ci{background:var(--ok);color:#fff}
+.choice.sel-no{opacity:1;border-color:var(--no);background:color-mix(in srgb,var(--no) 8%,var(--card))}
+.choice.sel-no .ci{background:var(--no);color:#fff}
+.verdict{line-height:1.7;padding:16px 18px;margin:16px 0 0;border-radius:var(--radius);font-size:15.5px;animation:rise .35s ease}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.verdict.no{background:color-mix(in srgb,var(--no) 8%,transparent)}
+.verdict-h{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.verdict.ok .verdict-h{color:var(--ok)}.verdict.no .verdict-h{color:var(--no)}
+.lesson{font-family:var(--serif);font-size:17px;line-height:1.6;margin:12px 0 16px;padding:16px 18px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--sh-1)}
+.lesson .label{color:var(--accent)}
+.retry{font-size:13px;line-height:1.55;color:var(--mut);margin:0 2px 12px}
+.src{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:24px;border-top:1px dashed var(--rule-2);padding-top:14px}
+/* album */
+.album-sum{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.album-site{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:24px 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.album-site b{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:520px){.album-grid{grid-template-columns:repeat(4,1fr)}}
+.album-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1px solid var(--rule);border-radius:11px;padding:12px 8px 10px;text-align:center;font-family:var(--serif);font-size:20px;box-shadow:var(--sh-1)}
+.album-item small{font-family:var(--sans);font-size:11px;color:var(--ink-2);line-height:1.35}
+.album-item .rc{font-family:var(--sans);font-size:9.5px;letter-spacing:1px}
+.album-item.locked{background:transparent;border-style:dashed;border-color:var(--rule-2);box-shadow:none;color:var(--mut)}
+.album-item.locked small{color:var(--mut)}
+.ob-art{height:118px;margin:22px 0 20px}
+
+/* ---------- finale ---------- */
+#finale{padding-top:34px}
+.profile .band{padding:15px 16px 17px}
+.profile .band-h{margin:0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px;margin:14px 0;box-shadow:var(--sh-1);line-height:1.65}
+.finale-line{font-family:var(--serif);font-size:clamp(22px,1.5vw + 17px,27px);font-weight:500;line-height:1.45;text-align:center;margin:34px 8px;font-style:italic;text-wrap:balance}
+canvas#cardCanvas{display:block;width:100%;max-width:440px;margin:0 auto;border-radius:16px;box-shadow:var(--sh-2),0 0 0 1px rgba(64,44,24,.12)}
+.share-row{max-width:440px;margin:16px auto 0}
+#finaleBack{display:block;margin:14px auto 0}
+
+/* ---------- demo + toast ---------- */
+#demoBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:596px;margin:auto;background:var(--ink);color:var(--paper);border-radius:18px;padding:14px 16px;z-index:60;box-shadow:0 22px 44px -14px rgba(31,27,22,.7);animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.demo-top{display:flex;align-items:center;gap:12px}
+#demoBar b{color:#e0ad8d;letter-spacing:.18em;font-size:10px;text-transform:uppercase;white-space:nowrap}
+.demo-prog{flex:1;height:3px;border-radius:3px;background:rgba(243,237,226,.15);overflow:hidden}
+.demo-prog i{display:block;height:100%;width:0;background:#e0ad8d;transition:width .4s}
+#demoBar p{margin:8px 0 12px;line-height:1.55;font-size:14px}
+#demoBar button{min-height:42px;border-color:rgba(243,237,226,.28);background:transparent;color:var(--paper);box-shadow:none}
 #demoBar .btn-primary{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:3px;z-index:70;font-weight:500;font-size:14px}
-.finale-line{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.45;text-align:center;color:var(--ink);margin:22px 0;font-style:italic}
-canvas#cardCanvas{width:100%;border-radius:3px;border:1px solid var(--rule);display:block}
-.kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:600;text-transform:uppercase}
-.mut{color:var(--mut)} .center{text-align:center}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;z-index:70;font-weight:500;font-size:14px;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(31,27,22,.7);animation:toastIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-12px)}}
+@media(max-width:400px){.sheet{padding-left:18px;padding-right:18px}.band{padding-left:11px;padding-right:11px}.band-tiles{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
 <header>
-  <div class="logo">STRATA<small>问 掘 · ARCHAEOLOGY OF IDEAS</small></div>
-  <div class="row" style="flex:0 0 auto">
-    <button id="langBtn" aria-label="language">中文</button>
-    <button id="albumBtn">🏺 <span data-i="album">Album</span></button>
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 28 28" aria-hidden="true"><defs><clipPath id="lmc"><rect width="28" height="28" rx="7"/></clipPath></defs><g clip-path="url(#lmc)"><rect width="28" height="28" fill="#ddcbab"/><path d="M0 9.5Q7 6.5 14 9.5T28 9.5V28H0z" fill="#c9b08a"/><path d="M0 15.5Q7 18.5 14 15.5T28 15.5V28H0z" fill="#ad8f68"/><path d="M0 21.5Q7 19 14 21.5T28 21V28H0z" fill="#7f654a"/><circle cx="19" cy="13" r="1.9" fill="#9c4a2d"/></g></svg>
+    <div><div class="logo-word">STRATA<em>问掘</em></div><small>ARCHAEOLOGY OF IDEAS</small></div>
+  </div>
+  <div class="top-actions">
+    <button id="langBtn" class="chip" aria-label="language">中文</button>
+    <button id="albumBtn" class="chip"><span aria-hidden="true">🏺</span><span class="lbl" data-i="album">Album</span><span class="count" id="albumCount"></span></button>
   </div>
 </header>
 
 <main id="home">
-  <h1 data-i="h1">Dig through two thousand years of being wrong.</h1>
-  <p class="sub" data-i="sub">Textbooks present knowledge as if it was always obvious. It wasn't. Excavate the confident wrong answers underneath today's facts — read each era's best argument, then judge: superseded, partially true, or still load-bearing?</p>
-  <div id="concepts"></div>
-  <div class="row">
-    <button class="btn-gold" id="demoBtn"><span data-i="demo">60s Judge Demo</span></button>
-    <button id="howBtn" data-i="how">How it works</button>
-  </div>
-  <p class="sub center" style="font-size:13px;margin-top:18px" data-i="offline">Fully offline · No account · No telemetry · Every claim carries its source</p>
+  <section class="hero">
+    <div class="kicker" id="heroKick"></div>
+    <h1 data-i="h1">Dig through two thousand years of being wrong.</h1>
+    <p class="sub" data-i="sub">Textbooks present knowledge as if it was always obvious. It wasn't. Excavate the confident wrong answers underneath today's facts — read each era's best argument, then judge: superseded, partially true, or still load-bearing?</p>
+    <div class="row cta">
+      <button class="btn-gold" id="demoBtn"><span data-i="demo">60s Judge Demo</span></button>
+      <button id="howBtn" data-i="how">How it works</button>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"><svg viewBox="0 0 960 170" preserveAspectRatio="xMidYMid slice">
+      <rect width="960" height="170" fill="#efe7d8"/>
+      <path d="M0 24C120 14 240 30 360 22S600 12 720 22S900 30 960 20V170H0Z" fill="#ddcbab"/>
+      <path d="M0 62C140 52 260 70 420 60S700 48 820 62S930 66 960 58V170H0Z" fill="#c9b08a"/>
+      <path d="M0 100C160 110 300 90 460 100S720 112 860 96S940 100 960 102V170H0Z" fill="#ad8f68"/>
+      <path d="M0 138C120 130 280 146 440 136S700 128 820 140S930 136 960 134V170H0Z" fill="#7f654a"/>
+      <g fill="#2b1f14" opacity=".10"><ellipse cx="90" cy="44" rx="6" ry="3"/><ellipse cx="190" cy="80" rx="8" ry="3.5"/><ellipse cx="250" cy="124" rx="5" ry="2.5"/><ellipse cx="420" cy="42" rx="4" ry="2"/><ellipse cx="560" cy="86" rx="6" ry="2.6"/><ellipse cx="800" cy="46" rx="7" ry="3"/><ellipse cx="860" cy="122" rx="9" ry="3.5"/><ellipse cx="660" cy="156" rx="7" ry="2.6"/><ellipse cx="140" cy="154" rx="6" ry="2.4"/><ellipse cx="510" cy="122" rx="4" ry="2"/></g>
+      <path d="M0 24C120 14 240 30 360 22S600 12 720 22S900 30 960 20" fill="none" stroke="#1f1b16" stroke-opacity=".28" stroke-width="1.3"/>
+      <g stroke="#3f6b4f" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"><path d="M150 21l-3-7M154 21l1-8M158 21l4-6M820 24l-3-7M824 24l1-8M828 24l4-6M462 18l-2-6M466 18l2-6"/></g>
+      <rect x="598" y="14" width="56" height="118" fill="#fff8ea" fill-opacity=".34"/>
+      <path d="M598 14V132H654V14" fill="none" stroke="#1f1b16" stroke-opacity=".45" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <g fill="none" stroke="#1f1b16" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M294 33h12M296 33c0 4-7 6-7 13s4 10 11 10 11-3 11-10-7-9-7-13M289 44c-5 0-5 7 0 7M311 44c5 0 5 7 0 7"/>
+        <circle cx="474" cy="80" r="10"/><path d="M474 80c0-3 3-4 5-2s1 7-3 8-9-1-9-7 5-10 11-9"/>
+        <circle cx="384" cy="118" r="7"/><circle cx="384" cy="118" r="3.5"/>
+        <path d="M708 120h22M706 116a3 3 0 1 0 0 8M732 116a3 3 0 1 1 0 8"/>
+        <path d="M540 146l6-6 6 6-6 9z"/>
+      </g>
+      <path d="M618 70c4-5 14-5 18 0l-3 9h-12z" fill="#9c4a2d" fill-opacity=".85"/>
+      <g stroke="#1f1b16" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" fill="none"><path d="M668 4l-16 18"/><path d="M660 2c6 1 11 5 12 11"/></g>
+    </svg></div>
+  </section>
+  <div id="concepts" class="sites"></div>
+  <p class="fine" data-i="offline">Fully offline · No account · No telemetry · Every claim carries its source</p>
 </main>
 
 <main id="dig" class="hidden">
-  <button id="backBtn">← <span data-i="back">All dig sites</span></button>
-  <h1 id="digTitle" style="font-size:25px"></h1>
+  <button id="backBtn" class="btn-link">← <span data-i="back">All dig sites</span></button>
+  <div class="kicker" id="digKick"></div>
+  <h1 id="digTitle"></h1>
   <p class="sub" id="digSub"></p>
-  <div class="strata" id="strataProfile" aria-label="strata profile"></div>
-  <p class="mut" id="digHint" style="font-size:14px"></p>
-  <div class="grid" id="grid"></div>
-  <button class="btn-primary hidden" id="finaleBtn" style="width:100%"></button>
+  <div class="dig-stats" id="digStats"></div>
+  <p class="dig-hint" id="digHint"></p>
+  <div class="trench" id="strataProfile" aria-label="strata profile"></div>
+  <button class="btn-primary hidden wide" id="finaleBtn"></button>
 </main>
 
 <main id="finale" class="hidden">
   <div class="kicker center" data-i="bedrock">BEDROCK REACHED</div>
   <h1 class="center" id="finaleTitle"></h1>
-  <div class="strata" id="finaleStrata"></div>
+  <div class="trench profile" id="finaleStrata"></div>
   <div class="card" id="finaleStats"></div>
   <p class="finale-line" data-i="closing">“Today's truth will be someone else's third layer.”</p>
   <canvas id="cardCanvas" width="1080" height="1350"></canvas>
-  <div class="row" style="margin-top:14px">
+  <div class="row share-row">
     <button class="btn-primary" id="shareBtn" data-i="share">Share card</button>
     <button id="downloadBtn" data-i="download">Download</button>
   </div>
-  <button id="finaleBack" style="width:100%;margin-top:10px" data-i="back2">Back to dig sites</button>
+  <button id="finaleBack" class="btn-link" data-i="back2">Back to dig sites</button>
 </main>
 </div>
 
-<div id="modal" class="overlay hidden" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
-<div id="demoBar" class="hidden"><b>DEMO · <span id="demoStep"></span></b><p id="demoText"></p>
+<div id="modal" class="overlay hidden" role="dialog" aria-modal="true"><div class="sheet-frame"><button class="sheet-x" id="sheetX" aria-label="Close">×</button><div class="sheet" id="sheet"></div></div></div>
+<div id="demoBar" class="hidden"><div class="demo-top"><b>DEMO · <span id="demoStep"></span></b><span class="demo-prog"><i id="demoProg"></i></span></div><p id="demoText"></p>
 <div class="row"><button class="btn-primary" id="demoNext">Next →</button><button id="demoExit" data-i="exitDemo">Exit demo</button></div></div>
 
 <script>
@@ -618,13 +763,14 @@ const I18N={
  onboardTitle:{en:"Welcome, archaeologist",zh:"欢迎，考古学家"},
  onboardBody:{en:"Under every 'obvious' fact lie layers of confident wrong answers. Dig them up, read why smart people believed them, and judge what still holds.\n\nStart with the 60s demo, or pick a dig site.",zh:"每个「显然」的事实之下，都埋着层层自信的错误答案。把它们挖出来，读聪明人为何相信，再判断什么至今成立。\n\n从60秒演示开始，或直接选挖掘点。"},
  start:{en:"Start digging",zh:"开始挖掘"},
+ site:{en:"Site",zh:"挖掘点"},unearthed:{en:"unearthed",zh:"已出土"},strataLit:{en:"strata lit",zh:"地层已点亮"},digTap:{en:"Dig",zh:"挖掘"},
  finaleStats:(c,t,l)=>({en:`You unearthed <b>${t}</b> artifacts and classified <b>${c}/${t}</b> correctly.<br>Every layer you lit was once someone's confident truth.`,zh:`你出土了 <b>${t}</b> 件文物，分类正确 <b>${c}/${t}</b>。<br>你点亮的每一层，都曾是某人自信的真相。`}[l]),
  demoStats:(l)=>({en:"<b>DEMO</b> — this is the end state of one dig site. Two of these verdicts are yours; the rest are pre-filled so you can see the full strata profile.<br>A real run takes about 8 minutes and every verdict is yours.",zh:"<b>演示</b>——这是单个挖掘点的终局状态。其中两个裁决是你下的，其余已预填，让你看见完整地层剖面。<br>真实游玩约 8 分钟，每个裁决都是你自己下的。"}[l])
 };
 /* ============ STATE ============ */
 let lang=localStorage.getItem("strata-lang")||"en";
 let progress={};try{progress=JSON.parse(localStorage.getItem("strata-progress")||"{}")}catch(e){progress={}}
-let current=null, demo=null;
+let current=null, demo=null, freshId=null;
 const $=id=>document.getElementById(id);
 const t=k=>I18N[k][lang];
 function save(){localStorage.setItem("strata-progress",JSON.stringify(progress));localStorage.setItem("strata-lang",lang)}
@@ -633,6 +779,14 @@ function correctOf(c,p){return c.artifacts.filter(a=>p.dug[a.id]===a.answer).len
 function allDug(c,p){return c.artifacts.every(a=>p.dug[a.id])}
 function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function show(id){["home","dig","finale"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0})}
+/* ============ ICONS ============ */
+const ICON={
+ superseded:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.2"/><path d="M3.8 12.2l8.4-8.4"/></svg>`,
+ partial:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg>`,
+ load:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3.2h12M3.2 5.2h9.6M5 5.2v6.6M8 5.2v6.6M11 5.2v6.6M3.2 11.8h9.6M2 14h12"/></svg>`,
+ rule:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v12M4 14h8M3 4h10M3 4l-2 5a2 2 0 0 0 4 0zM13 4l-2 5a2 2 0 0 0 4 0z"/></svg>`,
+ lock:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>`
+};
 /* ============ RENDER ============ */
 function applyLang(){
  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
@@ -643,41 +797,62 @@ function applyLang(){
 }
 const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
 const plateNo=a=>a.id.replace(/\D/g,"").padStart(2,"0");
+const layerArts=(c,i)=>c.artifacts.filter(a=>a.layer===i);
+const layerLit=(c,p,i)=>layerArts(c,i).every(a=>p.dug[a.id]===a.answer);
+function coreHTML(c,p){
+ return `<span class="core" aria-hidden="true">${c.layers.map((L,i)=>{
+  const lit=layerLit(c,p,i),any=layerArts(c,i).some(a=>p.dug[a.id]);
+  return `<i class="${lit?"lit":any?"part":""}"></i>`}).join("")}</span>`;
+}
+function updateAlbumCount(){
+ const total=CONCEPTS.reduce((n,c)=>n+c.artifacts.length,0);
+ const got=CONCEPTS.reduce((n,c)=>n+Object.keys(prog(c.id).dug).length,0);
+ $("albumCount").textContent=`${got}/${total}`;
+ return {got,total};
+}
 function renderHome(){
+ const {total}=updateAlbumCount();
+ $("heroKick").textContent=lang==="zh"?`${CONCEPTS.length} 个挖掘点 · ${total} 件文物`:`${CONCEPTS.length} dig sites · ${total} artifacts`;
  $("concepts").innerHTML=CONCEPTS.map((c,ci)=>{
-  const p=prog(c.id),done=Object.keys(p.dug).length,total=c.artifacts.length;
-  return `<button class="card concept" data-concept="${c.id}">
-   <div class="ic">${ROMAN[ci]}</div><div style="flex:1">
-   <b>${c.name[lang]}</b><p>${c.tag[lang]}</p>
-   <p>${done}/${total} ${t("artifacts")} · ${correctOf(c,p)} ${t("correct")}</p>
-   <div class="progress"><i style="width:${correctOf(c,p)/total*100}%"></i></div></div><div class="mut">›</div></button>`}).join("");
+  const p=prog(c.id),done=Object.keys(p.dug).length,n=c.artifacts.length,ok=correctOf(c,p);
+  return `<button class="site${ok===n?" done":""}" data-concept="${c.id}">${coreHTML(c,p)}
+   <span class="site-body"><span class="site-k"><b>${t("site")} ${ROMAN[ci]}</b> · ${n} ${t("artifacts")}</span>
+   <span class="site-name">${c.name[lang]}</span><span class="site-tag">${c.tag[lang]}</span>
+   <span class="site-meta"><span>${done}/${n} ${t("unearthed")}</span><span>${ok} ${t("correct")}${ok===n?" ✓":""}</span></span>
+   <span class="progress"><i style="width:${ok/n*100}%"></i></span></span><span class="chev" aria-hidden="true">→</span></button>`}).join("");
  document.querySelectorAll("[data-concept]").forEach(b=>b.onclick=()=>openConcept(b.dataset.concept));
 }
+/* compact profile (finale) */
 function strataHTML(c,p){
  return c.layers.map((L,i)=>{
-  const arts=c.artifacts.filter(a=>a.layer===i);
-  const dugN=arts.filter(a=>p.dug[a.id]).length;
-  const lit=arts.every(a=>p.dug[a.id]===a.answer);
-  return `<div class="layer ${lit?"lit":""}"><span>${L[lang]}</span><span>${dugN}/${arts.length}${lit?" ✓":""}</span></div>`}).join("");
+  const arts=layerArts(c,i),dugN=arts.filter(a=>p.dug[a.id]).length,lit=layerLit(c,p,i);
+  return `<section class="band b${i}${lit?" lit":""}${i===c.layers.length-1?" deep":""}"><div class="band-h"><span class="n">${ROMAN[i]}</span><span class="name">${L[lang]}</span><span class="cnt">${dugN}/${arts.length}${lit?" ✓":""}</span></div></section>`}).join("");
+}
+function tileHTML(a,p,locked){
+ const dug=p.dug[a.id];
+ if(locked)return `<button class="tile locked" data-art="${a.id}" disabled aria-label="${lang==="zh"?"未开放地块":"sealed tile"}">${ICON.lock}</button>`;
+ if(!dug)return `<button class="tile open hint" data-art="${a.id}" aria-label="${lang==="zh"?"未挖掘地块":"undug tile"} ${plateNo(a)}"><span class="plate">${plateNo(a)}</span><span class="dig">${t("digTap")}</span></button>`;
+ const ok=dug===a.answer;
+ return `<button class="tile dug ${ok?"ok":"no"} r-${a.rarity}${a.id===freshId?" fresh":""}" data-art="${a.id}" aria-label="${a.name[lang]}"><span class="rar">${RARITY[a.rarity].stars}</span><span class="badge" aria-hidden="true">${ok?"✓":"↻"}</span><span class="plate">${plateNo(a)}</span><small>${a.name[lang]}</small></button>`;
 }
 function openConcept(cid){current=CONCEPTS.find(c=>c.id===cid);renderDig();show("dig")}
 function renderDig(){
- const c=current,p=prog(c.id);
+ const c=current,p=prog(c.id),ci=CONCEPTS.indexOf(c),n=c.artifacts.length;
+ $("digKick").textContent=`${t("site")} ${ROMAN[ci]}`;
  $("digTitle").textContent=c.name[lang];
  $("digSub").textContent=c.tag[lang];
- $("strataProfile").innerHTML=strataHTML(c,p);
- $("digHint").textContent=t("digHint");
- const maxLayer=Math.max(...c.artifacts.map(a=>a.layer));
  let unlockedLayer=0;
- for(let i=0;i<=maxLayer;i++){if(c.artifacts.filter(a=>a.layer===i).every(a=>p.dug[a.id]))unlockedLayer=i+1;else break}
- $("grid").innerHTML=c.artifacts.map(a=>{
-  const dug=p.dug[a.id],locked=a.layer>unlockedLayer;
-  const state=dug?(dug===a.answer?"ok":"no"):"";
-  return `<button class="tile ${locked?"locked":""} ${dug?"dug":""} ${state} ${!dug&&!locked?"hint":""}" data-art="${a.id}" ${locked?"disabled":""} aria-label="${dug?a.name[lang]:(lang==="zh"?"未挖掘地块":"undug tile")}">
-   ${dug?`<span class="rar">${RARITY[a.rarity].stars}</span><span>${plateNo(a)}</span><small>${a.name[lang]}${state==="ok"?" ✓":" ↻"}</small>`:`<span class="mut">${locked?"—":plateNo(a)}</span><small>${c.layers[a.layer][lang].split("·")[0].trim()}</small>`}
-  </button>`}).join("");
+ for(let i=0;i<c.layers.length;i++){if(layerArts(c,i).every(a=>p.dug[a.id]))unlockedLayer=i+1;else break}
+ const litN=c.layers.filter((L,i)=>layerLit(c,p,i)).length;
+ $("digStats").innerHTML=`<span><b>${Object.keys(p.dug).length}</b>/${n} ${t("unearthed")}</span><span><b>${litN}</b>/${c.layers.length} ${t("strataLit")}</span>`;
+ $("strataProfile").innerHTML=c.layers.map((L,i)=>{
+  const arts=layerArts(c,i),dugN=arts.filter(a=>p.dug[a.id]).length,lit=layerLit(c,p,i),locked=i>unlockedLayer;
+  const just=lit&&arts.some(a=>a.id===freshId);
+  return `<section class="band b${i}${lit?" lit":""}${just?" just":""}${i===c.layers.length-1?" deep":""}">
+   <div class="band-h"><span class="n">${ROMAN[i]}</span><span class="name">${L[lang]}</span><span class="cnt">${lit?"✓ ":""}${dugN}/${arts.length}</span></div>
+   <div class="band-tiles">${arts.map(a=>tileHTML(a,p,locked)).join("")}</div></section>`}).join("");
  document.querySelectorAll("[data-art]").forEach(b=>b.onclick=()=>openArtifact(b.dataset.art));
- const all=allDug(c,p),perfect=correctOf(c,p)===c.artifacts.length;
+ const all=allDug(c,p),perfect=correctOf(c,p)===n;
  $("finaleBtn").classList.toggle("hidden",!perfect);
  $("finaleBtn").textContent=t("seeFinale");
  $("digHint").textContent=perfect?t("perfectHint"):(all?t("darkHint"):t("digHint"));
@@ -687,21 +862,21 @@ function openArtifact(aid){
  const solved=already===a.answer;
  const r=RARITY[a.rarity];
  $("sheet").innerHTML=`
-  <div class="center"><span class="rarity r-${a.rarity}">${r.stars} ${r[lang]} · ${plateNo(a)}</span></div>
+  <div class="art-top"><span class="stamp r-${a.rarity}">${r.stars} ${r[lang]}</span><span class="plate-no">No. ${plateNo(a)}</span></div>
   <div class="era">${a.era[lang]}</div>
-  <h2 class="center" style="margin:6px 0">${a.name[lang]}</h2>
-  <p class="claim">“${a.claim[lang]}”</p>
-  <div class="argument"><b>${t("whyBelieved")}:</b><br>${a.argument[lang]}</div>
-  <div class="rulebox"><b>${t("ruleShort")}</b></div>
-  <p style="font-weight:800;margin:14px 0 0">${t("judgeQ")}</p>
-  <div class="choices">${Object.keys(CLASS).map(k=>`<button class="choice" data-class="${k}">${CLASS[k][lang]}<small>${CLASS[k][lang==="zh"?"dZh":"dEn"]}</small></button>`).join("")}</div>
+  <h2 class="art-name">${a.name[lang]}</h2>
+  <p class="claim">${a.claim[lang]}</p>
+  <div class="argument"><span class="label">${t("whyBelieved")}</span>${a.argument[lang]}</div>
+  <div class="rulebox">${ICON.rule}<b>${t("ruleShort")}</b></div>
+  <p class="judge-q">${t("judgeQ")}</p>
+  <div class="choices">${Object.keys(CLASS).map(k=>`<button class="choice" data-class="${k}"><span class="ci" aria-hidden="true">${ICON[k]}</span><span>${CLASS[k][lang]}<small>${CLASS[k][lang==="zh"?"dZh":"dEn"]}</small></span></button>`).join("")}</div>
   <div id="verdictBox"></div>
-  <div class="src"><b>${t("srcLabel")}</b><br>${SRC[a.id][lang]}</div>`;
+  <div class="src"><span class="label">${t("srcLabel")}</span>${SRC[a.id][lang]}</div>`;
  $("modal").classList.remove("hidden");$("sheet").scrollTop=0;
  document.querySelectorAll("[data-class]").forEach(b=>b.onclick=()=>classify(a,b.dataset.class,solved));
  if(already){
    document.querySelectorAll("[data-class]").forEach(b=>{if(b.dataset.class===a.answer)b.classList.add("sel-ok")});
-   showVerdict(a,already,true,solved);
+   showVerdict(a,solved,true,true);
  }
 }
 function classify(a,choice,solved){
@@ -713,76 +888,129 @@ function classify(a,choice,solved){
  });
  if(!solved){
    const first=!p.dug[a.id];
-   p.dug[a.id]=choice;
+   p.dug[a.id]=choice;freshId=a.id;
    if(!demo)save();
    renderDig();renderHome();
    if(ok&&!first)toast(lang==="zh"?"重新裁决正确 ✓":"Re-judged correctly ✓");
  }
  showVerdict(a,ok,false,solved||ok);
+ requestAnimationFrame(()=>{const vb=$("verdictBox");if(vb)vb.scrollIntoView({behavior:"smooth",block:"nearest"})});
 }
 function showVerdict(a,ok,revisit,locked){
  const retry=!locked&&!ok;
  const les=LESSON[a.id];
- $("verdictBox").innerHTML=`<div class="verdict ${ok?"ok":"no"}"><b>${revisit?"":(ok?t("right"):t("wrong"))+"<br>"}</b>${a.verdict[lang]}</div>
- ${les?`<div class="lesson"><b>${t("lessonLabel").toUpperCase()}</b>${les[lang]}</div>`:""}
- ${retry?`<p class="mut" style="font-size:13px;line-height:1.5">${t("retryNote")}</p>`:""}
- <button class="${retry?"":"btn-primary"}" style="width:100%" onclick="closeModal()">${retry?t("digAgain"):t("continue")}</button>`;
+ $("verdictBox").innerHTML=`<div class="verdict ${ok?"ok":"no"}">${revisit?"":`<div class="verdict-h">${ok?t("right"):t("wrong")}</div>`}${a.verdict[lang]}</div>
+ ${les?`<div class="lesson"><span class="label">${t("lessonLabel")}</span>${les[lang]}</div>`:""}
+ ${retry?`<p class="retry">${t("retryNote")}</p>`:""}
+ <button class="${retry?"":"btn-primary"} wide" onclick="closeModal()">${retry?t("digAgain"):t("continue")}</button>`;
 }
 function closeModal(){
+ if($("obStart"))localStorage.setItem("strata-onboarded","1");
  $("modal").classList.add("hidden");
  const onDig=current&&!$("dig").classList.contains("hidden");
  if(onDig)renderDig();
+ freshId=null;
  const c=current;
  if(c&&!demo&&onDig&&allDug(c,prog(c.id))&&correctOf(c,prog(c.id))===c.artifacts.length)openFinale();
 }
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+$("sheetX").onclick=()=>closeModal();
 /* album */
 function openAlbum(){
- const items=CONCEPTS.flatMap(c=>c.artifacts.map(a=>({c,a,dug:!!prog(c.id).dug[a.id]})));
- $("sheet").innerHTML=`<h2>${t("albumTitle")}</h2><p class="mut">${items.filter(i=>i.dug).length}/${items.length} ${t("artifacts")}</p>
- <div class="album-grid">${items.map(({a,dug})=>`<div class="album-item ${dug?"":"locked"}">${dug?plateNo(a):"—"}<small>${dug?a.name[lang]:t("undiscovered")}<br><span class="r-${a.rarity}">${RARITY[a.rarity].stars}</span></small></div>`).join("")}</div>
- <button class="btn-primary" style="width:100%;margin-top:16px" onclick="closeModal()">${t("close")}</button>`;
- $("modal").classList.remove("hidden");
+ const total=CONCEPTS.reduce((n,c)=>n+c.artifacts.length,0);
+ const got=CONCEPTS.reduce((n,c)=>n+c.artifacts.filter(a=>prog(c.id).dug[a.id]).length,0);
+ $("sheet").innerHTML=`<h2 class="sheet-title">${t("albumTitle")}</h2>
+ <div class="album-sum"><span>${got}/${total} ${t("artifacts")}</span><span>${Math.round(got/total*100)}%</span></div>
+ <span class="progress"><i style="width:${got/total*100}%"></i></span>
+ ${CONCEPTS.map((c,ci)=>{const p=prog(c.id),n=c.artifacts.filter(a=>p.dug[a.id]).length;
+  return `<div class="album-site"><b>${c.name[lang]}</b><span>${ROMAN[ci]} · ${n}/${c.artifacts.length}</span></div>
+  <div class="album-grid">${c.artifacts.map(a=>{const d=!!p.dug[a.id];
+   return `<div class="album-item ${d?"":"locked"}">${d?plateNo(a):"?"}<small>${d?a.name[lang]:t("undiscovered")}</small><span class="rc r-${a.rarity}">${RARITY[a.rarity].stars}</span></div>`}).join("")}</div>`}).join("")}
+ <button class="btn-primary wide" style="margin-top:24px" onclick="closeModal()">${t("close")}</button>`;
+ $("modal").classList.remove("hidden");$("sheet").scrollTop=0;
 }
 /* finale + card */
 function openFinale(){
  const c=current,p=prog(c.id);
+ updateAlbumCount();
  $("finaleTitle").textContent=c.name[lang];
  $("finaleStrata").innerHTML=strataHTML(c,p);
  $("finaleStats").innerHTML=demo?I18N.demoStats(lang):I18N.finaleStats(correctOf(c,p),c.artifacts.length,lang);
  show("finale");drawCard(c,p,!!demo);
 }
 function drawCard(c,p,isDemo){
- const cv=$("cardCanvas"),x=cv.getContext("2d");
- const SERIF='"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif';
- const SANS='-apple-system,"Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif';
- x.fillStyle="#f4efe6";x.fillRect(0,0,1080,1350);
- x.strokeStyle="#c4b8a2";x.lineWidth=2;x.strokeRect(44,44,992,1262);
+ const cv=$("cardCanvas"),x=cv.getContext("2d"),W=1080,H=1350,zh=lang==="zh";
+ const SERIF='"Iowan Old Style",Charter,"Palatino Linotype",Palatino,"Noto Serif","Songti SC","Noto Serif SC",Georgia,serif';
+ const SANS='-apple-system,"Segoe UI","Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif';
+ const track=v=>{if("letterSpacing" in x)x.letterSpacing=v};
+ /* paper + deterministic grain */
+ x.fillStyle="#f3ede2";x.fillRect(0,0,W,H);
+ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=0;i<6000;i++){x.fillStyle=`rgba(92,64,36,${(rnd()*.08).toFixed(3)})`;x.fillRect(rnd()*W,rnd()*H,1.8,1.8)}
+ x.strokeStyle="#c7baa3";x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);
  x.textAlign="center";
- x.fillStyle="#857c6e";x.font=`500 30px ${SANS}`;
- x.fillText("S T R A T A   ·   问 掘",540,132);
- x.fillStyle="#d9cfbd";x.fillRect(440,162,200,2);
- x.fillStyle="#1f1c18";x.font=`600 76px ${SERIF}`;
- wrapText(x,c.name[lang],540,290,900,90);
- const tones=["#e6d8c3","#d2bfa2","#b89f7c","#8b7355"];let y=470;
+ /* header */
+ x.fillStyle="#7e7466";x.font=`600 28px ${SANS}`;track("8px");
+ x.fillText("STRATA · 问掘",540,122);track("0px");
+ x.fillStyle="#c7baa3";x.fillRect(500,150,80,2);
+ /* measure the flowing block, then centre it between header and footer */
+ x.font=`600 74px ${SERIF}`;const title=lines(x,c.name[lang],880);
+ x.font=`italic 500 44px ${SERIF}`;const quote=lines(x,zh?"今天的真相，也会是后人的第三层。":"Today's truth will be someone else's third layer.",840);
+ const nL=c.layers.length,BH=112;
+ const blockH=26+30+title.length*84+52+nL*BH+92+44+44+quote.length*60;
+ let y=190+Math.max(0,(1030-blockH)/2);
+ x.fillStyle="#9c4a2d";x.font=`700 24px ${SANS}`;track(zh?"4px":"6px");
+ y+=26;x.fillText(zh?"已达基岩":"BEDROCK REACHED",540,y);track("0px");y+=30;
+ x.fillStyle="#1f1b16";x.font=`600 74px ${SERIF}`;
+ title.forEach(l=>{y+=84;x.fillText(l,540,y)});y+=52;
+ /* strata cross-section with wavy boundaries */
+ const bx=120,bw=840,top=y;
+ const lit=["#ddcbab","#c9b08a","#ad8f68","#7f654a"],dim=["#b7a78b","#a38f70","#8d7657","#6b5642"];
+ x.save();x.beginPath();
+ if(x.roundRect)x.roundRect(bx,top,bw,nL*BH,30);else x.rect(bx,top,bw,nL*BH);
+ x.clip();
  c.layers.forEach((L,i)=>{
-  x.fillStyle=tones[i];x.fillRect(140,y,800,104);
-  x.fillStyle=i>2?"#f4efe6":"#1f1c18";x.font=`500 38px ${SERIF}`;
-  x.fillText(L[lang],540,y+66);y+=128});
- x.fillStyle="#9c4a2d";x.font=`600 30px ${SANS}`;
- x.fillText(isDemo?(lang==="zh"?"演示 · 其中两个裁决是你的":"DEMO · two verdicts are yours"):`${correctOf(c,p)} / ${c.artifacts.length}`,540,y+72);
- x.fillStyle="#1f1c18";x.font=`italic 500 48px ${SERIF}`;
- wrapText(x,lang==="zh"?"今天的真相，也会是后人的第三层。":"Today's truth will be someone else's third layer.",540,y+180,860,66);
- x.fillStyle="#857c6e";x.font=`500 26px ${SANS}`;
- x.fillText(lang==="zh"?"思想的考古":"ARCHAEOLOGY OF IDEAS",540,1258);
- if(isDemo){x.save();x.translate(940,120);x.rotate(-.12);x.strokeStyle="#9c4a2d";x.lineWidth=3;x.strokeRect(-110,-44,220,88);
-  x.fillStyle="#9c4a2d";x.font=`600 40px ${SANS}`;x.fillText("DEMO",0,14);x.restore()}
+  const yy=top+i*BH,on=layerLit(c,p,i);
+  x.fillStyle=on?lit[i%4]:dim[i%4];x.beginPath();
+  if(i===0)x.rect(bx,yy,bw,BH+12);
+  else{x.moveTo(bx,yy);for(let k=0;k<=bw;k+=8)x.lineTo(bx+k,yy+Math.sin(k/bw*Math.PI*3+i*1.9)*7);x.lineTo(bx+bw,yy+BH+12);x.lineTo(bx,yy+BH+12);x.closePath()}
+  x.fill();
+  for(let k=0;k<14;k++){x.fillStyle=`rgba(40,28,16,${(.05+rnd()*.07).toFixed(3)})`;x.beginPath();x.ellipse(bx+20+rnd()*(bw-40),yy+14+rnd()*(BH-26),2+rnd()*5,1.5+rnd()*2,0,0,Math.PI*2);x.fill()}
+  const light=i===nL-1;
+  x.fillStyle=light?"rgba(243,237,226,.75)":"rgba(31,27,22,.55)";x.textAlign="left";x.font=`500 26px ${SERIF}`;
+  x.fillText(ROMAN[i],bx+40,yy+BH/2+12);
+  x.fillStyle=light?"#f3ede2":"#1f1b16";let fs=36;x.font=`500 ${fs}px ${SERIF}`;
+  while(x.measureText(L[lang]).width>bw-220&&fs>24){fs-=2;x.font=`500 ${fs}px ${SERIF}`}
+  x.fillText(L[lang],bx+92,yy+BH/2+12);
+  x.textAlign="right";x.font=`700 30px ${SANS}`;x.fillText(on?"✓":"·",bx+bw-40,yy+BH/2+11);
+ });
+ x.restore();x.textAlign="center";
+ y=top+nL*BH;
+ /* score */
+ if(isDemo){
+  y+=92;x.fillStyle="#9c4a2d";x.font=`600 34px ${SANS}`;
+  x.fillText(zh?"演示 · 其中两个裁决是你的":"DEMO · two verdicts are yours",540,y);y+=44;
+ }else{
+  y+=92;x.fillStyle="#1f1b16";x.font=`600 84px ${SERIF}`;
+  x.fillText(`${correctOf(c,p)} / ${c.artifacts.length}`,540,y);
+  y+=44;x.fillStyle="#7e7466";x.font=`600 22px ${SANS}`;track(zh?"4px":"5px");
+  x.fillText(zh?"分类正确":"CLASSIFIED CORRECTLY",540,y);track("0px");
+ }
+ y+=44;
+ x.fillStyle="#1f1b16";x.font=`${zh?"":"italic "}500 44px ${SERIF}`;
+ quote.forEach(l=>{y+=60;x.fillText(l,540,y)});
+ /* footer */
+ x.fillStyle="#7e7466";x.font=`600 22px ${SANS}`;track(zh?"4px":"6px");
+ x.fillText(zh?"思想的考古":"ARCHAEOLOGY OF IDEAS",540,1268);track("0px");
+ if(isDemo){x.save();x.translate(930,128);x.rotate(-.12);x.strokeStyle="#9c4a2d";x.lineWidth=3;x.strokeRect(-100,-40,200,80);
+  x.fillStyle="#9c4a2d";x.font=`700 38px ${SANS}`;x.fillText("DEMO",0,13);x.restore()}
 }
-function wrapText(x,text,cx,y,maxW,lh){
- const words=lang==="zh"?text.split(""):text.split(" ");let line="",yy=y;
- for(const w of words){const test=line+(lang==="zh"?"":" ")+w;
-  if(x.measureText(test).width>maxW&&line){x.fillText(line.trim(),cx,yy);line=w;yy+=lh}else line=test}
- x.fillText(line.trim(),cx,yy);
+function lines(x,text,maxW){
+ const zh=lang==="zh",words=zh?[...text]:text.split(" "),out=[];let line="";
+ for(const w of words){const test=line?line+(zh?"":" ")+w:w;
+  if(x.measureText(test).width>maxW&&line){out.push(line);line=w}else line=test}
+ if(line)out.push(line);
+ return out;
 }
 /* demo mode: deterministic scripted tour, labeled DEMO, runs on its own progress object */
 const DEMO_STEPS=[
@@ -810,10 +1038,12 @@ const DEMO_STEPS=[
 function closeModalSilent(){
  $("modal").classList.add("hidden");
  if(current&&!$("dig").classList.contains("hidden"))renderDig();
+ freshId=null;
 }
 function demoFinale(){
  const c=CONCEPTS[0],p=prog(c.id);
  c.artifacts.forEach(a=>{if(!p.dug[a.id])p.dug[a.id]=a.answer});
+ updateAlbumCount();
  $("finaleTitle").textContent=c.name[lang];
  $("finaleStrata").innerHTML=strataHTML(c,p);
  $("finaleStats").innerHTML=I18N.demoStats(lang);
@@ -821,16 +1051,18 @@ function demoFinale(){
 }
 function startDemo(){
  demo={step:0,prog:{disease:{dug:{d1:"superseded",d2:"superseded",d3:"partial",d5:"partial",d8:"partial"}}}};
+ document.body.classList.add("demo");
  $("demoBar").classList.remove("hidden");runDemoStep();
 }
 function runDemoStep(){
  const s=DEMO_STEPS[demo.step];
  $("demoStep").textContent=(demo.step+1)+" / "+DEMO_STEPS.length;
+ $("demoProg").style.width=((demo.step+1)/DEMO_STEPS.length*100)+"%";
  $("demoText").textContent=s[lang];
- $("demoNext").textContent=demo.step===DEMO_STEPS.length-1?(lang==="zh"?"完成 ✓":"Finish ✓"):"Next →";
+ $("demoNext").textContent=demo.step===DEMO_STEPS.length-1?(lang==="zh"?"完成 ✓":"Finish ✓"):(lang==="zh"?"下一步 →":"Next →");
  s.act();
 }
-function endDemo(){demo=null;$("demoBar").classList.add("hidden");closeModalSilent();current=null;renderHome();show("home")}
+function endDemo(){demo=null;document.body.classList.remove("demo");$("demoBar").classList.add("hidden");closeModalSilent();current=null;renderHome();show("home")}
 $("demoBtn").onclick=startDemo;
 $("demoNext").onclick=()=>{if(!demo)return;demo.step++;if(demo.step>=DEMO_STEPS.length)endDemo();else runDemoStep()};
 $("demoExit").onclick=endDemo;
@@ -840,7 +1072,7 @@ $("albumBtn").onclick=openAlbum;
 $("backBtn").onclick=()=>{current=null;renderHome();show("home")};
 $("finaleBack").onclick=()=>{current=null;renderHome();show("home")};
 $("finaleBtn").onclick=openFinale;
-$("howBtn").onclick=()=>{$("sheet").innerHTML=`<h2>${t("howTitle")}</h2><p style="white-space:pre-line;line-height:1.7">${t("howBody")}</p><button class="btn-primary" style="width:100%" onclick="closeModal()">${t("close")}</button>`;$("modal").classList.remove("hidden")};
+$("howBtn").onclick=()=>{$("sheet").innerHTML=`<h2 class="sheet-title">${t("howTitle")}</h2><p class="prose">${t("howBody")}</p><button class="btn-primary wide" onclick="closeModal()">${t("close")}</button>`;$("modal").classList.remove("hidden");$("sheet").scrollTop=0};
 $("downloadBtn").onclick=()=>{const a=document.createElement("a");a.download="strata-card.png";a.href=$("cardCanvas").toDataURL("image/png");a.click()};
 $("shareBtn").onclick=async()=>{
  try{const blob=await new Promise(r=>$("cardCanvas").toBlob(r,"image/png"));
@@ -858,7 +1090,7 @@ modalObs.observe($("modal"),{attributes:true,attributeFilter:["class"]});
 
 applyLang();show("home");
 if(!localStorage.getItem("strata-onboarded")){
- $("sheet").innerHTML=`<h2 class="center">${t("onboardTitle")}</h2><p style="white-space:pre-line;line-height:1.7">${t("onboardBody")}</p>
+ $("sheet").innerHTML=`<div class="hero-art ob-art" aria-hidden="true">${$("heroArt").innerHTML}</div><h2 class="center sheet-title" style="padding:0">${t("onboardTitle")}</h2><p class="prose">${t("onboardBody")}</p>
  <div class="row"><button class="btn-gold" id="obDemo">${t("demo")}</button><button class="btn-primary" id="obStart">${t("start")}</button></div>`;
  $("modal").classList.remove("hidden");
  const done=()=>{localStorage.setItem("strata-onboarded","1");closeModalSilent()};

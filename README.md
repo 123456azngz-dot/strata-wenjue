@@ -41,15 +41,21 @@ Thomson's plum-pudding model dates to 1904, not 1897).
 - Single-file web app, zero dependencies, fully offline, no account, no backend
 - Mobile-first, English primary with full 中文 toggle
 - Layer-gated digging: finish a stratum to dig deeper; rarity reveal ceremony
-- Collection album, localStorage progress, revisit any unearthed artifact
+- Collection album with clickable artifact revisit, localStorage progress, plus JSON progress export/import and confirmed reset
 - Finale strata profile + Canvas share card (1080×1350, Web Share with download fallback)
 - **60-second Judge Demo mode**: deterministic, clearly labelled DEMO, scripted
   captions, does not pollute real progress
-- First-run onboarding; `prefers-reduced-motion` respected
+- First-run onboarding; modal keyboard focus trapping (`Tab`/`Shift+Tab`/`Esc`) and focus restoration; `prefers-reduced-motion` respected
 
-## Run
+## Run & Test
 
 Open `index.html` in any modern browser. That's it — no build step, no network.
+
+To run the zero-dependency content integrity & regression test suite (Node.js):
+
+```bash
+node tests/validate-content.mjs
+```
 
 ## Honesty notes
 

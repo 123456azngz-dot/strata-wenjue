@@ -182,6 +182,10 @@ body.demo .sheet{padding-bottom:200px}
 .lesson .label{color:var(--accent)}
 .retry{font-size:13px;line-height:1.55;color:var(--mut);margin:0 2px 12px}
 .src{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:24px;border-top:1px dashed var(--rule-2);padding-top:14px}
+.src-links{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.src-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.35;color:var(--accent);text-decoration:none;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 26%,var(--rule));transition:background .15s,border-color .15s}
+@media(hover:hover){.src-link:hover{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:var(--accent)}}
+.src-link .ext{font-size:11px;opacity:.8}
 /* album & progress tools */
 .album-sum{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .album-hint{font-size:12.5px;color:var(--mut);margin:10px 0 0}
@@ -640,48 +644,169 @@ const CONCEPTS=[
 ];
 /* ============ SOURCES ============ */
 const SRC={
- d1:{en:"Sigerist, A History of Medicine I (1951); Nunn, Ancient Egyptian Medicine (1996).",zh:"Sigerist《医学史》第一卷（1951）；Nunn《古埃及医学》（1996）。"},
- d2:{en:"Galen, On the Natural Faculties; Nutton, Ancient Medicine (2nd ed. 2012).",zh:"盖伦《论自然机能》；Nutton《古代医学》（2012第二版）。"},
- d3:{en:"Fracastoro, De Contagione (1546); Nutton, 'The Seeds of Disease', Med. Hist. 27 (1983).",zh:"弗拉卡斯托罗《论传染》（1546）；Nutton〈疾病之种〉，《医学史》27卷（1983）。"},
- d4:{en:"Halliday, 'Death and miasma in Victorian London: an obstinate belief', BMJ 323 (2001), 1469–1471.",zh:"Halliday〈维多利亚伦敦的死亡与瘴气〉，《英国医学杂志》（BMJ）323卷（2001）。"},
- d5:{en:"Semmelweis, Die Aetiologie, der Begriff und die Prophylaxis des Kindbettfiebers (1861); Loudon, The Tragedy of Childbed Fever (2000).",zh:"塞麦尔维斯《产褥热的病因、概念与预防》（1861）；Loudon《产褥热的悲剧》（2000）。"},
- d6:{en:"Snow, On the Mode of Communication of Cholera (2nd ed. 1855); Vinten-Johansen et al., Cholera, Chloroform and the Science of Medicine (2003).",zh:"斯诺《论霍乱的传播方式》（1855第二版）；Vinten-Johansen 等《霍乱、氯仿与医学科学》（2003）。"},
- d7:{en:"Koch, 'Die Aetiologie der Tuberculose', Berl. Klin. Wochenschr. 19 (1882); Pasteur, 'Mémoire sur les corpuscules organisés', Ann. Sci. Nat. Zool. 16 (1861).",zh:"科赫〈结核病的病因〉，《柏林临床周报》19卷（1882）；巴斯德〈论空气中的有机微粒〉，《自然科学年鉴·动物学》16卷（1861）。"},
- d8:{en:"Koch's postulates as revised in Rivers, 'Viruses and Koch's Postulates', J. Bacteriol. 33 (1937); Evans, Causation and Disease (1993).",zh:"科赫法则的修订见 Rivers〈病毒与科赫法则〉，《细菌学杂志》33卷（1937）；Evans《因果与疾病》（1993）。"},
- d9:{en:"Casadevall & Pirofski, 'The damage-response framework of microbial pathogenesis', Nat. Rev. Microbiol. 1 (2003), 17–24; The Human Microbiome Project Consortium, Nature 486 (2012).",zh:"Casadevall & Pirofski〈微生物致病机制的损伤-反应框架〉，《自然综述·微生物学》1卷（2003）；人类微生物组计划，《自然》486卷（2012）。"},
- a1:{en:"Diels–Kranz (DK) 67 A 6, 68 B 9 & B 125 (Leucippus & Democritus); Taylor, The Atomists (1999).",zh:"第尔斯-克兰茨（DK）残篇 67 A 6、68 B 9 与 B 125（留基伯与德谟克利特）；Taylor《原子论者》（1999）。"},
- a2:{en:"Aristotle, Physics IV.6–9 (void), De Caelo III & De Generatione et Corruptione I–II.",zh:"亚里士多德《物理学》卷四第6–9章（论虚空）、《论天》卷三、《论生灭》卷一至卷二。"},
- a3:{en:"Principe, The Secrets of Alchemy (2013); Newman, Atoms and Alchemy (2006).",zh:"Principe《炼金术的秘密》（2013）；Newman《原子与炼金术》（2006）。"},
- a4:{en:"Dalton, A New System of Chemical Philosophy (1808); Rocke, Chemical Atomism in the Nineteenth Century (1984).",zh:"道尔顿《化学哲学新体系》（1808）；Rocke《十九世纪的化学原子论》（1984）。"},
- a5:{en:"Thomson, 'On the Structure of the Atom', Phil. Mag. 7 (1904); 'Cathode Rays', Phil. Mag. 44 (1897).",zh:"汤姆孙〈论原子结构〉，《哲学杂志》7卷（1904）；〈阴极射线〉，同刊44卷（1897）。"},
- a6:{en:"Rutherford, 'The Scattering of α and β Particles by Matter', Phil. Mag. 21 (1911); Geiger & Marsden, Proc. R. Soc. A 82 (1909).",zh:"卢瑟福〈物质对α与β粒子的散射〉，《哲学杂志》21卷（1911）；盖革与马斯登，《皇家学会会刊A》82卷（1909）。"},
- a7:{en:"Bohr, 'On the Constitution of Atoms and Molecules', Phil. Mag. 26 (1913).",zh:"玻尔〈论原子与分子的构造〉，《哲学杂志》26卷（1913）。"},
- a8:{en:"Schrödinger, 'Quantisierung als Eigenwertproblem', Ann. Phys. 79 (1926); Born, Z. Phys. 37 (1926).",zh:"薛定谔〈作为本征值问题的量子化〉，《物理学年鉴》79卷（1926）；玻恩，《物理学杂志》37卷（1926）。"},
- a9:{en:"Gell-Mann, 'A Schematic Model of Baryons and Mesons', Phys. Lett. 8 (1964); Zweig, CERN preprints 8182/8419 (1964).",zh:"盖尔曼〈重子与介子的示意模型〉，《物理快报》8卷（1964）；茨威格，CERN 预印本 8182/8419（1964）。"},
- m1:{en:"Aristotle, De Partibus Animalium II.7 & III.4; Gross, 'Aristotle on the Brain', The Neuroscientist 1 (1995).",zh:"亚里士多德《论动物部分》II.7 与 III.4；Gross〈亚里士多德论脑〉，《神经科学家》1卷（1995）。"},
- m2:{en:"Galen, De Usu Partium; Rocca, Galen on the Brain (2003).",zh:"盖伦《论身体各部的功用》；Rocca《盖伦论脑》（2003）。"},
- m3:{en:"Descartes, Passions of the Soul (1649), arts. 31–34; Lokhorst, 'Descartes and the Pineal Gland', SEP.",zh:"笛卡尔《论灵魂的激情》（1649）第31–34条；Lokhorst〈笛卡尔与松果体〉，《斯坦福哲学百科》。"},
- m4:{en:"Broca, 'Remarques sur le siège de la faculté du langage articulé', Bull. Soc. Anat. 6 (1861); Wernicke, Der aphasische Symptomencomplex (1874).",zh:"布洛卡〈关于语言机能定位的札记〉，《解剖学会通报》6卷（1861）；韦尼克《失语症候群》（1874）。"},
- m5:{en:"Penfield & Boldrey, 'Somatic motor and sensory representation in the cerebral cortex', Brain 60 (1937); Penfield & Rasmussen, The Cerebral Cortex of Man (1950).",zh:"彭菲尔德与博尔德雷〈大脑皮层中的躯体运动与感觉表征〉，《脑》60卷（1937）；彭菲尔德与拉斯穆森《人的大脑皮层》（1950）。"},
- m6:{en:"McCulloch & Pitts, 'A Logical Calculus of the Ideas Immanent in Nervous Activity', Bull. Math. Biophys. 5 (1943); Putnam, Representation and Reality (1988).",zh:"麦卡洛克与皮茨〈神经活动中内在观念的逻辑演算〉，《数学生物物理学通报》5卷（1943）；普特南《表征与实在》（1988）。"},
- e1:{en:"Ussher, Annales Veteris Testamenti (1650); Barr, 'Why the World Was Created in 4004 B.C.', Bull. John Rylands Lib. 67 (1985).",zh:"厄谢尔《旧约编年史》（1650）；Barr〈世界为何创于公元前4004年〉，《约翰·赖兰兹图书馆通报》67卷（1985）。"},
- e2:{en:"Buffon, Les Époques de la Nature (1778); Kelvin, 'On the Secular Cooling of the Earth', Trans. R. Soc. Edin. 23 (read 1862, pub. 1864).",zh:"布丰《自然的纪元》（1778）；开尔文〈论地球的长期冷却〉，《爱丁堡皇家学会汇刊》23卷（1862宣读，1864出版）。"},
- e3:{en:"Lyell, Principles of Geology (1830–33), vol. 1 ch. 1–4; Rudwick, Worlds Before Adam (2008).",zh:"莱伊尔《地质学原理》（1830–33）第一卷1–4章；Rudwick《亚当之前的世界》（2008）。"},
- e4:{en:"Hutton, Theory of the Earth (1795); Playfair, Illustrations of the Huttonian Theory (1802).",zh:"赫顿《地球理论》（1795）；普莱费尔《赫顿学说例证》（1802）。"},
- e5:{en:"Rutherford, 'Some Cosmical Aspects of Radioactivity', J. R. Astron. Soc. Can. 1 (1907); Lewis, The Dating Game (2000).",zh:"卢瑟福〈放射性的若干宇宙学面向〉，《加拿大皇家天文学会杂志》1卷（1907）；Lewis《定年游戏》（2000）。"},
- e6:{en:"Patterson, 'Age of Meteorites and the Earth', Geochim. Cosmochim. Acta 10 (1956); Patterson, 'Contaminated and Natural Lead Environments of Man', Arch. Environ. Health 11 (1965).",zh:"帕特森〈陨石与地球的年龄〉，《地球化学与宇宙化学学报》10卷（1956）；〈受污染与自然的人类铅环境〉，《环境卫生档案》11卷（1965）。"},
- l1:{en:"Paley, Natural Theology (1802); Mayr, The Growth of Biological Thought (1982), ch. 5.",zh:"佩利《自然神学》（1802）；迈尔《生物学思想的发展》（1982）第5章。"},
- l2:{en:"Lamarck, Philosophie Zoologique (1809); Burkhardt, The Spirit of System (1977).",zh:"拉马克《动物学哲学》（1809）；Burkhardt《体系的精神》（1977）。"},
- l3:{en:"Darwin & Wallace, 'On the Tendency of Species to form Varieties', J. Proc. Linn. Soc. 3 (1858); Darwin, On the Origin of Species (1859).",zh:"达尔文与华莱士〈论物种形成变种的倾向〉，《林奈学会会刊》3卷（1858）；达尔文《物种起源》（1859）。"},
- l4:{en:"Mendel, 'Versuche über Pflanzen-Hybriden', Verh. naturf. Ver. Brünn 4 (1866); Olby, Origins of Mendelism (1985).",zh:"孟德尔〈植物杂交实验〉，《布吕恩自然研究学会会报》4卷（1866）；Olby《孟德尔主义的起源》（1985）。"},
- l5:{en:"Fisher, The Genetical Theory of Natural Selection (1930); Huxley, Evolution: The Modern Synthesis (1942).",zh:"费希尔《自然选择的遗传理论》（1930）；赫胥黎《演化：现代综合》（1942）。"},
- l6:{en:"West-Eberhard, Developmental Plasticity and Evolution (2003); Laland et al., 'The extended evolutionary synthesis', Proc. R. Soc. B 282 (2015).",zh:"West-Eberhard《发育可塑性与演化》（2003）；Laland 等〈扩展的演化综合〉，《皇家学会会刊B》282卷（2015）。"},
- i1:{en:"Aristotle, Physics III.6–8; Metaphysics IX.6; Moore, The Infinite (1990), ch. 1–2.",zh:"亚里士多德《物理学》III.6–8、《形而上学》IX.6；Moore《无穷》（1990）1–2章。"},
- i2:{en:"Aristotle, Physics VI.9 (Zeno's four arguments); Grünbaum, Modern Science and Zeno's Paradoxes (1967).",zh:"亚里士多德《物理学》VI.9（芝诺四论证）；Grünbaum《现代科学与芝诺悖论》（1967）。"},
- i3:{en:"Cantor, 'Über eine elementare Frage der Mannigfaltigkeitslehre', Jahresber. DMV 1 (1891); Dauben, Georg Cantor (1979).",zh:"康托尔〈论流形论的一个基本问题〉，《德国数学家联合会年报》1卷（1891）；Dauben《康托尔传》（1979）。"},
- i4:{en:"Hilbert, Göttingen lecture 'Über das Unendliche' (1924–25), popularised in Gamow, One Two Three... Infinity (1947); Kragh, 'The True (?) Story of Hilbert's Infinite Hotel', arXiv:1403.0059 (2014).",zh:"希尔伯特哥廷根讲演〈论无穷〉（1924–25），由伽莫夫《从一到无穷大》（1947）普及；Kragh〈希尔伯特无穷旅馆的真实（？）故事〉，arXiv:1403.0059（2014）。"},
- i5:{en:"Zermelo, 'Untersuchungen über die Grundlagen der Mengenlehre I', Math. Ann. 65 (1908); Jech, The Axiom of Choice (1973).",zh:"策梅洛〈集合论基础研究I〉，《数学年刊》65卷（1908）；Jech《选择公理》（1973）。"},
- i6:{en:"Gödel, 'Über formal unentscheidbare Sätze', Monatsh. Math. Phys. 38 (1931); Turing, 'On Computable Numbers', Proc. LMS 42 (1936–37).",zh:"哥德尔〈论形式不可判定命题〉，《数学与物理学月刊》38卷（1931）；图灵〈论可计算数〉，《伦敦数学会会刊》42卷（1936–37）。"}
+ d1:{en:"Sigerist, A History of Medicine I (1951); Nunn, Ancient Egyptian Medicine (1996).",zh:"Sigerist《医学史》第一卷（1951）；Nunn《古埃及医学》（1996）。",links:[
+  {label:{en:"Sigerist (1951) · Archive.org",zh:"Sigerist（1951）· 互联网档案馆"},url:"https://archive.org/details/primitivearchaic0000henr"},
+  {label:{en:"Nunn (1996) · Archive.org",zh:"Nunn（1996）· 互联网档案馆"},url:"https://archive.org/details/ancientegyptianm0000nunn"}
+ ]},
+ d2:{en:"Galen, On the Natural Faculties; Nutton, Ancient Medicine (2nd ed. 2012).",zh:"盖伦《论自然机能》；Nutton《古代医学》（2012第二版）。",links:[
+  {label:{en:"Galen · MIT Classics",zh:"盖伦原著 · MIT 古典文库"},url:"https://classics.mit.edu/Galen/natfac.html"},
+  {label:{en:"Galen (Loeb/Brock) · Archive.org",zh:"盖伦译本 · 互联网档案馆"},url:"https://archive.org/details/galenonnaturalfa00galeuoft"}
+ ]},
+ d3:{en:"Fracastoro, De Contagione (1546); Nutton, 'The Seeds of Disease', Med. Hist. 27 (1983).",zh:"弗拉卡斯托罗《论传染》（1546）；Nutton〈疾病之种〉，《医学史》27卷（1983）。",links:[
+  {label:{en:"Nutton (1983) · DOI",zh:"Nutton（1983）· DOI"},url:"https://doi.org/10.1017/S0025727300042241"},
+  {label:{en:"Nutton (1983) · PMC Full Text",zh:"Nutton（1983）· PMC 全文"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC1139262/"}
+ ]},
+ d4:{en:"Halliday, 'Death and miasma in Victorian London: an obstinate belief', BMJ 323 (2001), 1469–1471.",zh:"Halliday〈维多利亚伦敦的死亡与瘴气〉，《英国医学杂志》（BMJ）323卷（2001）。",links:[
+  {label:{en:"Halliday (2001) · BMJ DOI",zh:"Halliday（2001）· BMJ DOI"},url:"https://doi.org/10.1136/bmj.323.7327.1469"},
+  {label:{en:"Halliday (2001) · PMC Full Text",zh:"Halliday（2001）· PMC 全文"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC1121911/"}
+ ]},
+ d5:{en:"Semmelweis, Die Aetiologie, der Begriff und die Prophylaxis des Kindbettfiebers (1861); Loudon, The Tragedy of Childbed Fever (2000).",zh:"塞麦尔维斯《产褥热的病因、概念与预防》（1861）；Loudon《产褥热的悲剧》（2000）。",links:[
+  {label:{en:"Semmelweis (1861) · James Lind Library",zh:"塞麦尔维斯（1861）· James Lind 文库"},url:"https://www.jameslindlibrary.org/semmelweis-i-1861/"},
+  {label:{en:"Loudon (2000) · Oxford DOI",zh:"Loudon（2000）· 牛津出版社 DOI"},url:"https://doi.org/10.1093/acprof:oso/9780198204992.001.0001"}
+ ]},
+ d6:{en:"Snow, On the Mode of Communication of Cholera (2nd ed. 1855); Vinten-Johansen et al., Cholera, Chloroform and the Science of Medicine (2003).",zh:"斯诺《论霍乱的传播方式》（1855第二版）；Vinten-Johansen 等《霍乱、氯仿与医学科学》（2003）。",links:[
+  {label:{en:"Snow (1855) · Archive.org",zh:"斯诺（1855）· 互联网档案馆"},url:"https://archive.org/details/b28985266"},
+  {label:{en:"Snow (1855) · Project Gutenberg",zh:"斯诺（1855）· 古登堡计划"},url:"https://www.gutenberg.org/ebooks/72894"}
+ ]},
+ d7:{en:"Koch, 'Die Aetiologie der Tuberculose', Berl. Klin. Wochenschr. 19 (1882); Pasteur, 'Mémoire sur les corpuscules organisés', Ann. Sci. Nat. Zool. 16 (1861).",zh:"科赫〈结核病的病因〉，《柏林临床周报》19卷（1882）；巴斯德〈论空气中的有机微粒〉，《自然科学年鉴·动物学》16卷（1861）。",links:[
+  {label:{en:"Koch (1882) · RKI Archive",zh:"科赫（1882）· 罗伯特·科赫研究所"},url:"https://www.rki.de/EN/Institute/The-RKI/History/Robert-Koch/Robert_Koch_en.html"},
+  {label:{en:"Pasteur (1861) · BnF Gallica",zh:"巴斯德（1861）· 法国国家图书馆"},url:"https://gallica.bnf.fr/ark:/12148/bpt6k9761522s.texteImage"}
+ ]},
+ d8:{en:"Koch's postulates as revised in Rivers, 'Viruses and Koch's Postulates', J. Bacteriol. 33 (1937); Evans, Causation and Disease (1993).",zh:"科赫法则的修订见 Rivers〈病毒与科赫法则〉，《细菌学杂志》33卷（1937）；Evans《因果与疾病》（1993）。",links:[
+  {label:{en:"Rivers (1937) · DOI",zh:"Rivers（1937）· DOI"},url:"https://doi.org/10.1128/jb.33.1.1-12.1937"},
+  {label:{en:"Rivers (1937) · PMC Full Text",zh:"Rivers（1937）· PMC 全文"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC545348/"}
+ ]},
+ d9:{en:"Casadevall & Pirofski, 'The damage-response framework of microbial pathogenesis', Nat. Rev. Microbiol. 1 (2003), 17–24; The Human Microbiome Project Consortium, Nature 486 (2012).",zh:"Casadevall & Pirofski〈微生物致病机制的损伤-反应框架〉，《自然综述·微生物学》1卷（2003）；人类微生物组计划，《自然》486卷（2012）。",links:[
+  {label:{en:"Casadevall & Pirofski (2003) · DOI",zh:"Casadevall & Pirofski（2003）· DOI"},url:"https://doi.org/10.1038/nrmicro732"},
+  {label:{en:"HMP Consortium (2012) · PMC",zh:"人类微生物组计划（2012）· PMC"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC3564958/"}
+ ]},
+ a1:{en:"Diels–Kranz (DK) 67 A 6, 68 B 9 & B 125 (Leucippus & Democritus); Taylor, The Atomists (1999).",zh:"第尔斯-克兰茨（DK）残篇 67 A 6、68 B 9 与 B 125（留基伯与德谟克利特）；Taylor《原子论者》（1999）。",links:[
+  {label:{en:"Democritus · Stanford Encyclopedia",zh:"德谟克利特 · 斯坦福哲学百科"},url:"https://plato.stanford.edu/entries/democritus/"}
+ ]},
+ a2:{en:"Aristotle, Physics IV.6–9 (void), De Caelo III & De Generatione et Corruptione I–II.",zh:"亚里士多德《物理学》卷四第6–9章（论虚空）、《论天》卷三、《论生灭》卷一至卷二。",links:[
+  {label:{en:"Aristotle, Physics IV · MIT Classics",zh:"亚里士多德《物理学》卷四 · MIT 文库"},url:"https://classics.mit.edu/Aristotle/physics.4.iv.html"},
+  {label:{en:"Aristotle, On the Heavens III · MIT Classics",zh:"亚里士多德《论天》卷三 · MIT 文库"},url:"https://classics.mit.edu/Aristotle/heavens.3.iii.html"}
+ ]},
+ a3:{en:"Principe, The Secrets of Alchemy (2013); Newman, Atoms and Alchemy (2006).",zh:"Principe《炼金术的秘密》（2013）；Newman《原子与炼金术》（2006）。",links:[
+  {label:{en:"Principe (2013) · UChicago Press",zh:"Principe（2013）· 芝加哥大学出版社"},url:"https://press.uchicago.edu/ucp/books/book/chicago/S/bo12335123.html"},
+  {label:{en:"Newman (2006) · UChicago Press",zh:"Newman（2006）· 芝加哥大学出版社"},url:"https://press.uchicago.edu/ucp/books/book/chicago/A/bo3750417.html"}
+ ]},
+ a4:{en:"Dalton, A New System of Chemical Philosophy (1808); Rocke, Chemical Atomism in the Nineteenth Century (1984).",zh:"道尔顿《化学哲学新体系》（1808）；Rocke《十九世纪的化学原子论》（1984）。",links:[
+  {label:{en:"Dalton (1808) · Archive.org",zh:"道尔顿（1808）· 互联网档案馆"},url:"https://archive.org/details/newsystemofchemi01daltuoft"},
+  {label:{en:"Dalton (1808) · Smithsonian Libraries",zh:"道尔顿（1808）· 史密森尼图书馆"},url:"https://library.si.edu/digital-library/book/newsystemofchemi11dalt"}
+ ]},
+ a5:{en:"Thomson, 'On the Structure of the Atom', Phil. Mag. 7 (1904); 'Cathode Rays', Phil. Mag. 44 (1897).",zh:"汤姆孙〈论原子结构〉，《哲学杂志》7卷（1904）；〈阴极射线〉，同刊44卷（1897）。",links:[
+  {label:{en:"Thomson (1904) · DOI",zh:"汤姆孙（1904）· DOI"},url:"https://doi.org/10.1080/14786440409463107"},
+  {label:{en:"Thomson (1897) · DOI",zh:"汤姆孙（1897）· DOI"},url:"https://doi.org/10.1080/14786449708621070"}
+ ]},
+ a6:{en:"Rutherford, 'The Scattering of α and β Particles by Matter', Phil. Mag. 21 (1911); Geiger & Marsden, Proc. R. Soc. A 82 (1909).",zh:"卢瑟福〈物质对α与β粒子的散射〉，《哲学杂志》21卷（1911）；盖革与马斯登，《皇家学会会刊A》82卷（1909）。",links:[
+  {label:{en:"Rutherford (1911) · DOI",zh:"卢瑟福（1911）· DOI"},url:"https://doi.org/10.1080/14786440508637080"},
+  {label:{en:"Geiger & Marsden (1909) · DOI",zh:"盖革与马斯登（1909）· DOI"},url:"https://doi.org/10.1098/rspa.1909.0054"}
+ ]},
+ a7:{en:"Bohr, 'On the Constitution of Atoms and Molecules', Phil. Mag. 26 (1913).",zh:"玻尔〈论原子与分子的构造〉，《哲学杂志》26卷（1913）。",links:[
+  {label:{en:"Bohr (1913) · DOI",zh:"玻尔（1913）· DOI"},url:"https://doi.org/10.1080/14786441308634955"}
+ ]},
+ a8:{en:"Schrödinger, 'Quantisierung als Eigenwertproblem', Ann. Phys. 79 (1926); Born, Z. Phys. 37 (1926).",zh:"薛定谔〈作为本征值问题的量子化〉，《物理学年鉴》79卷（1926）；玻恩，《物理学杂志》37卷（1926）。",links:[
+  {label:{en:"Schrödinger (1926) · DOI",zh:"薛定谔（1926）· DOI"},url:"https://doi.org/10.1002/andp.19263840404"},
+  {label:{en:"Born (1926) · DOI",zh:"玻恩（1926）· DOI"},url:"https://doi.org/10.1007/BF01397477"}
+ ]},
+ a9:{en:"Gell-Mann, 'A Schematic Model of Baryons and Mesons', Phys. Lett. 8 (1964); Zweig, CERN preprints 8182/8419 (1964).",zh:"盖尔曼〈重子与介子的示意模型〉，《物理快报》8卷（1964）；茨威格，CERN 预印本 8182/8419（1964）。",links:[
+  {label:{en:"Gell-Mann (1964) · DOI",zh:"盖尔曼（1964）· DOI"},url:"https://doi.org/10.1016/S0031-9163(64)92001-3"},
+  {label:{en:"Zweig (1964) · CERN DOI",zh:"茨威格（1964）· CERN DOI"},url:"https://doi.org/10.17181/CERN-TH-401"}
+ ]},
+ m1:{en:"Aristotle, De Partibus Animalium II.7 & III.4; Gross, 'Aristotle on the Brain', The Neuroscientist 1 (1995).",zh:"亚里士多德《论动物部分》II.7 与 III.4；Gross〈亚里士多德论脑〉，《神经科学家》1卷（1995）。",links:[
+  {label:{en:"Gross (1995) · DOI",zh:"Gross（1995）· DOI"},url:"https://doi.org/10.1177/107385849500100408"},
+  {label:{en:"Aristotle, Parts of Animals III · MIT Classics",zh:"亚里士多德《论动物部分》卷三 · MIT 文库"},url:"https://classics.mit.edu/Aristotle/parts_animals.3.iii.html"}
+ ]},
+ m2:{en:"Galen, De Usu Partium; Rocca, Galen on the Brain (2003).",zh:"盖伦《论身体各部的功用》；Rocca《盖伦论脑》（2003）。",links:[
+  {label:{en:"Rocca (2003) · Brill DOI",zh:"Rocca（2003）· Brill DOI"},url:"https://doi.org/10.1163/9789047401438"},
+  {label:{en:"Galenic Brain Anatomy · PMC",zh:"盖伦脑解剖史 · PMC"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC2766140/"}
+ ]},
+ m3:{en:"Descartes, Passions of the Soul (1649), arts. 31–34; Lokhorst, 'Descartes and the Pineal Gland', SEP.",zh:"笛卡尔《论灵魂的激情》（1649）第31–34条；Lokhorst〈笛卡尔与松果体〉，《斯坦福哲学百科》。",links:[
+  {label:{en:"Lokhorst · Stanford Encyclopedia",zh:"Lokhorst · 斯坦福哲学百科"},url:"https://plato.stanford.edu/entries/pineal-gland/"},
+  {label:{en:"Descartes on Emotions · SEP",zh:"笛卡尔论激情 · 斯坦福哲学百科"},url:"https://plato.stanford.edu/entries/emotions-17th18th/LD2Descartes.html"}
+ ]},
+ m4:{en:"Broca, 'Remarques sur le siège de la faculté du langage articulé', Bull. Soc. Anat. 6 (1861); Wernicke, Der aphasische Symptomencomplex (1874).",zh:"布洛卡〈关于语言机能定位的札记〉，《解剖学会通报》6卷（1861）；韦尼克《失语症候群》（1874）。",links:[
+  {label:{en:"Broca (1861) · Classics in Psychology",zh:"布洛卡（1861）· 心理学经典文献"},url:"https://psychclassics.yorku.ca/Broca/aphemie-e.htm"},
+  {label:{en:"Wernicke (1874) · Archive.org",zh:"韦尼克（1874）· 互联网档案馆"},url:"https://archive.org/details/b24763445"}
+ ]},
+ m5:{en:"Penfield & Boldrey, 'Somatic motor and sensory representation in the cerebral cortex', Brain 60 (1937); Penfield & Rasmussen, The Cerebral Cortex of Man (1950).",zh:"彭菲尔德与博尔德雷〈大脑皮层中的躯体运动与感觉表征〉，《脑》60卷（1937）；彭菲尔德与拉斯穆森《人的大脑皮层》（1950）。",links:[
+  {label:{en:"Penfield & Boldrey (1937) · Brain DOI",zh:"彭菲尔德与博尔德雷（1937）· Brain DOI"},url:"https://doi.org/10.1093/brain/60.4.389"},
+  {label:{en:"Homunculus History · PMC",zh:"皮层小人史评 · PMC"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5841206/"}
+ ]},
+ m6:{en:"McCulloch & Pitts, 'A Logical Calculus of the Ideas Immanent in Nervous Activity', Bull. Math. Biophys. 5 (1943); Putnam, Representation and Reality (1988).",zh:"麦卡洛克与皮茨〈神经活动中内在观念的逻辑演算〉，《数学生物物理学通报》5卷（1943）；普特南《表征与实在》（1988）。",links:[
+  {label:{en:"McCulloch & Pitts (1943) · DOI",zh:"麦卡洛克与皮茨（1943）· DOI"},url:"https://doi.org/10.1007/BF02478259"}
+ ]},
+ e1:{en:"Ussher, Annales Veteris Testamenti (1650); Barr, 'Why the World Was Created in 4004 B.C.', Bull. John Rylands Lib. 67 (1985).",zh:"厄谢尔《旧约编年史》（1650）；Barr〈世界为何创于公元前4004年〉，《约翰·赖兰兹图书馆通报》67卷（1985）。",links:[
+  {label:{en:"Ussher (1650) · Archive.org",zh:"厄谢尔（1650）· 互联网档案馆"},url:"https://archive.org/details/bim_early-english-books-1641-1700_annales-veteris-testamen_ussher-james-abp_1650_0"},
+  {label:{en:"Barr (1985) · Manchester Hive",zh:"Barr（1985）· 曼彻斯特大学出版社"},url:"https://www.manchesterhive.com/view/journals/bjrl/67/2/article-p575.xml"}
+ ]},
+ e2:{en:"Buffon, Les Époques de la Nature (1778); Kelvin, 'On the Secular Cooling of the Earth', Trans. R. Soc. Edin. 23 (read 1862, pub. 1864).",zh:"布丰《自然的纪元》（1778）；开尔文〈论地球的长期冷却〉，《爱丁堡皇家学会汇刊》23卷（1862宣读，1864出版）。",links:[
+  {label:{en:"Buffon · Archive.org",zh:"布丰原著 · 互联网档案馆"},url:"https://archive.org/details/b28758882"},
+  {label:{en:"Kelvin (1864) · Cambridge Core",zh:"开尔文（1864）· 剑桥核心期刊"},url:"https://www.cambridge.org/core/journals/earth-and-environmental-science-transactions-of-royal-society-of-edinburgh/article/xv-on-the-secular-cooling-of-the-earth/A3541DDBCD68B0D4337C742E3085C3D2"}
+ ]},
+ e3:{en:"Lyell, Principles of Geology (1830–33), vol. 1 ch. 1–4; Rudwick, Worlds Before Adam (2008).",zh:"莱伊尔《地质学原理》（1830–33）第一卷1–4章；Rudwick《亚当之前的世界》（2008）。",links:[
+  {label:{en:"Lyell (1830–33) · Project Gutenberg",zh:"莱伊尔（1830–33）· 古登堡计划"},url:"https://www.gutenberg.org/ebooks/33224"},
+  {label:{en:"Lyell Vol. 1 · Smithsonian Libraries",zh:"莱伊尔第一卷 · 史密森尼图书馆"},url:"https://library.si.edu/digital-library/book/principlesgeolovol1lyel"}
+ ]},
+ e4:{en:"Hutton, Theory of the Earth (1795); Playfair, Illustrations of the Huttonian Theory (1802).",zh:"赫顿《地球理论》（1795）；普莱费尔《赫顿学说例证》（1802）。",links:[
+  {label:{en:"Hutton (1795) · Project Gutenberg",zh:"赫顿（1795）· 古登堡计划"},url:"https://www.gutenberg.org/ebooks/12861"},
+  {label:{en:"Playfair (1802) · Project Gutenberg",zh:"普莱费尔（1802）· 古登堡计划"},url:"https://www.gutenberg.org/ebooks/67331"}
+ ]},
+ e5:{en:"Rutherford, 'Some Cosmical Aspects of Radioactivity', J. R. Astron. Soc. Can. 1 (1907); Lewis, The Dating Game (2000).",zh:"卢瑟福〈放射性的若干宇宙学面向〉，《加拿大皇家天文学会杂志》1卷（1907）；Lewis《定年游戏》（2000）。",links:[
+  {label:{en:"Lewis (2000) · Cambridge Core",zh:"Lewis（2000）· 剑桥大学出版社"},url:"https://www.cambridge.org/core/product/2D8346122E1425464EBB00E79FCDDF81"},
+  {label:{en:"Age of Earth in 20th c. · Earth Sci. Hist.",zh:"20世纪地球定年史 · 地球科学史"},url:"https://pubs.geoscienceworld.org/hess/earth-sciences-history/article/8/2/170/615647/The-Age-of-the-Earth-in-the-Twentieth-Century"}
+ ]},
+ e6:{en:"Patterson, 'Age of Meteorites and the Earth', Geochim. Cosmochim. Acta 10 (1956); Patterson, 'Contaminated and Natural Lead Environments of Man', Arch. Environ. Health 11 (1965).",zh:"帕特森〈陨石与地球的年龄〉，《地球化学与宇宙化学学报》10卷（1956）；〈受污染与自然的人类铅环境〉，《环境卫生档案》11卷（1965）。",links:[
+  {label:{en:"Patterson (1956) · DOI",zh:"帕特森（1956）· DOI"},url:"https://doi.org/10.1016/0016-7037(56)90036-9"},
+  {label:{en:"Patterson (1965) · DOI",zh:"帕特森（1965）· DOI"},url:"https://doi.org/10.1080/00039896.1965.10664229"},
+  {label:{en:"Patterson (1965) · PubMed",zh:"帕特森（1965）· PubMed"},url:"https://pubmed.ncbi.nlm.nih.gov/14334042/"}
+ ]},
+ l1:{en:"Paley, Natural Theology (1802); Mayr, The Growth of Biological Thought (1982), ch. 5.",zh:"佩利《自然神学》（1802）；迈尔《生物学思想的发展》（1982）第5章。",links:[
+  {label:{en:"Paley (1802) · Archive.org",zh:"佩利（1802）· 互联网档案馆"},url:"https://archive.org/details/naturaltheologyo1802pale"}
+ ]},
+ l2:{en:"Lamarck, Philosophie Zoologique (1809); Burkhardt, The Spirit of System (1977).",zh:"拉马克《动物学哲学》（1809）；Burkhardt《体系的精神》（1977）。",links:[
+  {label:{en:"Lamarck (1809) · Archive.org",zh:"拉马克（1809）· 互联网档案馆"},url:"https://archive.org/details/b2203948x_0001"}
+ ]},
+ l3:{en:"Darwin & Wallace, 'On the Tendency of Species to form Varieties', J. Proc. Linn. Soc. 3 (1858); Darwin, On the Origin of Species (1859).",zh:"达尔文与华莱士〈论物种形成变种的倾向〉，《林奈学会会刊》3卷（1858）；达尔文《物种起源》（1859）。",links:[
+  {label:{en:"Darwin & Wallace (1858) · DOI",zh:"达尔文与华莱士（1858）· DOI"},url:"https://doi.org/10.1111/j.1096-3642.1858.tb02500.x"},
+  {label:{en:"Origin of Species (1859) · Gutenberg",zh:"《物种起源》（1859）· 古登堡计划"},url:"https://www.gutenberg.org/ebooks/1228"}
+ ]},
+ l4:{en:"Mendel, 'Versuche über Pflanzen-Hybriden', Verh. naturf. Ver. Brünn 4 (1866); Olby, Origins of Mendelism (1985).",zh:"孟德尔〈植物杂交实验〉，《布吕恩自然研究学会会报》4卷（1866）；Olby《孟德尔主义的起源》（1985）。",links:[
+  {label:{en:"Mendel (1866, German) · Archive.org",zh:"孟德尔（1866德文原版）· 互联网档案馆"},url:"https://archive.org/details/versucheberpflan00mend"},
+  {label:{en:"Mendel (English trans.) · Archive.org",zh:"孟德尔英译本 · 互联网档案馆"},url:"https://archive.org/details/experimentsinpla00mend"}
+ ]},
+ l5:{en:"Fisher, The Genetical Theory of Natural Selection (1930); Huxley, Evolution: The Modern Synthesis (1942).",zh:"费希尔《自然选择的遗传理论》（1930）；赫胥黎《演化：现代综合》（1942）。",links:[
+  {label:{en:"Fisher (1930) · Archive.org",zh:"费希尔（1930）· 互联网档案馆"},url:"https://archive.org/details/geneticaltheoryo00fishuoft"},
+  {label:{en:"Huxley (1942) · Archive.org",zh:"赫胥黎（1942）· 互联网档案馆"},url:"https://archive.org/details/in.ernet.dli.2015.280031"}
+ ]},
+ l6:{en:"West-Eberhard, Developmental Plasticity and Evolution (2003); Laland et al., 'The extended evolutionary synthesis', Proc. R. Soc. B 282 (2015).",zh:"West-Eberhard《发育可塑性与演化》（2003）；Laland 等〈扩展的演化综合〉，《皇家学会会刊B》282卷（2015）。",links:[
+  {label:{en:"Laland et al. (2015) · DOI",zh:"Laland 等（2015）· DOI"},url:"https://doi.org/10.1098/rspb.2015.1019"},
+  {label:{en:"Laland et al. (2015) · PMC Full Text",zh:"Laland 等（2015）· PMC 全文"},url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC4632619/"}
+ ]},
+ i1:{en:"Aristotle, Physics III.6–8; Metaphysics IX.6; Moore, The Infinite (1990), ch. 1–2.",zh:"亚里士多德《物理学》III.6–8、《形而上学》IX.6；Moore《无穷》（1990）1–2章。",links:[
+  {label:{en:"Aristotle, Physics III · MIT Classics",zh:"亚里士多德《物理学》卷三 · MIT 文库"},url:"https://classics.mit.edu/Aristotle/physics.3.iii.html"},
+  {label:{en:"Moore (1990) · Archive.org",zh:"Moore（1990）· 互联网档案馆"},url:"https://archive.org/details/infinite0000moor"}
+ ]},
+ i2:{en:"Aristotle, Physics VI.9 (Zeno's four arguments); Grünbaum, Modern Science and Zeno's Paradoxes (1967).",zh:"亚里士多德《物理学》VI.9（芝诺四论证）；Grünbaum《现代科学与芝诺悖论》（1967）。",links:[
+  {label:{en:"Aristotle, Physics VI · MIT Classics",zh:"亚里士多德《物理学》卷六 · MIT 文库"},url:"https://classics.mit.edu/Aristotle/physics.6.vi.html"},
+  {label:{en:"Zeno's Paradoxes · Stanford Encyclopedia",zh:"芝诺悖论 · 斯坦福哲学百科"},url:"https://plato.stanford.edu/entries/paradox-zeno/"}
+ ]},
+ i3:{en:"Cantor, 'Über eine elementare Frage der Mannigfaltigkeitslehre', Jahresber. DMV 1 (1891); Dauben, Georg Cantor (1979).",zh:"康托尔〈论流形论的一个基本问题〉，《德国数学家联合会年报》1卷（1891）；Dauben《康托尔传》（1979）。",links:[
+  {label:{en:"Early Set Theory · Stanford Encyclopedia",zh:"早期集合论 · 斯坦福哲学百科"},url:"https://plato.stanford.edu/entries/settheory-early/"},
+  {label:{en:"Dauben (1979) · Archive.org",zh:"Dauben（1979）· 互联网档案馆"},url:"https://archive.org/details/georgcantorhisma0000daub_k6x7"}
+ ]},
+ i4:{en:"Hilbert, Göttingen lecture 'Über das Unendliche' (1924–25), popularised in Gamow, One Two Three... Infinity (1947); Kragh, 'The True (?) Story of Hilbert's Infinite Hotel', arXiv:1403.0059 (2014).",zh:"希尔伯特哥廷根讲演〈论无穷〉（1924–25），由伽莫夫《从一到无穷大》（1947）普及；Kragh〈希尔伯特无穷旅馆的真实（？）故事〉，arXiv:1403.0059（2014）。",links:[
+  {label:{en:"Kragh (2014) · arXiv:1403.0059",zh:"Kragh（2014）· arXiv 原文"},url:"https://arxiv.org/abs/1403.0059"}
+ ]},
+ i5:{en:"Zermelo, 'Untersuchungen über die Grundlagen der Mengenlehre I', Math. Ann. 65 (1908); Jech, The Axiom of Choice (1973).",zh:"策梅洛〈集合论基础研究I〉，《数学年刊》65卷（1908）；Jech《选择公理》（1973）。",links:[
+  {label:{en:"Zermelo (1908) · DOI",zh:"策梅洛（1908）· DOI"},url:"https://doi.org/10.1007/BF01449999"},
+  {label:{en:"Axiom of Choice · Stanford Encyclopedia",zh:"选择公理 · 斯坦福哲学百科"},url:"https://plato.stanford.edu/entries/axiom-choice/"}
+ ]},
+ i6:{en:"Gödel, 'Über formal unentscheidbare Sätze', Monatsh. Math. Phys. 38 (1931); Turing, 'On Computable Numbers', Proc. LMS 42 (1936–37).",zh:"哥德尔〈论形式不可判定命题〉，《数学与物理学月刊》38卷（1931）；图灵〈论可计算数〉，《伦敦数学会会刊》42卷（1936–37）。",links:[
+  {label:{en:"Gödel (1931) · DOI",zh:"哥德尔（1931）· DOI"},url:"https://doi.org/10.1007/BF01700692"},
+  {label:{en:"Turing (1936–37) · DOI",zh:"图灵（1936–37）· DOI"},url:"https://doi.org/10.1112/plms/s2-42.1.230"}
+ ]}
 };
 /* ============ LESSONS ============ */
 const LESSON={
@@ -747,6 +872,7 @@ const I18N={
  continue:{en:"Keep digging →",zh:"继续挖掘 →"},
  right:{en:"✅ Correct verdict",zh:"✅ 裁决正确"},wrong:{en:"❌ Not quite — here's the deeper layer",zh:"❌ 不完全对——更深一层是"},
  srcLabel:{en:"Source",zh:"出处"},
+ verifySrcLabel:{en:"Verify primary sources",zh:"核查原始文献"},
  lessonLabel:{en:"What this teaches",zh:"这条教给你什么"},
  retryNote:{en:"The stratum stays dark until a verdict holds. Re-judge now or reopen this tile later — the reading stays, the evidence stays.",zh:"判对之前这一层不会亮。可以现在重裁，或稍后重新打开这块地——论证和证据都还在。"},
  digAgain:{en:"Re-judge now",zh:"立即重新裁决"},
@@ -765,6 +891,10 @@ const I18N={
  demoProgNote:{en:"Exit demo mode to import or reset saved progress.",zh:"退出演示模式后可导入或重置真实进度。"},
  exportedToast:{en:"Progress exported",zh:"进度已导出"},
  importedToast:(n,l)=>({en:`Imported ${n} artifact records`,zh:`已导入 ${n} 条挖掘记录`}[l]),
+ importPartialToast:(n,s,l)=>({en:`Imported ${n} records (${s} invalid skipped)`,zh:`已导入 ${n} 条记录（已忽略 ${s} 条异常数据）`}[l]),
+ importEmptyToast:{en:"Backup contains no artifact records",zh:"备份中没有可导入的挖掘记录"},
+ importEmptyKeepToast:{en:"Backup has 0 records — current progress kept",zh:"备份中无挖掘记录，已保留当前进度"},
+ importTooLargeToast:{en:"File too large (max 1 MB)",zh:"文件过大（上限 1 MB）"},
  importErrToast:{en:"Invalid progress file",zh:"无效的进度文件"},
  resetToast:{en:"Progress reset",zh:"进度已重置"},
  cardAria:(name,l)=>({en:`Strata profile share card for ${name}`,zh:`${name}的地层剖面分享卡`}[l]),
@@ -785,34 +915,64 @@ const I18N={
  demoStats:(l)=>({en:"<b>DEMO</b> — this is the end state of one dig site. Two of these verdicts are yours; the rest are pre-filled so you can see the full strata profile.<br>A real run takes about 8 minutes and every verdict is yours.",zh:"<b>演示</b>——这是单个挖掘点的终局状态。其中两个裁决是你下的，其余已预填，让你看见完整地层剖面。<br>真实游玩约 8 分钟，每个裁决都是你自己下的。"}[l])
 };
 /* ============ STATE & STORAGE ============ */
+const MAX_IMPORT_BYTES=1000000;
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsRemove(k){try{localStorage.removeItem(k)}catch(e){}}
+function isPlainObject(v){
+ if(!v||typeof v!=="object"||Array.isArray(v))return false;
+ if(Object.prototype.toString.call(v)!=="[object Object]")return false;
+ const proto=Object.getPrototypeOf(v);
+ return proto===null||Object.getPrototypeOf(proto)===null;
+}
 function sanitizeProgress(raw){
- const src=(raw&&typeof raw==="object"&&!Array.isArray(raw)&&raw.progress&&typeof raw.progress==="object"&&!Array.isArray(raw.progress))?raw.progress:raw;
- if(!src||typeof src!=="object"||Array.isArray(src))return {ok:false,data:{},count:0};
- const data={};let count=0,recognized=false;
- CONCEPTS.forEach(c=>{
-  const entry=src[c.id];
-  if(!entry||typeof entry!=="object"||Array.isArray(entry))return;
-  if(!entry.dug||typeof entry.dug!=="object"||Array.isArray(entry.dug))return;
+ const fail=(reason,skipped=0)=>({ok:false,data:{},count:0,skipped,reason});
+ if(!isPlainObject(raw))return fail("invalid_type");
+ const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ let src=raw;
+ const hasEnvelope=hasOwn(raw,"app")||hasOwn(raw,"version")||hasOwn(raw,"progress")||hasOwn(raw,"exportedAt");
+ if(hasEnvelope){
+  if(hasOwn(raw,"app")&&raw.app!=="strata-wenjue")return fail("invalid_envelope");
+  if(hasOwn(raw,"version")&&(typeof raw.version!=="number"||!Number.isInteger(raw.version)||raw.version!==1))return fail("invalid_envelope");
+  if(!hasOwn(raw,"progress")||!isPlainObject(raw.progress))return fail("invalid_envelope");
+  src=raw.progress;
+ }
+ const conceptMap=new Map(CONCEPTS.map(c=>[c.id,new Set(c.artifacts.map(a=>a.id))]));
+ const data=Object.create(null);
+ let count=0,skipped=0,recognized=false;
+ const srcKeys=Object.keys(src);
+ if(srcKeys.length===0)return {ok:true,data:{},count:0,skipped:0,reason:"empty"};
+ for(const cid of srcKeys){
+  const validIds=conceptMap.get(cid);
+  if(!validIds){skipped++;continue}
+  const entry=src[cid];
+  if(!isPlainObject(entry)||!hasOwn(entry,"dug")||!isPlainObject(entry.dug)){skipped++;continue}
   recognized=true;
-  const validIds=new Set(c.artifacts.map(a=>a.id));
-  const dug={};
-  Object.keys(entry.dug).forEach(aid=>{
+  const dug=Object.create(null);
+  let siteCount=0;
+  for(const aid of Object.keys(entry.dug)){
    const val=entry.dug[aid];
-   if(validIds.has(aid)&&Object.prototype.hasOwnProperty.call(CLASS,val)){dug[aid]=val;count++}
-  });
-  if(Object.keys(dug).length)data[c.id]={dug};
- });
- const emptyObj=Object.keys(src).length===0;
- return {ok:recognized||emptyObj||(raw&&raw.app==="strata-wenjue"),data,count};
+   if(validIds.has(aid)&&typeof val==="string"&&hasOwn(CLASS,val)){
+    dug[aid]=val;count++;siteCount++;
+   }else{
+    skipped++;
+   }
+  }
+  if(siteCount>0)data[cid]={dug:Object.assign({},dug)};
+ }
+ const cleanData=Object.assign({},data);
+ if(count===0){
+  if(recognized&&skipped===0)return {ok:true,data:{},count:0,skipped:0,reason:"empty"};
+  return fail("no_valid_records",skipped);
+ }
+ return {ok:true,data:cleanData,count,skipped,reason:"ok"};
 }
 let lang=lsGet("strata-lang")==="zh"?"zh":"en";
 let progress={};
 try{
  const parsed=JSON.parse(lsGet("strata-progress")||"{}");
- progress=sanitizeProgress(parsed).data;
+ const res=sanitizeProgress(parsed);
+ progress=res.ok?res.data:{};
 }catch(e){progress={}}
 let current=null, demo=null, freshId=null, modalState=null, lastFocused=null, justCompletedSite=false;
 const $=id=>document.getElementById(id);
@@ -984,6 +1144,11 @@ function renderDig(){
  $("finaleBtn").textContent=t("seeFinale");
  $("digHint").textContent=perfect?t("perfectHint"):(all?t("darkHint"):t("digHint"));
 }
+function srcLinksHTML(src){
+ if(!src||!Array.isArray(src.links)||!src.links.length)return "";
+ const safe=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ return `<div class="src-links" aria-label="${safe(t("verifySrcLabel"))}">${src.links.map(lk=>`<a class="src-link" href="${safe(lk.url)}" target="_blank" rel="noopener noreferrer">${safe(lk.label[lang])}<span class="ext" aria-hidden="true">↗</span></a>`).join("")}</div>`;
+}
 function openArtifact(aid,opts){
  const o=opts||{};
  const c=o.conceptId?CONCEPTS.find(x=>x.id===o.conceptId):current;
@@ -1001,7 +1166,7 @@ function openArtifact(aid,opts){
   <p class="judge-q">${t("judgeQ")}</p>
   <div class="choices">${Object.keys(CLASS).map(k=>`<button class="choice" data-class="${k}"><span class="ci" aria-hidden="true">${ICON[k]}</span><span>${CLASS[k][lang]}<small>${CLASS[k][lang==="zh"?"dZh":"dEn"]}</small></span></button>`).join("")}</div>
   <div id="verdictBox"></div>
-  <div class="src"><span class="label">${t("srcLabel")}</span>${SRC[a.id][lang]}</div>`;
+  <div class="src"><span class="label">${t("srcLabel")}</span>${SRC[a.id][lang]}${srcLinksHTML(SRC[a.id])}</div>`;
  const artOpts={conceptId:c.id,fromAlbum:!!o.fromAlbum};
  openModal({type:"artifact",aid,conceptId:c.id,fromAlbum:!!o.fromAlbum},{returnFocus:o.returnFocus});
  document.querySelectorAll("[data-class]").forEach(b=>b.onclick=()=>classify(c,a,b.dataset.class,solved,artOpts));
@@ -1063,6 +1228,9 @@ function showVerdict(c,a,ok,revisit,locked,opts){
  if(vcb)vcb.onclick=()=>{if(o.fromAlbum&&retry)openAlbum();else closeModal()};
 }
 /* ============ ALBUM & PROGRESS EXPORT / IMPORT / RESET ============ */
+function countStoredRecords(store){
+ return CONCEPTS.reduce((n,c)=>n+(store[c.id]&&store[c.id].dug?Object.keys(store[c.id].dug).length:0),0);
+}
 function exportProgress(){
  const payload={app:"strata-wenjue",version:1,exportedAt:new Date().toISOString(),lang,progress};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
@@ -1086,18 +1254,32 @@ function resetAllProgress(){
 $("importFile").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];
  e.target.value="";
- if(!file)return;
+ if(!file||demo)return;
+ if(file.size>MAX_IMPORT_BYTES){toast(t("importTooLargeToast"));return}
  const reader=new FileReader();
+ reader.onerror=()=>toast(t("importErrToast"));
  reader.onload=()=>{
   try{
-   const parsed=JSON.parse(String(reader.result||""));
+   const rawText=String(reader.result||"").replace(/^\uFEFF/,"").trim();
+   if(!rawText){toast(t("importErrToast"));return}
+   const parsed=JSON.parse(rawText);
    const res=sanitizeProgress(parsed);
    if(!res.ok){toast(t("importErrToast"));return}
+   if(res.count===0){
+    toast(countStoredRecords(progress)>0?t("importEmptyKeepToast"):t("importEmptyToast"));
+    return;
+   }
    progress=res.data;
+   justCompletedSite=false;
    save();
    renderHome();
-   if(current)renderDig();
-   toast(I18N.importedToast(res.count,lang));
+   if(current){
+    renderDig();
+    if(!$("finale").classList.contains("hidden")&&correctOf(current,prog(current.id))<current.artifacts.length){
+     show("dig");
+    }
+   }
+   toast(res.skipped>0?I18N.importPartialToast(res.count,res.skipped,lang):I18N.importedToast(res.count,lang));
    if(modalState&&modalState.type==="album")openAlbum();
   }catch(err){toast(t("importErrToast"))}
  };

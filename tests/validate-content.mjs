@@ -167,6 +167,36 @@ test("All 42 citations pass quality and debunked-citation regression checks", ()
   }
 });
 
+test("All 42 knowledge cards have clickable, verifiable HTTPS citation links", () => {
+  const forbiddenHosts = new Set(["example.com", "example.org", "localhost", "127.0.0.1"]);
+  let totalLinks = 0;
+  for (const [id, src] of Object.entries(SRC)) {
+    assert.ok(Array.isArray(src.links) && src.links.length >= 1, `SRC.${id} must define at least 1 clickable link`);
+    const seenUrls = new Set();
+    for (const lk of src.links) {
+      assert.ok(lk && typeof lk === "object", `SRC.${id} link entry must be an object`);
+      assert.ok(lk.label?.en?.trim().length >= 3, `SRC.${id} link missing label.en`);
+      assert.ok(lk.label?.zh?.trim().length >= 2, `SRC.${id} link missing label.zh`);
+      assert.equal(typeof lk.url, "string", `SRC.${id} link url must be string`);
+      let parsed;
+      try {
+        parsed = new URL(lk.url);
+      } catch {
+        assert.fail(`SRC.${id} has malformed URL: ${lk.url}`);
+      }
+      assert.equal(parsed.protocol, "https:", `SRC.${id} URL must use https: ${lk.url}`);
+      assert.ok(parsed.hostname.includes("."), `SRC.${id} URL has invalid hostname: ${lk.url}`);
+      assert.ok(!forbiddenHosts.has(parsed.hostname), `SRC.${id} uses placeholder host: ${lk.url}`);
+      assert.ok(!seenUrls.has(lk.url), `SRC.${id} has duplicate URL: ${lk.url}`);
+      seenUrls.add(lk.url);
+      totalLinks++;
+    }
+  }
+  assert.ok(totalLinks >= 42, `Expected at least 42 citation links, got ${totalLinks}`);
+  assert.ok(scriptSrc.includes("srcLinksHTML(SRC[a.id])"), "openArtifact must render clickable citation links");
+  assert.ok(scriptSrc.includes('target="_blank" rel="noopener noreferrer"'), "External citation links must open safely in a new tab");
+});
+
 test("No untranslated placeholders or stray English words in Chinese text", () => {
   const badZh = /\b(TODO|TBD|FIXME|grotesque|settle)\b/i;
   for (const { artifact: a } of allArtifacts) {
@@ -212,22 +242,92 @@ test("Demo configuration references valid artifacts and does not pre-dig locked 
   }
 });
 
-test("sanitizeProgress validates envelopes, rejects junk, and strips invalid IDs/answers", () => {
-  assert.equal(sanitizeProgress(null).ok, false);
-  assert.equal(sanitizeProgress([]).ok, false);
-  assert.equal(sanitizeProgress({ foo: "bar" }).ok, false);
+test("sanitizeProgress rejects non-objects, corrupt envelopes, and all-invalid payloads", () => {
+  for (const bad of [null, undefined, "string", 123, true, [], new Date()]) {
+    const r = sanitizeProgress(bad);
+    assert.equal(r.ok, false, `Should reject ${String(bad)}`);
+    assert.equal(r.reason, "invalid_type");
+  }
 
-  const good = sanitizeProgress({
+  // Corrupt or spoofed envelopes must not wipe progress
+  const badEnvelopes = [
+    { app: "strata-wenjue" },
+    { app: "strata-wenjue", progress: null },
+    { app: "strata-wenjue", progress: "garbage" },
+    { app: "strata-wenjue", progress: [] },
+    { app: "other-app", version: 1, progress: {} },
+    { app: "strata-wenjue", version: 2, progress: {} },
+    { app: "strata-wenjue", version: "1", progress: {} },
+    { version: 1, progress: 42 }
+  ];
+  for (const env of badEnvelopes) {
+    const r = sanitizeProgress(env);
+    assert.equal(r.ok, false, `Should reject envelope ${JSON.stringify(env)}`);
+    assert.equal(r.reason, "invalid_envelope");
+  }
+
+  // Non-empty payloads with zero valid records must be rejected
+  const allInvalid = [
+    { foo: "bar" },
+    { disease: "not-an-object" },
+    { disease: { dug: [] } },
+    { disease: { dug: { d1: "INVALID", fake99: "load", d2: 123 } } },
+    { app: "strata-wenjue", version: 1, progress: { disease: { dug: { d1: "WRONG" } } } }
+  ];
+  for (const payload of allInvalid) {
+    const r = sanitizeProgress(payload);
+    assert.equal(r.ok, false, `Should reject all-invalid payload ${JSON.stringify(payload)}`);
+    assert.equal(r.reason, "no_valid_records");
+    assert.ok(r.skipped > 0, `Expected skipped > 0 for ${JSON.stringify(payload)}`);
+  }
+});
+
+test("sanitizeProgress distinguishes empty backups, partial corruption, and prototype-key attacks", () => {
+  for (const emptyPayload of [
+    {},
+    { app: "strata-wenjue", version: 1, progress: {} },
+    { disease: { dug: {} } }
+  ]) {
+    const r = sanitizeProgress(emptyPayload);
+    assert.equal(r.ok, true);
+    assert.equal(r.count, 0);
+    assert.equal(r.skipped, 0);
+    assert.equal(r.reason, "empty");
+  }
+
+  const partial = sanitizeProgress({
     app: "strata-wenjue",
     version: 1,
     progress: {
-      disease: { dug: { d1: "superseded", d2: "invalid_class", fake99: "load" } },
+      disease: { dug: { d1: "superseded", d2: "invalid_class", fake99: "load", d3: null } },
+      atom: "corrupt-site",
       unknownSite: { dug: { x1: "load" } }
     }
   });
-  assert.equal(good.ok, true);
-  assert.equal(good.count, 1);
-  assert.deepEqual(JSON.parse(JSON.stringify(good.data)), { disease: { dug: { d1: "superseded" } } });
+  assert.equal(partial.ok, true);
+  assert.equal(partial.reason, "ok");
+  assert.equal(partial.count, 1);
+  assert.equal(partial.skipped, 5);
+  assert.deepEqual(JSON.parse(JSON.stringify(partial.data)), { disease: { dug: { d1: "superseded" } } });
+
+  // Prototype pollution / special property keys
+  const protoAttack = JSON.parse(
+    '{"__proto__":{"polluted":true},"disease":{"dug":{"__proto__":"load","constructor":"load","toString":"load","d1":"superseded"}}}'
+  );
+  const protoRes = sanitizeProgress(protoAttack);
+  assert.equal(protoRes.ok, true);
+  assert.equal(protoRes.count, 1);
+  assert.equal(protoRes.skipped, 4);
+  assert.equal(({}).polluted, undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(protoRes.data)), { disease: { dug: { d1: "superseded" } } });
+
+  // Verify #importFile file-level guards exist in index.html
+  assert.ok(scriptSrc.includes("MAX_IMPORT_BYTES"), "Import handler must enforce max file size");
+  assert.ok(scriptSrc.includes("reader.onerror"), "Import handler must handle FileReader errors");
+  assert.ok(scriptSrc.includes("\\uFEFF"), "Import handler must strip UTF-8 BOM");
+  assert.ok(scriptSrc.includes("importEmptyKeepToast"), "Import handler must avoid wiping progress on empty backup");
+  assert.ok(scriptSrc.includes("importPartialToast"), "Import handler must report skipped invalid records");
+  assert.ok(scriptSrc.includes("if(!file||demo)return"), "Import handler must block imports in demo mode");
 });
 
 test("Accessibility landmarks and modal dialog semantics are present in HTML", () => {

@@ -41,7 +41,8 @@ Thomson's plum-pudding model dates to 1904, not 1897).
 - Single-file web app, zero dependencies, fully offline, no account, no backend
 - Mobile-first, English primary with full 中文 toggle
 - Layer-gated digging: finish a stratum to dig deeper; rarity reveal ceremony
-- Collection album with clickable artifact revisit, localStorage progress, plus JSON progress export/import and confirmed reset
+- Clickable, verifiable primary & scholarly source links (DOIs, PMC, SEP, arXiv, Internet Archive, Project Gutenberg, MIT Classics) on all 42 artifact cards
+- Collection album with clickable artifact revisit, localStorage progress, plus validated JSON progress export/import and confirmed reset
 - Finale strata profile + Canvas share card (1080×1350, Web Share with download fallback)
 - **60-second Judge Demo mode**: deterministic, clearly labelled DEMO, scripted
   captions, does not pollute real progress
@@ -51,7 +52,7 @@ Thomson's plum-pudding model dates to 1904, not 1897).
 
 Open `index.html` in any modern browser. That's it — no build step, no network.
 
-To run the zero-dependency content integrity & regression test suite (Node.js):
+To run the zero-dependency content integrity & regression test suite locally (also runs automatically in GitHub Actions on push/PR to `main`):
 
 ```bash
 node tests/validate-content.mjs

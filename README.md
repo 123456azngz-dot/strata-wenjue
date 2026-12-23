@@ -52,11 +52,20 @@ Thomson's plum-pudding model dates to 1904, not 1897).
 
 Open `index.html` in any modern browser. That's it — no build step, no network.
 
-To run the zero-dependency content integrity & regression test suite locally (also runs automatically in GitHub Actions on push/PR to `main`):
+To run the full zero-dependency automated test suite locally (also runs automatically in GitHub Actions on push/PR to `main`):
 
 ```bash
-node tests/validate-content.mjs
+npm test
+# Runs:
+#   node tests/validate-content.mjs
+#   node --test tests/*.test.mjs
 ```
+
+Test coverage under `tests/`:
+- `tests/validate-content.mjs` — schema, 42-artifact completeness, I18N, demo & accessibility checks
+- `tests/citations.test.mjs` — 42-card source accuracy regressions, authoritative HTTPS/DOI link verification & HTML escaping
+- `tests/progress-import.test.mjs` — envelope/version validation, BOM/malformed/oversized JSON, partial corruption & prototype-pollution defense
+- `tests/app-runtime.test.mjs` — DOM-stub runtime integration tests for clickable citations, `#importFile` flows, Finale transitions & Album demo guards
 
 ## Honesty notes
 

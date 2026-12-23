@@ -1,0 +1,12 @@
+{
+  "name": "strata-wenjue",
+  "private": true,
+  "type": "module",
+  "description": "Strata 问掘 — Offline-first historical archaeology web app",
+  "scripts": {
+    "test": "node tests/validate-content.mjs && node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

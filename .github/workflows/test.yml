@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run content integrity & regression tests
-        run: node tests/validate-content.mjs
+      - name: Run automated content, citation, import & runtime tests
+        run: npm test
